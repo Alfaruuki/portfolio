@@ -5,9 +5,41 @@ gsap.registerPlugin(ScrollTrigger, Flip);
 const navInner = document.querySelector('.nav-inner');
 const navBg = document.querySelector('.nav-bg');
 const navFlips = document.querySelectorAll('.nav-flip');
+const navbar = document.querySelector('.navbar');
 
 navFlips.forEach(navFlip => {
     navFlip.addEventListener('mouseenter', () => {
+        // Keep navbar visible enough for contrast
+        gsap.to(navbar, {
+            opacity: 0.4,
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+
+        // Fade other nav items significantly
+        navFlips.forEach(item => {
+            if (item !== navFlip) {
+                gsap.to(item, {
+                    opacity: 0.25,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            }
+        });
+
+        // Keep hovered item at full opacity
+        gsap.to(navFlip, {
+            opacity: 1,
+            duration: 0.3,
+            ease: 'power2.out'
+        });
+
+        // Animate nav-bg to the hovered item and keep it fully visible
+        gsap.to(navBg, {
+            opacity: 1,
+            duration: 0.3,
+            ease: 'power2.out'
+        });
         const state = Flip.getState(navBg);
         navFlip.appendChild(navBg);
         Flip.from(state, {
@@ -18,6 +50,27 @@ navFlips.forEach(navFlip => {
 });
 
 navInner.addEventListener('mouseleave', () => {
+    // Restore nav-bg opacity
+    gsap.to(navBg, {
+        opacity: 1,
+        duration: 0.3,
+        ease: 'power2.out'
+    });
+    // Restore all items to full opacity
+    gsap.to(navFlips, {
+        opacity: 1,
+        duration: 0.3,
+        ease: 'power2.out'
+    });
+
+    // Fade navbar background back in
+    gsap.to(navbar, {
+        opacity: 1,
+        duration: 0.3,
+        ease: 'power2.out'
+    });
+
+    // Return nav-bg to original position
     const state = Flip.getState(navBg);
     navInner.appendChild(navBg);
     Flip.from(state, {
@@ -27,7 +80,6 @@ navInner.addEventListener('mouseleave', () => {
 });
 
 // Navigation scroll effect
-const navbar = document.querySelector('.navbar');
 window.addEventListener('scroll', () => {
     if (window.scrollY > 50) {
         navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
