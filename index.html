@@ -6,38 +6,41 @@
     <title>Faruk Adewale Yekeen - Data Analyst & Full-Stack Developer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body>
     <!-- Navigation -->
     <nav class="navbar" x-data="{navigationOpen: false}">
         <div class="navbar-container">
-            <div class="navbar-logo">
-                <span>Faruk A Yekeen</span>
-            </div>
-            <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition>
+            <button class="navbar-logo" data-section="home">
+                <span>FAY</span>
+            </button>
+            <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                 <ul class="nav-list">
                     <li class="nav-item">
-                        <button data-section="home" class="nav-button">Home</button>
+                        <button data-section="projects" class="nav-button" @click="navigationOpen = false">Projects</button>
                     </li>
                     <li class="nav-item">
-                        <button data-section="projects" class="nav-button">Projects</button>
+                        <a href="about.html" class="nav-button" @click="navigationOpen = false">About</a>
                     </li>
                     <li class="nav-item">
-                        <button data-section="about" class="nav-button">About</button>
+                        <button data-section="testimonials" class="nav-button" @click="navigationOpen = false">Testimonials</button>
                     </li>
                     <li class="nav-item">
-                        <button data-section="skills" class="nav-button">Skills</button>
-                    </li>
-                    <li class="nav-item">
-                        <button data-section="contact" class="nav-button">Contact</button>
+                        <button data-section="contact" class="nav-button" @click="navigationOpen = false">Contact</button>
                     </li>
                 </ul>
             </div>
-            <button class="hamburger" @click="navigationOpen = !navigationOpen" :class="{'active': navigationOpen}">
+            <button class="hamburger" @click="navigationOpen = !navigationOpen">
+                <span x-show.transition="!navigationOpen"></span>
                 <span></span>
-                <span></span>
-                <span></span>
+                <span x-show.transition="!navigationOpen"></span>
             </button>
         </div>
     </nav>
@@ -45,13 +48,13 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">Faruk Adewale Yekeen</h1>
-            <p class="hero-subtitle">Data Analyst & Full-Stack Developer</p>
-            <p class="hero-description">I offer data-driven web and mobile solutions that help startups make smarter decisions.</p>
+            <p class="hero-description">Hey, welcome to my portfolio! I'm Faruk Adewale Yekeen, a passionate</p>
+            <h1 class="hero-title">Data Analyst & Full-Stack Developer</h1>
+            <p class="hero-description">I offer data-driven web, artificial intelligence (AI), and mobile solutions that help startups automate processes and make smarter decisions.</p>
             
             <div class="hero-buttons">
-                <button class="btn btn-primary">View Projects <span class="arrow">→</span></button>
-                <button class="btn btn-secondary">Contact Me</button>
+                <button class="btn btn-primary" data-section="projects">See Portfolio<span class="arrow">→</span></button>
+                <button class="btn btn-secondary" id="contact-btn">Get in Touch</button>
             </div>
 
             <h3 class="customers-heading">Trusted by Leading Brands</h3>
@@ -135,225 +138,328 @@
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2 class="section-title">Skills & Expertise</h2>
-            <p class="section-subtitle">A comprehensive toolkit for building data-driven solutions</p>
-
-            <div class="skills-grid">
-                <!-- Data & Analytics -->
-                <div class="skill-card">
-                    <div class="skill-icon data-analytics">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <h3>Data & Analytics</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">Excel</span>
-                        <span class="skill-tag">Power BI</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">Python</span>
-                    </div>
-                </div>
-
-                <!-- Development -->
-                <div class="skill-card highlighted">
-                    <div class="skill-icon development">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Development</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">FastAPI</span>
-                        <span class="skill-tag">React Native</span>
-                        <span class="skill-tag">Flutter</span>
-                    </div>
-                </div>
-
-                <!-- Web Development -->
-                <div class="skill-card">
-                    <div class="skill-icon web-dev">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3>Web Development</h3>
-                    <div class="skill-list">
-                        <span class="skill-tag">React</span>
-                        <span class="skill-tag">TypeScript</span>
-                        <span class="skill-tag">Tailwind CSS</span>
-                        <span class="skill-tag">Next.js</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Projects Section -->
     <section id="projects" class="projects">
         <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
+            <h2 class="section-title">Projects</h2>
             <p class="section-subtitle">Real-world solutions that combine data analysis with modern development</p>
 
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-icon sales">
-                        <i class="fas fa-chart-line"></i>
+            <div class="projects-carousel">
+                <div class="projects-track">
+                    <!-- Project 1 -->
+                <div class="project-wrapper">
+                    <div class="project-card-carousel">
+                        <div class="project-image">
+                            <div class="project-icon sales">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="project-hover-overlay">
+                            <a href="#" class="project-arrow-btn">→</a>
+                        </div>
                     </div>
-                    <h3>Sales Analytics Dashboard</h3>
-                    <p>Interactive Power BI dashboard tracking sales performance, customer trends, and revenue forecasting with real-time data integration.</p>
+                    <h3>Sales Analytics</h3>
                     <div class="project-tags">
                         <span>Power BI</span>
                         <span>SQL</span>
-                        <span>Excel</span>
-                        <span>Python</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
                     </div>
                 </div>
 
                 <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-icon mobile">
-                        <i class="fas fa-mobile-alt"></i>
+                <div class="project-wrapper">
+                    <div class="project-card-carousel">
+                        <div class="project-image">
+                            <div class="project-icon mobile">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </div>
+                        <div class="project-hover-overlay">
+                            <a href="#" class="project-arrow-btn">→</a>
+                        </div>
                     </div>
                     <h3>Mobile Expense Tracker</h3>
-                    <p>Cross-platform mobile app for personal finance management with budgeting, expense tracking, and financial insights.</p>
                     <div class="project-tags">
                         <span>React Native</span>
                         <span>Firebase</span>
-                        <span>TypeScript</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
                     </div>
                 </div>
 
                 <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-icon ecommerce">
-                        <i class="fas fa-shopping-cart"></i>
+                <div class="project-wrapper">
+                    <div class="project-card-carousel">
+                        <div class="project-image">
+                            <div class="project-icon ecommerce">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                        <div class="project-hover-overlay">
+                            <a href="#" class="project-arrow-btn">→</a>
+                        </div>
                     </div>
                     <h3>E-Commerce Platform</h3>
-                    <p>Full-stack web application with product catalog, shopping cart, payment integration, and admin dashboard.</p>
                     <div class="project-tags">
                         <span>React</span>
-                        <span>FastAPI</span>
                         <span>PostgreSQL</span>
-                        <span>Tailwind</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
                     </div>
                 </div>
 
                 <!-- Project 4 -->
-                <div class="project-card">
-                    <div class="project-icon analysis">
-                        <i class="fas fa-database"></i>
+                <div class="project-wrapper">
+                    <div class="project-card-carousel">
+                        <div class="project-image">
+                            <div class="project-icon analysis">
+                                <i class="fas fa-database"></i>
+                            </div>
+                        </div>
+                        <div class="project-hover-overlay">
+                            <a href="#" class="project-arrow-btn">→</a>
+                        </div>
                     </div>
-                    <h3>Customer Segmentation Analysis</h3>
-                    <p>Data science project using clustering algorithms to segment customers and identify key business opportunities.</p>
+                    <h3>Customer Segmentation</h3>
+                        <div class="project-tags">
+                            <span>Python</span>
+                            <span>scikit-learn</span>
+                        </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-wrapper">
+                    <div class="project-card-carousel">
+                        <div class="project-image">
+                            <div class="project-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                        </div>
+                        <div class="project-hover-overlay">
+                            <a href="#" class="project-arrow-btn">→</a>
+                        </div>
+                    </div>
+                    <h3>Portfolio Website</h3>
                     <div class="project-tags">
-                        <span>Python</span>
-                        <span>SQL</span>
-                        <span>scikit-learn</span>
-                        <span>Pandas</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                        <a href="#" class="project-link"><i class="fab fa-github"></i> GitHub</a>
+                        <span>React</span>
+                        <span>Tailwind CSS</span>
                     </div>
                 </div>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="carousel-button carousel-prev" id="projects-prev">
+                    <i class="fas fa-chevron-left"></i> BACK
+                </button>
+
+                <div class="carousel-progress">
+                    <div class="progress-bar"></div>
+                </div>
+
+                <button class="carousel-button carousel-next" id="projects-next">
+                    NEXT <i class="fas fa-chevron-right"></i>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
         <div class="container">
-            <h2 class="section-title">About Me</h2>
-
-            <div class="about-content">
-                <div class="about-text">
-                    <p>I'm <strong>Faruk</strong>, a data analyst and developer passionate about turning data into actionable insights and building scalable digital products.</p>
-                    <p>I combine analytics and software development to help businesses grow through smarter systems and better decisions. Whether it's creating interactive dashboards, building mobile applications, or developing robust APIs, I focus on delivering solutions that make a real impact.</p>
-                </div>
-
-                <div class="about-features">
-                    <div class="feature-item">
-                        <i class="fas fa-chart-bar"></i>
-                        <h4>Automating Reports</h4>
+            <h2 class="section-title">What Clients Say</h2>
+            <p class="section-subtitle">Testimonials from satisfied clients and partners</p>
+            
+            <div class="testimonial__inner">
+                <div class="testimonial-slider">
+                    <div class="testimonial-slide">
+                        <div class="testimonial_box">
+                            <div class="testimonial_box-inner">
+                                <div class="testimonial_box-top">
+                                    <div class="testimonial_box-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                    <div class="testimonial_box-text">
+                                        <p>Faruk delivered an exceptional analytics dashboard that transformed how we track business metrics. Highly professional and attentive to detail.</p>
+                                    </div>
+                                    <div class="testimonial_box-img">
+                                        <img src="https://i.ibb.co/hKgs8gm/profile.jpg" alt="Sarah Johnson">
+                                    </div>
+                                    <div class="testimonial_box-name">
+                                        <h4>Sarah Johnson</h4>
+                                    </div>
+                                    <div class="testimonial_box-job">
+                                        <p>CEO, Tech Startup</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="feature-item">
-                        <i class="fas fa-chart-pie"></i>
-                        <h4>Building Dashboards</h4>
+                    <div class="testimonial-slide">
+                        <div class="testimonial_box">
+                            <div class="testimonial_box-inner">
+                                <div class="testimonial_box-top">
+                                    <div class="testimonial_box-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                    <div class="testimonial_box-text">
+                                        <p>Working with Faruk was a game-changer. The mobile app he built exceeded our expectations and our users love it. Great communication throughout.</p>
+                                    </div>
+                                    <div class="testimonial_box-img">
+                                        <img src="https://i.ibb.co/hKgs8gm/profile.jpg" alt="Michael Chen">
+                                    </div>
+                                    <div class="testimonial_box-name">
+                                        <h4>Michael Chen</h4>
+                                    </div>
+                                    <div class="testimonial_box-job">
+                                        <p>Product Manager, FinTech</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="feature-item">
-                        <i class="fas fa-mobile-alt"></i>
-                        <h4>Creating Mobile Apps</h4>
+                    <div class="testimonial-slide">
+                        <div class="testimonial_box">
+                            <div class="testimonial_box-inner">
+                                <div class="testimonial_box-top">
+                                    <div class="testimonial_box-icon">
+                                        <i class="fas fa-quote-right"></i>
+                                    </div>
+                                    <div class="testimonial_box-text">
+                                        <p>The data analysis insights Faruk provided helped us optimize our operations and reduce costs significantly. Truly impressive work.</p>
+                                    </div>
+                                    <div class="testimonial_box-img">
+                                        <img src="https://i.ibb.co/hKgs8gm/profile.jpg" alt="Emma Rodriguez">
+                                    </div>
+                                    <div class="testimonial_box-name">
+                                        <h4>Emma Rodriguez</h4>
+                                    </div>
+                                    <div class="testimonial_box-job">
+                                        <p>Operations Director, E-Commerce</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Let's Work Together</h2>
-            <p class="section-subtitle">Have a project in mind? Let's discuss how we can turn your ideas into reality.</p>
 
-            <div class="contact-grid">
-                <a href="mailto:faruk@example.com" class="contact-card">
-                    <div class="contact-icon email">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <div class="contact-info">
-                        <h4>Email</h4>
-                        <p>faruk@example.com</p>
-                    </div>
-                </a>
 
-                <a href="https://linkedin.com/in/faruk" class="contact-card">
-                    <div class="contact-icon linkedin">
-                        <i class="fab fa-linkedin"></i>
-                    </div>
-                    <div class="contact-info">
-                        <h4>LinkedIn</h4>
-                        <p>linkedin.com/in/faruk</p>
-                    </div>
-                </a>
-
-                <a href="https://github.com/faruk" class="contact-card">
-                    <div class="contact-icon github">
-                        <i class="fab fa-github"></i>
-                    </div>
-                    <div class="contact-info">
-                        <h4>GitHub</h4>
-                        <p>github.com/faruk</p>
-                    </div>
-                </a>
-
-                <a href="https://wa.me/1234567890" class="contact-card">
-                    <div class="contact-icon whatsapp">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <div class="contact-info">
-                        <h4>WhatsApp</h4>
-                        <p>WhatsApp Chat</p>
-                    </div>
-                </a>
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="contact-modal">
+        <div class="contact-modal-content">
+            <span class="contact-modal-close">&times;</span>
+            <div class="contact-modal-header">
+                <h2>Keep in Touch</h2>
+                <div class="contact-modal-underline"></div>
             </div>
-
-            <div class="cta-section">
-                <h3>Ready to start your project?</h3>
-                <p>Let's create something amazing together</p>
-            </div>
+            
+            <form action="#" method="post" id="contact_form" class="contact-form">
+                <div class="form-row">
+                    <div class="form-group name">
+                        <label for="name"></label>
+                        <input type="text" placeholder="My name is" name="name" id="name_input" required>
+                    </div>
+                    <div class="form-group email">
+                        <label for="email"></label>
+                        <input type="email" placeholder="My e-mail is" name="email" id="email_input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group telephone">
+                        <label for="country_code"></label>
+                        <select name="country_code" id="country_code_input" required>
+                            <option disabled hidden selected>Country Code</option>
+                            <option value="+1">🇺🇸 +1 (USA)</option>
+                            <option value="+44">🇬🇧 +44 (UK)</option>
+                            <option value="+91">🇮🇳 +91 (India)</option>
+                            <option value="+86">🇨🇳 +86 (China)</option>
+                            <option value="+81">🇯🇵 +81 (Japan)</option>
+                            <option value="+49">🇩🇪 +49 (Germany)</option>
+                            <option value="+33">🇫🇷 +33 (France)</option>
+                            <option value="+39">🇮🇹 +39 (Italy)</option>
+                            <option value="+34">🇪🇸 +34 (Spain)</option>
+                            <option value="+61">🇦🇺 +61 (Australia)</option>
+                            <option value="+1">🇨🇦 +1 (Canada)</option>
+                            <option value="+55">🇧🇷 +55 (Brazil)</option>
+                            <option value="+234">🇳🇬 +234 (Nigeria)</option>
+                            <option value="+27">🇿🇦 +27 (South Africa)</option>
+                            <option value="+966">🇸🇦 +966 (Saudi Arabia)</option>
+                            <option value="+971">🇦🇪 +971 (UAE)</option>
+                            <option value="+60">🇲🇾 +60 (Malaysia)</option>
+                            <option value="+65">🇸🇬 +65 (Singapore)</option>
+                            <option value="+82">🇰🇷 +82 (South Korea)</option>
+                            <option value="+66">🇹🇭 +66 (Thailand)</option>
+                            <option value="+92">🇵🇰 +92 (Pakistan)</option>
+                            <option value="+880">🇧🇩 +880 (Bangladesh)</option>
+                            <option value="+84">🇻🇳 +84 (Vietnam)</option>
+                            <option value="+62">🇮🇩 +62 (Indonesia)</option>
+                            <option value="+63">🇵🇭 +63 (Philippines)</option>
+                            <option value="+90">🇹🇷 +90 (Turkey)</option>
+                            <option value="+47">🇳🇴 +47 (Norway)</option>
+                            <option value="+46">🇸🇪 +46 (Sweden)</option>
+                            <option value="+45">🇩🇰 +45 (Denmark)</option>
+                            <option value="+41">🇨🇭 +41 (Switzerland)</option>
+                            <option value="+43">🇦🇹 +43 (Austria)</option>
+                            <option value="+31">🇳🇱 +31 (Netherlands)</option>
+                            <option value="+32">🇧🇪 +32 (Belgium)</option>
+                            <option value="+353">🇮🇪 +353 (Ireland)</option>
+                            <option value="+358">🇫🇮 +358 (Finland)</option>
+                            <option value="+48">🇵🇱 +48 (Poland)</option>
+                            <option value="+30">🇬🇷 +30 (Greece)</option>
+                            <option value="+36">🇭🇺 +36 (Hungary)</option>
+                            <option value="+420">🇨🇿 +420 (Czech Republic)</option>
+                            <option value="+421">🇸🇰 +421 (Slovakia)</option>
+                            <option value="+40">🇷🇴 +40 (Romania)</option>
+                            <option value="+359">🇧🇬 +359 (Bulgaria)</option>
+                            <option value="+385">🇭🇷 +385 (Croatia)</option>
+                            <option value="+386">🇸🇮 +386 (Slovenia)</option>
+                            <option value="+39">🇻🇦 +39 (Vatican)</option>
+                            <option value="+1">🇲🇽 +1 (Mexico)</option>
+                            <option value="+503">🇸🇻 +503 (El Salvador)</option>
+                            <option value="+504">🇭🇳 +504 (Honduras)</option>
+                            <option value="+505">🇳🇮 +505 (Nicaragua)</option>
+                            <option value="+506">🇨🇷 +506 (Costa Rica)</option>
+                            <option value="+507">🇵🇦 +507 (Panama)</option>
+                            <option value="+508">🇵🇲 +508 (Saint Pierre)</option>
+                            <option value="+509">🇭🇹 +509 (Haiti)</option>
+                            <option value="+1">🇯🇲 +1 (Jamaica)</option>
+                            <option value="+1">🇧🇧 +1 (Barbados)</option>
+                            <option value="+1">🇵🇷 +1 (Puerto Rico)</option>
+                        </select>
+                    </div>
+                    <div class="form-group telephone-number">
+                        <label for="telephone"></label>
+                        <input type="text" placeholder="Phone number" name="telephone" id="telephone_input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group subject">
+                        <label for="subject"></label>
+                        <select placeholder="Subject line" name="subject" id="subject_input" required>
+                            <option disabled hidden selected>Subject line</option>
+                            <option>I'd like to start a project</option>
+                            <option>I'd like to ask a question</option>
+                            <option>I'd like to make a proposal</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group message">
+                        <label for="message"></label>
+                        <textarea name="message" placeholder="I'd like to chat about" id="message_input" cols="30" rows="5" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-submit">
+                        <input type="submit" value="Send Message" id="form_button" />
+                    </div>
+                </div>
+            </form>
         </div>
-    </section>
+    </div>
 
     <!-- Footer -->
     <footer class="footer">
@@ -367,9 +473,21 @@
         </div>
     </footer>
 
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

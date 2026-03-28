@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Faruk Adewale Yekeen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" x-data="{navigationOpen: false}">
+        <div class="navbar-container">
+            <button class="navbar-logo" onclick="window.location.href='index.html'">
+                <span>FAY</span>
+            </button>
+            <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html#projects" class="nav-button" @click="navigationOpen = false">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-button" @click="navigationOpen = false">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#testimonials" class="nav-button" @click="navigationOpen = false">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#contact" class="nav-button" @click="navigationOpen = false">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <button class="hamburger" @click="navigationOpen = !navigationOpen">
+                <span x-show.transition="!navigationOpen"></span>
+                <span></span>
+                <span x-show.transition="!navigationOpen"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-left">
+                    <h2>About</h2>
+                    <div class="about-text">
+                        <p>Welcome. I'm Faruk, a data analyst and full-stack developer. I started my career in data analysis over 5 years ago, learning on the job and building expertise in modern analytics tools and platforms.</p>
+                        <p>In 2020 I began focusing on full-stack development, building scalable applications and creating data-driven solutions. I've worked with startups and established companies, helping them leverage data and technology to drive growth.</p>
+                        <p>Currently, I specialize in combining analytics with modern development practices to deliver comprehensive business solutions. Whether it's creating interactive dashboards, building mobile applications, or developing robust backend systems, I focus on delivering solutions that make a real impact.</p>
+                        <p>I'm passionate about continuous learning and staying at the forefront of technology trends. Let's work together to turn your ideas into reality.</p>
+                    </div>
+                </div>
+
+                <div class="about-right">
+                    <h3>Get to know me</h3>
+                    <div class="about-menu">
+                        <a href="#" class="about-menu-item">
+                            <i class="fas fa-wrench"></i>
+                            <span>Skills</span>
+                        </a>
+                        <a href="#" class="about-menu-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Work History</span>
+                        </a>
+                        <a href="#" class="about-menu-item">
+                            <i class="fas fa-star"></i>
+                            <span>Recognition</span>
+                        </a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://via.placeholder.com/350x400" alt="Faruk A Yekeen">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Faruk Adewale Yekeen. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+</body>
+</html>

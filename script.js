@@ -1,11 +1,158 @@
 // Register ScrollTrigger and Flip
 gsap.registerPlugin(ScrollTrigger, Flip);
 
+// Clear ScrollTrigger on page load
+window.addEventListener('load', () => {
+    ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+    ScrollTrigger.refresh();
+});
+
+// Ensure hero is visible
+window.addEventListener('load', () => {
+    const hero = document.querySelector('.hero');
+    if (hero) {
+        hero.style.display = 'flex';
+        hero.style.opacity = '1';
+        hero.style.transform = 'none';
+    }
+});
+
+// Testimonial Slider Auto-Rotation
+document.addEventListener('DOMContentLoaded', function() {
+    const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+    console.log('Testimonial slides found:', testimonialSlides.length);
+    let currentTestimonialIndex = 0;
+    const totalTestimonials = testimonialSlides.length;
+    
+    function updateTestimonialPositions() {
+        testimonialSlides.forEach((slide, index) => {
+            // Remove all position classes
+            slide.classList.remove('left-slide', 'middle-slide', 'right-slide');
+            
+            // Calculate position relative to current index
+            let position = (index - currentTestimonialIndex + totalTestimonials) % totalTestimonials;
+            
+            if (position === 0) {
+                slide.classList.add('middle-slide');
+                console.log('Slide', index, '-> middle');
+            } else if (position === totalTestimonials - 1) {
+                slide.classList.add('left-slide');
+                console.log('Slide', index, '-> left');
+            } else if (position === 1) {
+                slide.classList.add('right-slide');
+                console.log('Slide', index, '-> right');
+            }
+        });
+    }
+    
+    // Initial update
+    updateTestimonialPositions();
+    
+    // Auto-rotate every 15 seconds
+    setInterval(() => {
+        currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+        updateTestimonialPositions();
+    }, 15000);
+
+    // Projects Carousel
+    let currentProjectIndex = 0;
+    const projectCards = document.querySelectorAll('.project-card-carousel');
+    const projectsTrack = document.querySelector('.projects-track');
+    const projectsCarousel = document.querySelector('.projects-carousel');
+    
+    if (projectsTrack && projectCards.length) {
+        const cardWidth = 260;
+        const cardGap = 32;
+        const cardsPerView = 3;
+        const totalSlides = projectCards.length;
+        const maxScroll = Math.max(0, totalSlides - cardsPerView);
+        
+        function updateCardScales() {
+            // Update scales and heights for cards based on position relative to center
+            const wrappers = document.querySelectorAll('.project-wrapper');
+            projectCards.forEach((card, index) => {
+                const wrapper = wrappers[index];
+                if (index === currentProjectIndex + 1) {
+                    // Middle card - tallest
+                    card.style.transform = 'scale(1.1)';
+                    card.classList.add('middle-card');
+                    if (wrapper) wrapper.classList.add('middle-project');
+                } else {
+                    card.style.transform = 'scale(1)';
+                    card.classList.remove('middle-card');
+                    if (wrapper) wrapper.classList.remove('middle-project');
+                }
+            });
+        }
+        
+        function updateProjectsCarousel() {
+            const offset = -(currentProjectIndex * (cardWidth + cardGap));
+            projectsTrack.style.transform = `translateX(${offset}px)`;
+            
+            // Update card scales
+            updateCardScales();
+            
+            // Update progress bar
+            const progress = ((currentProjectIndex + 1) / projectCards.length) * 100;
+            const progressBar = document.querySelector('.progress-bar');
+            if (progressBar) {
+                progressBar.style.width = progress + '%';
+            }
+        }
+        
+        const nextBtn = document.getElementById('projects-next');
+        const prevBtn = document.getElementById('projects-prev');
+        
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (currentProjectIndex < maxScroll) {
+                    currentProjectIndex++;
+                } else {
+                    currentProjectIndex = 0;
+                }
+                updateProjectsCarousel();
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentProjectIndex > 0) {
+                    currentProjectIndex--;
+                } else {
+                    currentProjectIndex = maxScroll;
+                }
+                updateProjectsCarousel();
+            });
+        }
+
+        // Initialize
+        updateProjectsCarousel();
+    }
+});
+
+// Contact Modal Functionality
+function openContactModal() {
+    const modal = document.getElementById('contact-modal');
+    if (modal) {
+        modal.style.display = 'block';
+    }
+}
+
+function closeContactModal() {
+    const modal = document.getElementById('contact-modal');
+    if (modal) {
+        modal.style.display = 'none';
+    }
+}
+
 // New Responsive Navigation
 document.addEventListener('DOMContentLoaded', function() {
-    const navButtons = document.querySelectorAll('.nav-button');
+    const navButtons = document.querySelectorAll('[data-section]');
     const navMenu = document.querySelector('.navbar-menu');
     const hamburger = document.querySelector('.hamburger');
+    const contactBtn = document.getElementById('contact-btn');
+    const modalClose = document.querySelector('.contact-modal-close');
+    const contactModal = document.getElementById('contact-modal');
     
     navButtons.forEach(button => {
         button.addEventListener('click', function(e) {
@@ -33,6 +180,44 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
+    
+    // Contact button opens modal
+    if (contactBtn) {
+        contactBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openContactModal();
+        });
+    }
+    
+    // Modal close button
+    if (modalClose) {
+        modalClose.addEventListener('click', function() {
+            closeContactModal();
+        });
+    }
+    
+    // Close modal when clicking outside the modal content
+    if (contactModal) {
+        window.addEventListener('click', function(event) {
+            if (event.target === contactModal) {
+                closeContactModal();
+            }
+        });
+    }
+    
+    // Form submission
+    const contactForm = document.getElementById('contact_form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            // You can add form submission logic here
+            // For now, just close the modal
+            console.log('Form submitted');
+            closeContactModal();
+            // Reset form
+            this.reset();
+        });
+    }
     
     // Hamburger animation on click
     if (hamburger) {
@@ -67,33 +252,15 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// Hero section animations
-gsap.timeline()
-    .from('.hero-title', {
-        opacity: 0,
-        y: 50,
-        duration: 0.8
-    })
-    .from('.hero-subtitle', {
-        opacity: 0,
-        y: 30,
-        duration: 0.6
-    }, '-=0.5')
-    .from('.hero-description', {
-        opacity: 0,
-        y: 30,
-        duration: 0.6
-    }, '-=0.5')
-    .from('.hero-buttons', {
-        opacity: 0,
-        y: 20,
-        duration: 0.6
-    }, '-=0.5')
-    .from('.social-links', {
-        opacity: 0,
-        y: 20,
-        duration: 0.6
-    }, '-=0.5');
+// Hero section - ensure elements are always visible
+document.addEventListener('DOMContentLoaded', function() {
+    const heroElements = document.querySelectorAll('.hero-title, .hero-description, .hero-buttons');
+    heroElements.forEach(el => {
+        el.style.opacity = '1';
+        el.style.transform = 'none';
+        el.style.visibility = 'visible';
+    });
+});
 
 // Skill cards animation on scroll
 gsap.utils.toArray('.skill-card').forEach((card, index) => {
@@ -108,33 +275,6 @@ gsap.utils.toArray('.skill-card').forEach((card, index) => {
         duration: 0.6,
         delay: index * 0.1
     });
-});
-
-// Project cards staggered animation
-const projectCards = gsap.utils.toArray('.project-card');
-projectCards.forEach((card, index) => {
-    gsap.from(card, {
-        scrollTrigger: {
-            trigger: card,
-            start: 'top 90%',
-            toggleActions: 'play none none none'
-        },
-        opacity: 0,
-        y: 40,
-        duration: 0.7,
-        delay: index * 0.12
-    });
-});
-
-// About section animation
-gsap.from('.about-content', {
-    scrollTrigger: {
-        trigger: '.about',
-        start: 'top 60%'
-    },
-    opacity: 0,
-    y: 50,
-    duration: 0.8
 });
 
 // Feature items hover animation
@@ -161,17 +301,6 @@ gsap.utils.toArray('.contact-card').forEach((card, index) => {
     });
 });
 
-// CTA section animation
-gsap.from('.cta-section', {
-    scrollTrigger: {
-        trigger: '.cta-section',
-        start: 'top 70%'
-    },
-    opacity: 0,
-    scale: 0.95,
-    duration: 0.8
-});
-
 // Button hover effects with GSAP
 document.querySelectorAll('.btn, .cta-btn').forEach(btn => {
     btn.addEventListener('mouseenter', () => {
@@ -182,18 +311,18 @@ document.querySelectorAll('.btn, .cta-btn').forEach(btn => {
     });
 });
 
-// Parallax effect for hero section
-gsap.to('.hero', {
-    scrollTrigger: {
-        trigger: '.hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 1,
-        markers: false
-    },
-    opacity: 0.8,
-    y: 100
-});
+// Parallax effect for hero section - disabled to prevent visibility issues
+// gsap.to('.hero', {
+//     scrollTrigger: {
+//         trigger: '.hero',
+//         start: 'top top',
+//         end: 'bottom top',
+//         scrub: 1,
+//         markers: false
+//     },
+//     opacity: 0.8,
+//     y: 100
+// });
 
 // Active navigation link
 window.addEventListener('scroll', () => {
@@ -254,53 +383,8 @@ document.querySelectorAll('.skill-card').forEach(card => {
     });
 });
 
-// Text reveal animation for hero
-const revealText = (text) => {
-    return text.split('').map(char => 
-        `<span class="char" style="display: inline-block; opacity: 0;">${char}</span>`
-    ).join('');
-};
-
-// Mobile menu functionality (for future mobile nav)
-const setupMobileMenu = () => {
-    // Add mobile menu toggle if needed
-};
-
-setupMobileMenu();
-
 // Preload animation on page load
 window.addEventListener('load', () => {
     document.body.style.opacity = '1';
 });
 
-// Add smooth scroll to elements
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-};
-
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, observerOptions);
-
-document.querySelectorAll('.skill-card, .project-card, .feature-item').forEach(el => {
-    observer.observe(el);
-});
-
-// Debug: Log actual section positions and heights
-console.log('=== Section Layout Debug ===');
-const sections = document.querySelectorAll('section');
-sections.forEach(section => {
-    console.log(`Section: ${section.id}`);
-    console.log(`  offsetTop: ${section.offsetTop}`);
-    console.log(`  offsetHeight: ${section.offsetHeight}`);
-    console.log(`  offsetParent: ${section.offsetParent?.tagName || 'null'}`);
-    console.log(`  computed position: ${getComputedStyle(section).position}`);
-    console.log(`  computed display: ${getComputedStyle(section).display}`);
-    console.log(`---`);
-});
