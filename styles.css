@@ -62,7 +62,7 @@ body::before::after {
 
 /* Navigation - Squishy Nav */
 .squishy-nav {
-    --background-ratio: calc(1200 / 52);
+    --background-ratio: calc(2000 / 52);
     --nav-size: 5rem;
     --nav-button-size: calc(0.9 * var(--nav-size));
     --background-width: calc(var(--background-ratio) * var(--nav-size));
