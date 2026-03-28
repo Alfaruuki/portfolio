@@ -526,6 +526,27 @@ body::before::after {
     justify-content: center;
 }
 
+/* Brand colors for each company */
+.customer-item:nth-child(5n+1) .customer-logo {
+    color: #4285F4; /* Google Blue */
+}
+
+.customer-item:nth-child(5n+2) .customer-logo {
+    color: #0A66C2; /* Meta/LinkedIn Blue */
+}
+
+.customer-item:nth-child(5n+3) .customer-logo {
+    color: #00A4EF; /* Microsoft Blue */
+}
+
+.customer-item:nth-child(5n+4) .customer-logo {
+    color: #FF9900; /* Amazon Orange */
+}
+
+.customer-item:nth-child(5n+5) .customer-logo {
+    color: #555555; /* Apple Gray */
+}
+
 .customer-name {
     font-size: 0.85rem;
     font-weight: 600;
