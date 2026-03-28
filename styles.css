@@ -142,8 +142,10 @@ body::before::after {
 
 .nav-links {
     display: grid;
-    grid-template-columns: repeat(var(--nav-links-total), var(--nav-button-size));
+    grid-template-columns: var(--nav-button-size) 1fr repeat(3, var(--nav-button-size));
     position: relative;
+    align-items: center;
+    gap: 1rem;
 }
 
 .nav-link {
