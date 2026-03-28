@@ -75,7 +75,7 @@ body::before::after {
     display: flex;
     justify-content: center;
     position: absolute;
-    top: 18rem;
+    top: 2rem;
     left: 22rem;
     right: 22rem;
     width: auto;
@@ -176,7 +176,7 @@ body::before::after {
     transition: opacity 0.3s ease;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #1f2937;
+    color: #7c3aed;
     pointer-events: none;
 }
 
