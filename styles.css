@@ -486,8 +486,10 @@ body::before::after {
 /* Sections */
 section {
     padding: 5rem 2rem;
-    position: relative;
+    position: static;
     z-index: 1;
+    display: block;
+    width: 100%;
 }
 
 .container {

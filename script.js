@@ -29,7 +29,7 @@ const squishyNav = (nav) => {
             
             if (sectionElement) {
                 console.log('Executing scroll...');
-                const yOffset = sectionElement.getBoundingClientRect().top + window.scrollY;
+                const yOffset = sectionElement.offsetTop;
                 console.log('Scroll to position:', yOffset);
                 window.scrollTo({
                     top: yOffset,
