@@ -75,7 +75,7 @@ body::before::after {
     display: flex;
     justify-content: center;
     position: absolute;
-    top: 2rem;
+    top: 1.5rem;
     left: 22rem;
     right: 22rem;
     width: auto;
@@ -344,7 +344,7 @@ body::before::after {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 20rem 2rem 2rem;
+    padding: 8rem 2rem 2rem;
     background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
     position: relative;
     z-index: 1;
@@ -574,6 +574,102 @@ body::before::after {
     100% {
         transform: translateX(-100%);
     }
+}
+
+/* Trust Section */
+.trust-section {
+    margin-top: 3rem;
+    text-align: center;
+}
+
+.trust-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 0.25rem;
+}
+
+.stat-divider {
+    width: 2px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.trust-badges {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-radius: 25px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.badge:hover {
+    background: rgba(124, 58, 237, 0.15);
+    border-color: rgba(124, 58, 237, 0.6);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.badge i {
+    font-size: 1rem;
+}
+
+.btn-certificates {
+    padding: 0.8rem 2rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+}
+
+.btn-certificates:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn-certificates:active {
+    transform: translateY(0);
 }
 
 /* Sections */
