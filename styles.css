@@ -490,6 +490,62 @@ body::before::after {
     animation: scrolling 1.5s infinite;
 }
 
+/* Customers Marquee */
+.customers-marquee {
+    width: 100%;
+    margin-top: 3rem;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem 0;
+    border-radius: 10px;
+}
+
+.marquee-track {
+    display: flex;
+    animation: marquee 30s linear infinite;
+    gap: 2rem;
+}
+
+.customer-item {
+    white-space: nowrap;
+    color: rgba(255, 255, 255, 0.8);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.customer-logo {
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.customer-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.customer-item:hover {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
 /* Sections */
 section {
     padding: 5rem 2rem;
