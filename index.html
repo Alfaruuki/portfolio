@@ -9,27 +9,40 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-inner">
-                <div class="nav-bg"></div>
-                <div class="nav-flip">
-                    <a href="#home" class="logo">
-                        <i class="fas fa-home"></i>
-                    </a>
-                </div>
-                <div class="nav-flip">
-                    <a href="#projects" class="nav-link">Projects</a>
-                </div>
-                <div class="nav-flip">
-                    <a href="#about" class="nav-link">About</a>
-                </div>
-                <div class="nav-flip">
-                    <a href="#blog" class="nav-link">Blog</a>
-                </div>
-                <div class="nav-flip">
-                    <a href="#contact" class="nav-link">Get in Touch</a>
-                </div>
+    <nav class="squishy-nav">
+        <div class="nav-links">
+            <div class="nav-link">
+                <button id="home" data-section="home" title="home">
+                    <i class="fas fa-home"></i>
+                </button>
+            </div>
+            <div class="nav-link">
+                <button id="projects" data-section="projects" title="projects">
+                    <i class="fas fa-briefcase"></i>
+                </button>
+            </div>
+            <div class="nav-link">
+                <button id="about" data-section="about" title="about">
+                    <i class="fas fa-user"></i>
+                </button>
+            </div>
+            <div class="nav-link">
+                <button id="blog" data-section="blog" title="blog">
+                    <i class="fas fa-pen"></i>
+                </button>
+            </div>
+            <div class="nav-link">
+                <button id="contact" data-section="contact" title="contact">
+                    <i class="fas fa-envelope"></i>
+                </button>
+            </div>
+            <div class="squish">
+                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 2000 52" style="enable-background:new 0 0 2000 52;" xml:space="preserve">
+                    <path vector-effect="non-scaling-stroke" d="M1048,4c-32,0-40,0-48,0s-16,0-48,0H-4v52h2008V4H1048z">
+                        <animate id="squish" begin="indeterminate" attributeName="d" dur="500ms" calcMode="spline" keyTimes="0;1" keySplines="0.5 0 0 1" fill="freeze" from="M1048,4c-32,0-40,0-48,0s-16,0-48,0H-4v52h2008V4H1048z" to="M1048,4c-24,0-20,28-48,28S976,4,952,4H-4v52h2008V4H1048z" />
+                        <animate id="unsquish" begin="indeterminate" attributeName="d" dur="500ms" calcMode="spline" keyTimes="0;1" keySplines="0.5 0 0 1" fill="freeze" from="M1048,4c-24,0-20,28-48,28S976,4,952,4H-4v52h2008V4H1048z" to="M1048,4c-32,0-40,0-48,0s-16,0-48,0H-4v52h2008V4H1048z" />
+                    </path>
+                </svg>
             </div>
         </div>
     </nav>

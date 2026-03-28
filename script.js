@@ -1,83 +1,78 @@
 // Register ScrollTrigger and Flip
 gsap.registerPlugin(ScrollTrigger, Flip);
 
-// Animated Navbar Background (similar to Jose Ocando's portfolio)
-const navInner = document.querySelector('.nav-inner');
-const navBg = document.querySelector('.nav-bg');
-const navFlips = document.querySelectorAll('.nav-flip');
-const navbar = document.querySelector('.navbar');
+// Squishy Navigation
+const squishyNav = (nav) => {
+    const squish = nav.querySelector('.squish');
+    const squishAnimation = squish.querySelector('#squish');
+    const unsquishAnimation = squish.querySelector('#unsquish');
+    const navLinks = nav.querySelectorAll('.nav-link button');
+    const animationDuration = parseInt(getComputedStyle(nav).getPropertyValue('--animation-duration'));
 
-navFlips.forEach(navFlip => {
-    navFlip.addEventListener('mouseenter', () => {
-        // Keep navbar visible enough for contrast
-        gsap.to(navbar, {
-            opacity: 0.4,
-            duration: 0.3,
-            ease: 'power2.out'
-        });
+    let noneSelected = true;
+    let activeIndex = null;
 
-        // Fade other nav items significantly
-        navFlips.forEach(item => {
-            if (item !== navFlip) {
-                gsap.to(item, {
-                    opacity: 0.25,
-                    duration: 0.3,
-                    ease: 'power2.out'
-                });
+    navLinks.forEach((navLink) => {
+        navLink.addEventListener('click', (e) => {
+            nav.dataset.activeIndex = 'none';
+            let playTransition = true;
+
+            // Smooth scroll to section
+            const sectionId = e.currentTarget.dataset.section;
+            const sectionElement = document.getElementById(sectionId);
+            if (sectionElement) {
+                sectionElement.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            navLinks.forEach((link, i) => {
+                if (link !== e.currentTarget) {
+                    if (link.dataset.state == 'active') {
+                        link.dataset.state = 'inactive';
+                    }
+                } else {
+                    activeIndex = i;
+                    if (link.dataset.state == 'active') {
+                        playTransition = false;
+                    } else {
+                        link.dataset.state = 'active';
+                    }
+                }
+            });
+
+            if (playTransition) {
+                const gridColumn = `${activeIndex + 1} / ${activeIndex + 2}`;
+
+                setTimeout(
+                    () => {
+                        squish.style.gridColumn = gridColumn;
+                    },
+                    noneSelected ? 0 : animationDuration
+                );
+
+                setTimeout(() => {
+                    nav.dataset.activeIndex = activeIndex + 1;
+                    squishAnimation.beginElement();
+                }, animationDuration);
+
+                if (noneSelected) {
+                    noneSelected = false;
+                } else {
+                    unsquishAnimation.beginElement();
+                }
             }
         });
-
-        // Keep hovered item at full opacity
-        gsap.to(navFlip, {
-            opacity: 1,
-            duration: 0.3,
-            ease: 'power2.out'
-        });
-
-        // Animate nav-bg to the hovered item and keep it fully visible
-        gsap.to(navBg, {
-            opacity: 1,
-            duration: 0.3,
-            ease: 'power2.out'
-        });
-        const state = Flip.getState(navBg);
-        navFlip.appendChild(navBg);
-        Flip.from(state, {
-            duration: 0.4,
-            ease: 'power4.out'
-        });
     });
-});
+};
 
-navInner.addEventListener('mouseleave', () => {
-    // Restore nav-bg opacity
-    gsap.to(navBg, {
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-    });
-    // Restore all items to full opacity
-    gsap.to(navFlips, {
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-    });
+// Initialize squishy nav
+const nav = document.querySelector('.squishy-nav');
+if (nav) {
+    squishyNav(nav);
+    // Click home by default
+    document.getElementById('home').click();
+}
 
-    // Fade navbar background back in
-    gsap.to(navbar, {
-        opacity: 1,
-        duration: 0.3,
-        ease: 'power2.out'
-    });
-
-    // Return nav-bg to original position
-    const state = Flip.getState(navBg);
-    navInner.appendChild(navBg);
-    Flip.from(state, {
-        duration: 0.4,
-        ease: 'power4.out'
-    });
-});
+// Rest of animations for other page sections
 
 // Navigation scroll effect
 window.addEventListener('scroll', () => {
