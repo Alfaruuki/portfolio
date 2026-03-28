@@ -14,17 +14,22 @@ const squishyNav = (nav) => {
 
     navLinks.forEach((navLink) => {
         navLink.addEventListener('click', (e) => {
+            console.log('Navigation clicked:', e.currentTarget.id);
             nav.dataset.activeIndex = 'none';
             let playTransition = true;
 
             // Smooth scroll to section
             const sectionId = e.currentTarget.dataset.section;
+            console.log('Scrolling to section:', sectionId);
             const sectionElement = document.getElementById(sectionId);
+            console.log('Section element found:', sectionElement);
             if (sectionElement) {
                 sectionElement.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
                 });
+            } else {
+                console.error('Section not found:', sectionId);
             }
 
             navLinks.forEach((link, i) => {
@@ -79,10 +84,11 @@ if (nav) {
 
 // Navigation scroll effect
 window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-    } else {
-        navbar.style.boxShadow = 'none';
+    const nav = document.querySelector('.squishy-nav');
+    if (nav && window.scrollY > 50) {
+        nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+    } else if (nav) {
+        nav.style.boxShadow = 'none';
     }
 });
 
