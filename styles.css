@@ -80,7 +80,6 @@ body::before::after {
     width: 100%;
     z-index: 1000;
     pointer-events: auto;
-    padding: 0 2rem;
 }
 
 .squishy-nav[data-active-index="1"] .nav-link:nth-of-type(n+2) {
