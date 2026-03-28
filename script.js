@@ -29,9 +29,11 @@ const squishyNav = (nav) => {
             
             if (sectionElement) {
                 console.log('Executing scroll...');
-                sectionElement.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
+                const yOffset = sectionElement.getBoundingClientRect().top + window.scrollY;
+                console.log('Scroll to position:', yOffset);
+                window.scrollTo({
+                    top: yOffset,
+                    behavior: 'smooth'
                 });
             } else {
                 console.error('Section not found:', sectionId);
@@ -251,10 +253,10 @@ window.addEventListener('scroll', () => {
         }
     });
 
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').slice(1) === current) {
-            link.classList.add('active');
+    document.querySelectorAll('.nav-link button').forEach(button => {
+        button.classList.remove('active');
+        if (button.dataset.section === current) {
+            button.classList.add('active');
         }
     });
 });
