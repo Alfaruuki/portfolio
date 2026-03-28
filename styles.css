@@ -72,11 +72,10 @@ body::before::after {
     z-index: 1000;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     padding: 0;
+    width: 100%;
 }
 
 .navbar-container {
-    max-width: 1400px;
-    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -86,7 +85,7 @@ body::before::after {
 }
 
 .navbar-logo {
-    font-size: 1.5rem;
+    font-size: 1rem;
     font-weight: 700;
     background: linear-gradient(135deg, var(--primary), var(--secondary));
     -webkit-background-clip: text;
@@ -94,6 +93,7 @@ body::before::after {
     background-clip: text;
     cursor: pointer;
     transition: transform 0.3s ease;
+    letter-spacing: 0.5px;
 }
 
 .navbar-logo:hover {
