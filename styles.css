@@ -83,6 +83,8 @@ body::before::after {
     pointer-events: auto;
     overflow: hidden;
     border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 0.3rem;
 }
 
 .squishy-nav[data-active-index="1"] .nav-link:nth-of-type(n+2) {
@@ -132,7 +134,7 @@ body::before::after {
 }
 
 .squish svg path {
-    fill: #e8e5dd;
+    fill: #ffffff;
     stroke: #1f2937;
     stroke-width: 2px;
     filter: drop-shadow(0 -4px 12px rgba(124, 58, 237, 0.2));
