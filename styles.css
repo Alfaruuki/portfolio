@@ -72,8 +72,8 @@ body::before::after {
 
     display: flex;
     justify-content: center;
-    position: absolute;
-    top: 15rem;
+    position: fixed;
+    top: 1rem;
     left: 0;
     right: 0;
     width: 100%;
