@@ -152,6 +152,25 @@ body::before::after {
     position: relative;
     transition: color var(--animation-duration) ease var(--animation-duration);
     color: #1f2937;
+    flex-direction: column;
+}
+
+.nav-label {
+    position: absolute;
+    bottom: -2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1f2937;
+    pointer-events: none;
+}
+
+.nav-link button:hover .nav-label {
+    opacity: 1;
 }
 
 .nav-link button > * {
