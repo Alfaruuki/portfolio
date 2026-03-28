@@ -12,18 +12,23 @@ const squishyNav = (nav) => {
     let noneSelected = true;
     let activeIndex = null;
 
-    navLinks.forEach((navLink) => {
-        navLink.addEventListener('click', (e) => {
-            console.log('Navigation clicked:', e.currentTarget.id);
+    navLinks.forEach((navLink, index) => {
+        navLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('Navigation clicked:', this.id);
             nav.dataset.activeIndex = 'none';
             let playTransition = true;
 
             // Smooth scroll to section
-            const sectionId = e.currentTarget.dataset.section;
+            const sectionId = this.dataset.section;
             console.log('Scrolling to section:', sectionId);
             const sectionElement = document.getElementById(sectionId);
-            console.log('Section element found:', sectionElement);
+            console.log('Section element found:', !!sectionElement);
+            
             if (sectionElement) {
+                console.log('Executing scroll...');
                 sectionElement.scrollIntoView({
                     behavior: 'smooth',
                     block: 'start'
@@ -32,8 +37,9 @@ const squishyNav = (nav) => {
                 console.error('Section not found:', sectionId);
             }
 
+            // Update button states
             navLinks.forEach((link, i) => {
-                if (link !== e.currentTarget) {
+                if (link !== this) {
                     if (link.dataset.state == 'active') {
                         link.dataset.state = 'inactive';
                     }
