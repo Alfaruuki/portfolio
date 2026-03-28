@@ -47,6 +47,7 @@ body::before {
     z-index: 0;
     filter: brightness(2.5) drop-shadow(0 0 8px rgba(255, 255, 255, 1));
     pointer-events: none;
+    clip-path: inset(0 0 calc(100% - 15rem) 0);
 }
 
 body::before::after {
@@ -81,7 +82,7 @@ body::before::after {
     z-index: 1000;
     pointer-events: auto;
     overflow: hidden;
-    border-radius: 50px;
+    border-radius: 20px;
 }
 
 .squishy-nav[data-active-index="1"] .nav-link:nth-of-type(n+2) {
