@@ -75,11 +75,13 @@ body::before::after {
     justify-content: center;
     position: fixed;
     top: 15rem;
-    left: 0;
-    right: 0;
-    width: 100%;
+    left: 22rem;
+    right: 22rem;
+    width: auto;
     z-index: 1000;
     pointer-events: auto;
+    overflow: hidden;
+    border-radius: 50px;
 }
 
 .squishy-nav[data-active-index="1"] .nav-link:nth-of-type(n+2) {
