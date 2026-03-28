@@ -17,11 +17,16 @@ const squishyNav = (nav) => {
             nav.dataset.activeIndex = 'none';
             let playTransition = true;
 
-            // Smooth scroll to section
+            // Smooth scroll to section with navbar offset
             const sectionId = e.currentTarget.dataset.section;
             const sectionElement = document.getElementById(sectionId);
             if (sectionElement) {
-                sectionElement.scrollIntoView({ behavior: 'smooth' });
+                const navHeight = 120; // Approximate height of fixed navbar
+                const elementPosition = sectionElement.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo({
+                    top: elementPosition - navHeight,
+                    behavior: 'smooth'
+                });
             }
 
             navLinks.forEach((link, i) => {
