@@ -29,8 +29,12 @@ const squishyNav = (nav) => {
             
             if (sectionElement) {
                 console.log('Executing scroll...');
-                const yOffset = sectionElement.offsetTop;
-                console.log('Scroll to position:', yOffset);
+                console.log('Section element ID:', sectionElement.id);
+                console.log('Section element offsetTop (raw):', sectionElement.offsetTop);
+                const nav = document.querySelector('.squishy-nav');
+                const navHeight = nav ? nav.offsetHeight : 0;
+                const yOffset = sectionElement.offsetTop - navHeight - 20;
+                console.log('Scroll to position:', yOffset, '(offsetTop:', sectionElement.offsetTop, '- navHeight:', navHeight, '- 20)');
                 window.scrollTo({
                     top: yOffset,
                     behavior: 'smooth'
@@ -85,7 +89,7 @@ const nav = document.querySelector('.squishy-nav');
 if (nav) {
     squishyNav(nav);
     // Click home by default
-    document.getElementById('home').click();
+    document.querySelector('button[data-section="home"]').click();
 }
 
 // Rest of animations for other page sections
