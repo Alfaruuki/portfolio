@@ -338,3 +338,16 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll('.skill-card, .project-card, .feature-item').forEach(el => {
     observer.observe(el);
 });
+
+// Debug: Log actual section positions and heights
+console.log('=== Section Layout Debug ===');
+const sections = document.querySelectorAll('section');
+sections.forEach(section => {
+    console.log(`Section: ${section.id}`);
+    console.log(`  offsetTop: ${section.offsetTop}`);
+    console.log(`  offsetHeight: ${section.offsetHeight}`);
+    console.log(`  offsetParent: ${section.offsetParent?.tagName || 'null'}`);
+    console.log(`  computed position: ${getComputedStyle(section).position}`);
+    console.log(`  computed display: ${getComputedStyle(section).display}`);
+    console.log(`---`);
+});
