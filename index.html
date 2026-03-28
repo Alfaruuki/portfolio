@@ -6,49 +6,39 @@
     <title>Faruk Adewale Yekeen - Data Analyst & Full-Stack Developer</title>
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body>
     <!-- Navigation -->
-    <nav class="squishy-nav">
-        <div class="nav-links">
-            <div class="nav-link">
-                <button data-section="home" title="home">
-                    <i class="fas fa-home"></i>
-                    <span class="nav-label">Home</span>
-                </button>
+    <nav class="navbar" x-data="{navigationOpen: false}">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span>FA</span>
             </div>
-            <div class="nav-link">
-                <button data-section="projects" title="projects">
-                    <i class="fas fa-briefcase"></i>
-                    <span class="nav-label">Projects</span>
-                </button>
+            <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <button data-section="home" class="nav-button">Home</button>
+                    </li>
+                    <li class="nav-item">
+                        <button data-section="projects" class="nav-button">Projects</button>
+                    </li>
+                    <li class="nav-item">
+                        <button data-section="about" class="nav-button">About</button>
+                    </li>
+                    <li class="nav-item">
+                        <button data-section="skills" class="nav-button">Skills</button>
+                    </li>
+                    <li class="nav-item">
+                        <button data-section="contact" class="nav-button">Contact</button>
+                    </li>
+                </ul>
             </div>
-            <div class="nav-link">
-                <button data-section="about" title="about">
-                    <i class="fas fa-user"></i>
-                    <span class="nav-label">About</span>
-                </button>
-            </div>
-            <div class="nav-link">
-                <button data-section="skills" title="skills">
-                    <i class="fas fa-star"></i>
-                    <span class="nav-label">Skills</span>
-                </button>
-            </div>
-            <div class="nav-link">
-                <button data-section="contact" title="contact">
-                    <i class="fas fa-envelope"></i>
-                    <span class="nav-label">Contact</span>
-                </button>
-            </div>
-            <div class="squish">
-                <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 2000 52" style="enable-background:new 0 0 2000 52;" xml:space="preserve">
-                    <path vector-effect="non-scaling-stroke" d="M1048,4c-32,0-40,0-48,0s-16,0-48,0H-4v52h2008V4H1048z">
-                        <animate id="squish" begin="indeterminate" attributeName="d" dur="500ms" calcMode="spline" keyTimes="0;1" keySplines="0.5 0 0 1" fill="freeze" from="M1048,4c-32,0-40,0-48,0s-16,0-48,0H-4v52h2008V4H1048z" to="M1048,4c-24,0-20,28-48,28S976,4,952,4H-4v52h2008V4H1048z" />
-                        <animate id="unsquish" begin="indeterminate" attributeName="d" dur="500ms" calcMode="spline" keyTimes="0;1" keySplines="0.5 0 0 1" fill="freeze" from="M1048,4c-24,0-20,28-48,28S976,4,952,4H-4v52h2008V4H1048z" to="M1048,4c-32,0-40,0-48,0s-16,0-48,0H-4v52h2008V4H1048z" />
-                    </path>
-                </svg>
-            </div>
+            <button class="hamburger" @click="navigationOpen = !navigationOpen" :class="{'active': navigationOpen}">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 

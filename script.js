@@ -1,106 +1,55 @@
 // Register ScrollTrigger and Flip
 gsap.registerPlugin(ScrollTrigger, Flip);
 
-// Squishy Navigation
-const squishyNav = (nav) => {
-    const squish = nav.querySelector('.squish');
-    const squishAnimation = squish.querySelector('#squish');
-    const unsquishAnimation = squish.querySelector('#unsquish');
-    const navLinks = nav.querySelectorAll('.nav-link button');
-    const animationDuration = parseInt(getComputedStyle(nav).getPropertyValue('--animation-duration'));
-
-    let noneSelected = true;
-    let activeIndex = null;
-
-    navLinks.forEach((navLink, index) => {
-        navLink.addEventListener('click', function(e) {
+// New Responsive Navigation
+document.addEventListener('DOMContentLoaded', function() {
+    const navButtons = document.querySelectorAll('.nav-button');
+    const navMenu = document.querySelector('.navbar-menu');
+    const hamburger = document.querySelector('.hamburger');
+    
+    navButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
             e.preventDefault();
-            e.stopPropagation();
-            
-            console.log('Navigation clicked:', this.id);
-            nav.dataset.activeIndex = 'none';
-            let playTransition = true;
-
-            // Smooth scroll to section
             const sectionId = this.dataset.section;
-            console.log('Scrolling to section:', sectionId);
             const sectionElement = document.getElementById(sectionId);
-            console.log('Section element found:', !!sectionElement);
             
             if (sectionElement) {
-                console.log('Executing scroll...');
-                console.log('Section element ID:', sectionElement.id);
-                console.log('Section element offsetTop (raw):', sectionElement.offsetTop);
-                const nav = document.querySelector('.squishy-nav');
-                const navHeight = nav ? nav.offsetHeight : 0;
-                const yOffset = sectionElement.offsetTop - navHeight - 20;
-                console.log('Scroll to position:', yOffset, '(offsetTop:', sectionElement.offsetTop, '- navHeight:', navHeight, '- 20)');
+                const navbar = document.querySelector('.navbar');
+                const navbarHeight = navbar ? navbar.offsetHeight : 0;
+                const yOffset = sectionElement.offsetTop - navbarHeight - 20;
+                
                 window.scrollTo({
                     top: yOffset,
                     behavior: 'smooth'
                 });
-            } else {
-                console.error('Section not found:', sectionId);
-            }
-
-            // Update button states
-            navLinks.forEach((link, i) => {
-                if (link !== this) {
-                    if (link.dataset.state == 'active') {
-                        link.dataset.state = 'inactive';
+                
+                // Close mobile menu after navigation
+                if (navMenu) {
+                    const alpineEl = navMenu.__x;
+                    if (alpineEl && alpineEl.$data) {
+                        alpineEl.$data.navigationOpen = false;
                     }
-                } else {
-                    activeIndex = i;
-                    if (link.dataset.state == 'active') {
-                        playTransition = false;
-                    } else {
-                        link.dataset.state = 'active';
-                    }
-                }
-            });
-
-            if (playTransition) {
-                const gridColumn = `${activeIndex + 1} / ${activeIndex + 2}`;
-
-                setTimeout(
-                    () => {
-                        squish.style.gridColumn = gridColumn;
-                    },
-                    noneSelected ? 0 : animationDuration
-                );
-
-                setTimeout(() => {
-                    nav.dataset.activeIndex = activeIndex + 1;
-                    squishAnimation.beginElement();
-                }, animationDuration);
-
-                if (noneSelected) {
-                    noneSelected = false;
-                } else {
-                    unsquishAnimation.beginElement();
                 }
             }
         });
     });
-};
+    
+    // Hamburger animation on click
+    if (hamburger) {
+        hamburger.addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+    }
+});
 
-// Initialize squishy nav
-const nav = document.querySelector('.squishy-nav');
-if (nav) {
-    squishyNav(nav);
-    // Click home by default
-    document.querySelector('button[data-section="home"]').click();
-}
-
-// Rest of animations for other page sections
-
+// GSAP Animations
 // Navigation scroll effect
 window.addEventListener('scroll', () => {
-    const nav = document.querySelector('.squishy-nav');
-    if (nav && window.scrollY > 50) {
-        nav.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-    } else if (nav) {
-        nav.style.boxShadow = 'none';
+    const navbar = document.querySelector('.navbar');
+    if (navbar && window.scrollY > 50) {
+        navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+    } else if (navbar) {
+        navbar.style.boxShadow = 'none';
     }
 });
 
