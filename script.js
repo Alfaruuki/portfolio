@@ -1,3 +1,22 @@
+// Initialize Vapor Text Effect
+document.addEventListener('DOMContentLoaded', function() {
+    initVaporTextEffect({
+        canvasId: 'vapor-canvas',
+        texts: ['Data Analyst', 'Full-Stack Developer', 'AI Solutions Expert'],
+        fontFamily: 'Poppins, sans-serif',
+        fontSize: 70,
+        fontWeight: 800,
+        color: 'rgb(255, 255, 255)',
+        spread: 5,
+        density: 5,
+        vaporizeDuration: 2,
+        fadeInDuration: 1,
+        waitDuration: 0.5,
+        direction: 'left-to-right',
+        alignment: 'center'
+    });
+});
+
 // Initialize Data Grid Hero
 document.addEventListener('DOMContentLoaded', function() {
     initDataGridHero({

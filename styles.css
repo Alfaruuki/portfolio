@@ -277,6 +277,25 @@ body::before::after {
     text-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
 }
 
+/* Vapor Text Container */
+.vapor-text-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1.5rem 0;
+    pointer-events: none;
+}
+
+#vapor-canvas {
+    width: 100% !important;
+    height: auto !important;
+    display: block;
+}
+
 .hero-subtitle {
     font-size: 1.5rem;
     color: rgba(255, 255, 255, 0.9);
