@@ -168,6 +168,7 @@ body::before::after {
     cursor: pointer;
     transition: all 0.3s ease;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    text-decoration: none;
 }
 
 @media (min-width: 1024px) {
@@ -236,42 +237,57 @@ body::before::after {
     text-align: center;
     padding: 0.5rem 2rem 2rem;
     margin-top: 60px;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.05) 0%, rgba(6, 182, 212, 0.05) 100%);
     position: relative;
     z-index: 1;
+    overflow: hidden;
+}
+
+.shader-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+    touch-action: none;
 }
 
 .hero-content {
     max-width: 1200px;
     animation: fadeInUp 1s ease-out;
+    position: relative;
+    z-index: 10;
 }
 
 .hero-title {
     font-size: clamp(2.5rem, 8vw, 4rem);
     font-weight: 800;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     margin-bottom: 0.3rem;
     margin-top: -2.5rem;
     letter-spacing: -1px;
+    text-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
 }
 
 .hero-subtitle {
     font-size: 1.5rem;
-    color: var(--text-light);
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 0.5rem;
     font-weight: 500;
 }
 
 .hero-description {
     font-size: 1.1rem;
-    color: var(--text-light);
+    color: rgba(255, 255, 255, 0.8);
     margin-bottom: 2.5rem;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
 .hero-buttons {
@@ -293,17 +309,19 @@ body::before::after {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
 }
 
 .btn-primary {
-    background: var(--primary);
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
     color: white;
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
 }
 
 .btn-primary:hover {
-    background: var(--primary-dark);
+    background: linear-gradient(135deg, #6d28d9, #0891b2);
     transform: translateY(-3px);
-    box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+    box-shadow: 0 20px 40px rgba(124, 58, 237, 0.5), 0 0 30px rgba(6, 182, 212, 0.3);
 }
 
 .btn-primary .arrow {
@@ -315,15 +333,18 @@ body::before::after {
 }
 
 .btn-secondary {
-    background: transparent;
-    color: var(--primary);
-    border: 2px solid var(--primary);
+    background: rgba(124, 58, 237, 0.1);
+    color: #06B6D4;
+    border: 2px solid #06B6D4;
+    backdrop-filter: blur(8px);
 }
 
 .btn-secondary:hover {
-    background: var(--primary);
+    background: rgba(6, 182, 212, 0.2);
     color: white;
+    border-color: #06B6D4;
     transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
 }
 
 .social-links {
@@ -387,18 +408,21 @@ body::before::after {
     text-align: center;
     font-size: 1.1rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.8);
     margin-top: 4rem;
     margin-bottom: 1.5rem;
     letter-spacing: 0.5px;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
 }
 
 .customers-marquee {
     width: 100%;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(124, 58, 237, 0.1);
     padding: 2.5rem 9rem;
     border-radius: 10px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(124, 58, 237, 0.2);
 }
 
 .marquee-track {
@@ -491,22 +515,24 @@ body::before::after {
 .stat-number {
     font-size: 1.8rem;
     font-weight: 700;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    text-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
 }
 
 .stat-label {
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.7);
     margin-top: 0.25rem;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
 }
 
 .stat-divider {
     width: 2px;
     height: 40px;
-    background: rgba(255, 255, 255, 0.2);
+    background: linear-gradient(180deg, rgba(124, 58, 237, 0.3), rgba(6, 182, 212, 0.3));
 }
 
 .trust-badges {
@@ -522,29 +548,32 @@ body::before::after {
     align-items: center;
     gap: 0.5rem;
     padding: 0.6rem 1.2rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(124, 58, 237, 0.3);
+    background: rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.4);
     border-radius: 25px;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.9);
     font-size: 0.9rem;
     font-weight: 500;
     transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
 }
 
 .badge:hover {
-    background: rgba(124, 58, 237, 0.15);
-    border-color: rgba(124, 58, 237, 0.6);
+    background: rgba(124, 58, 237, 0.2);
+    border-color: rgba(6, 182, 212, 0.8);
     color: #ffffff;
     transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
 }
 
 .badge i {
     font-size: 1rem;
+    color: #06B6D4;
 }
 
 .btn-certificates {
     padding: 0.8rem 2rem;
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    background: linear-gradient(135deg, #7C3AED, #06B6D4);
     color: white;
     border: none;
     border-radius: 25px;
@@ -552,12 +581,13 @@ body::before::after {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
 }
 
 .btn-certificates:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+    box-shadow: 0 6px 25px rgba(124, 58, 237, 0.5), 0 0 20px rgba(6, 182, 212, 0.3);
 }
 
 .btn-certificates:active {

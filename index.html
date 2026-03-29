@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="shader-hero.js"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -45,8 +46,10 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Shader Background -->
     <section id="home" class="hero">
+        <canvas id="shader-canvas" class="shader-background"></canvas>
+        
         <div class="hero-content">
             <p class="hero-description">Hey, welcome to my portfolio! I'm Faruk Adewale Yekeen, a passionate</p>
             <h1 class="hero-title">Data Analyst & Full-Stack Developer</h1>
@@ -464,11 +467,11 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2026 All rights reserved.</p>
+            <p>&copy; 2026. All rights reserved.</p>
             <div class="footer-links">
-                <a href="#">Privacy</a>
-                <a href="#">Terms</a>
-                <a href="#" id="footer-contact-btn">Contact</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="cookie-policy.html">Cookies</a>
             </div>
         </div>
     </footer>

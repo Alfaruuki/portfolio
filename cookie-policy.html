@@ -30,7 +30,7 @@
                         <a href="index.html#testimonials" class="nav-button" @click="navigationOpen = false">Testimonials</a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.html" id="contact-btn-nav" class="nav-button" @click="navigationOpen = false">Contact</a>
+                        <a href="#" id="contact-btn-nav" class="nav-button" @click="navigationOpen = false">Contact</a>
                     </li>
                 </ul>
             </div>
@@ -94,15 +94,133 @@
                 <p>I may update this Cookie Policy from time to time to reflect changes in our cookie practices or for other operational, legal, or regulatory reasons. Your continued use of the website signifies your agreement to this Cookie Policy as amended.</p>
 
                 <h2>8. Contact</h2>
-                <p>If you have questions about this Cookie Policy, please <a href="index.html">contact me</a>.</p>
+                <p>If you have questions about this Cookie Policy, please <a href="#" id="policy-contact-link">contact me</a>.</p>
             </div>
         </div>
     </section>
 
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="contact-modal">
+        <div class="contact-modal-content">
+            <span class="contact-modal-close">&times;</span>
+            <div class="contact-modal-header">
+                <h2>Keep in Touch</h2>
+                <div class="contact-modal-underline"></div>
+            </div>
+            
+            <form action="#" method="post" id="contact_form" class="contact-form">
+                <div class="form-row">
+                    <div class="form-group name">
+                        <label for="name"></label>
+                        <input type="text" placeholder="My name is" name="name" id="name_input" required>
+                    </div>
+                    <div class="form-group email">
+                        <label for="email"></label>
+                        <input type="email" placeholder="My e-mail is" name="email" id="email_input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group telephone">
+                        <label for="country_code"></label>
+                        <select name="country_code" id="country_code_input" required>
+                            <option disabled hidden selected>Country Code</option>
+                            <option value="+1">🇺🇸 +1 (USA)</option>
+                            <option value="+44">🇬🇧 +44 (UK)</option>
+                            <option value="+91">🇮🇳 +91 (India)</option>
+                            <option value="+86">🇨🇳 +86 (China)</option>
+                            <option value="+81">🇯🇵 +81 (Japan)</option>
+                            <option value="+49">🇩🇪 +49 (Germany)</option>
+                            <option value="+33">🇫🇷 +33 (France)</option>
+                            <option value="+39">🇮🇹 +39 (Italy)</option>
+                            <option value="+34">🇪🇸 +34 (Spain)</option>
+                            <option value="+61">🇦🇺 +61 (Australia)</option>
+                            <option value="+1">🇨🇦 +1 (Canada)</option>
+                            <option value="+55">🇧🇷 +55 (Brazil)</option>
+                            <option value="+234">🇳🇬 +234 (Nigeria)</option>
+                            <option value="+27">🇿🇦 +27 (South Africa)</option>
+                            <option value="+966">🇸🇦 +966 (Saudi Arabia)</option>
+                            <option value="+971">🇦🇪 +971 (UAE)</option>
+                            <option value="+60">🇲🇾 +60 (Malaysia)</option>
+                            <option value="+65">🇸🇬 +65 (Singapore)</option>
+                            <option value="+82">🇰🇷 +82 (South Korea)</option>
+                            <option value="+66">🇹🇭 +66 (Thailand)</option>
+                            <option value="+92">🇵🇰 +92 (Pakistan)</option>
+                            <option value="+880">🇧🇩 +880 (Bangladesh)</option>
+                            <option value="+84">🇻🇳 +84 (Vietnam)</option>
+                            <option value="+62">🇮🇩 +62 (Indonesia)</option>
+                            <option value="+63">🇵🇭 +63 (Philippines)</option>
+                            <option value="+90">🇹🇷 +90 (Turkey)</option>
+                            <option value="+47">🇳🇴 +47 (Norway)</option>
+                            <option value="+46">🇸🇪 +46 (Sweden)</option>
+                            <option value="+45">🇩🇰 +45 (Denmark)</option>
+                            <option value="+41">🇨🇭 +41 (Switzerland)</option>
+                            <option value="+43">🇦🇹 +43 (Austria)</option>
+                            <option value="+31">🇳🇱 +31 (Netherlands)</option>
+                            <option value="+32">🇧🇪 +32 (Belgium)</option>
+                            <option value="+353">🇮🇪 +353 (Ireland)</option>
+                            <option value="+358">🇫🇮 +358 (Finland)</option>
+                            <option value="+48">🇵🇱 +48 (Poland)</option>
+                            <option value="+30">🇬🇷 +30 (Greece)</option>
+                            <option value="+36">🇭🇺 +36 (Hungary)</option>
+                            <option value="+420">🇨🇿 +420 (Czech Republic)</option>
+                            <option value="+421">🇸🇰 +421 (Slovakia)</option>
+                            <option value="+40">🇷🇴 +40 (Romania)</option>
+                            <option value="+359">🇧🇬 +359 (Bulgaria)</option>
+                            <option value="+385">🇭🇷 +385 (Croatia)</option>
+                            <option value="+386">🇸🇮 +386 (Slovenia)</option>
+                            <option value="+39">🇻🇦 +39 (Vatican)</option>
+                            <option value="+1">🇲🇽 +1 (Mexico)</option>
+                            <option value="+503">🇸🇻 +503 (El Salvador)</option>
+                            <option value="+504">🇭🇳 +504 (Honduras)</option>
+                            <option value="+505">🇳🇮 +505 (Nicaragua)</option>
+                            <option value="+506">🇨🇷 +506 (Costa Rica)</option>
+                            <option value="+507">🇵🇦 +507 (Panama)</option>
+                            <option value="+508">🇵🇲 +508 (Saint Pierre)</option>
+                            <option value="+509">🇭🇹 +509 (Haiti)</option>
+                            <option value="+1">🇯🇲 +1 (Jamaica)</option>
+                            <option value="+1">🇧🇧 +1 (Barbados)</option>
+                            <option value="+1">🇵🇷 +1 (Puerto Rico)</option>
+                        </select>
+                    </div>
+                    <div class="form-group telephone-number">
+                        <label for="telephone"></label>
+                        <input type="text" placeholder="Phone number" name="telephone" id="telephone_input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group subject">
+                        <label for="subject"></label>
+                        <select placeholder="Subject line" name="subject" id="subject_input" required>
+                            <option disabled hidden selected>Subject line</option>
+                            <option>I'd like to start a project</option>
+                            <option>I'd like to ask a question</option>
+                            <option>I'd like to make a proposal</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group message">
+                        <label for="message"></label>
+                        <textarea name="message" placeholder="I'd like to chat about" id="message_input" cols="30" rows="5" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-submit">
+                        <input type="submit" value="Send Message" id="form_button" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2026 Faruk Adewale Yekeen. All rights reserved.</p>
+            <p>&copy; 2026. All rights reserved.</p>
             <div class="footer-links">
                 <a href="privacy.html">Privacy</a>
                 <a href="terms.html">Terms</a>
@@ -112,5 +230,53 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-</body>
-</html>
+    <script>
+        function openContactModal() {
+            const modal = document.getElementById('contact-modal');
+            if (modal) {
+                modal.style.display = 'block';
+            }
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactLink = document.getElementById('policy-contact-link');
+            const contactBtnNav = document.getElementById('contact-btn-nav');
+            const modalClose = document.querySelector('.contact-modal-close');
+            const contactModal = document.getElementById('contact-modal');
+
+            if (contactLink) {
+                contactLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openContactModal();
+                });
+            }
+
+            if (contactBtnNav) {
+                contactBtnNav.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openContactModal();
+                });
+            }
+
+            if (modalClose) {
+                modalClose.addEventListener('click', function() {
+                    closeContactModal();
+                });
+            }
+
+            if (contactModal) {
+                window.addEventListener('click', function(event) {
+                    if (event.target === contactModal) {
+                        closeContactModal();
+                    }
+                });
+            }
+        });
+    </script>

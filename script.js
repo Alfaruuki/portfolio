@@ -1,3 +1,8 @@
+// Initialize Shader Hero
+document.addEventListener('DOMContentLoaded', function() {
+    initShaderHero('#shader-canvas');
+});
+
 // Register ScrollTrigger and Flip
 gsap.registerPlugin(ScrollTrigger, Flip);
 
