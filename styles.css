@@ -282,11 +282,11 @@ body::before::after {
     position: relative;
     width: 100%;
     height: auto;
-    min-height: 150px;
+    min-height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 1.5rem 0;
+    margin: 0.1rem 0;
     pointer-events: none;
 }
 
@@ -299,18 +299,20 @@ body::before::after {
 .hero-subtitle {
     font-size: 1.5rem;
     color: rgba(255, 255, 255, 0.9);
-    margin-bottom: 0.5rem;
+    margin-bottom: 2rem;
     font-weight: 500;
 }
 
 .hero-description {
     font-size: 1.1rem;
     color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 2.5rem;
+    margin-bottom: 1rem;
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
     text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    line-height: 1.4;
+    margin: 1rem auto;
 }
 
 .hero-buttons {

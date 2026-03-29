@@ -7,11 +7,11 @@ document.addEventListener('DOMContentLoaded', function() {
         fontSize: 70,
         fontWeight: 800,
         color: 'rgb(255, 255, 255)',
-        spread: 5,
-        density: 5,
-        vaporizeDuration: 2,
-        fadeInDuration: 1,
-        waitDuration: 0.5,
+        spread: 10,
+        density: 10,
+        vaporizeDuration: 0.1,
+        fadeInDuration: 0.1,
+        waitDuration: 0.1,
         direction: 'left-to-right',
         alignment: 'center'
     });
