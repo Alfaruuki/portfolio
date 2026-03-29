@@ -9,7 +9,7 @@ class DataGridHero {
         this.cols = options.cols || 35;
         this.spacing = options.spacing || 4;
         this.duration = options.duration || 5.0;
-        this.color = options.color || '#7C3AED'; // Purple default
+        this.color = options.color || '#4A2375'; // Dark purple default
         this.animationType = options.animationType || 'pulse'; // pulse, wave, random
         this.pulseEffect = options.pulseEffect !== false;
         this.mouseGlow = options.mouseGlow !== false;
@@ -121,7 +121,7 @@ function initDataGridHero(options = {}) {
         cols: 30,
         spacing: 4,
         duration: 5.0,
-        color: '#7C3AED', // Purple
+        color: '#4A2375', // Dark purple
         animationType: 'pulse',
         pulseEffect: true,
         mouseGlow: true,

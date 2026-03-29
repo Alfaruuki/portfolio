@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', function() {
         cols: 30,
         spacing: 4,
         duration: 5.0,
-        color: '#7C3AED', // Purple
+        color: '#4A2375', // Dark purple
         animationType: 'pulse',
         pulseEffect: true,
         mouseGlow: true,
