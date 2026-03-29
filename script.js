@@ -158,6 +158,20 @@ document.addEventListener('DOMContentLoaded', function() {
         button.addEventListener('click', function(e) {
             e.preventDefault();
             const sectionId = this.dataset.section;
+            
+            // If Contact button, open modal instead of scrolling
+            if (sectionId === 'contact') {
+                openContactModal();
+                // Close mobile menu
+                if (navMenu) {
+                    const alpineEl = navMenu.__x;
+                    if (alpineEl && alpineEl.$data) {
+                        alpineEl.$data.navigationOpen = false;
+                    }
+                }
+                return;
+            }
+            
             const sectionElement = document.getElementById(sectionId);
             
             if (sectionElement) {
@@ -184,6 +198,15 @@ document.addEventListener('DOMContentLoaded', function() {
     // Contact button opens modal
     if (contactBtn) {
         contactBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openContactModal();
+        });
+    }
+
+    // Footer Contact button opens modal
+    const footerContactBtn = document.getElementById('footer-contact-btn');
+    if (footerContactBtn) {
+        footerContactBtn.addEventListener('click', function(e) {
             e.preventDefault();
             openContactModal();
         });

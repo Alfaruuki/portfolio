@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service - Faruk Adewale Yekeen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" x-data="{navigationOpen: false}">
+        <div class="navbar-container">
+            <button class="navbar-logo" onclick="window.location.href='index.html'">
+                <span>FAY</span>
+            </button>
+            <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html#projects" class="nav-button" @click="navigationOpen = false">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-button" @click="navigationOpen = false">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#testimonials" class="nav-button" @click="navigationOpen = false">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" id="contact-btn-nav" class="nav-button" @click="navigationOpen = false">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <button class="hamburger" @click="navigationOpen = !navigationOpen">
+                <span x-show.transition="!navigationOpen"></span>
+                <span></span>
+                <span x-show.transition="!navigationOpen"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Terms of Service Section -->
+    <section class="policy-page">
+        <div class="container">
+            <div class="policy-content">
+                <h1>Terms of Service</h1>
+                <p class="last-updated">Last updated: March 29, 2026</p>
+
+                <h2>1. Acceptance of Terms</h2>
+                <p>By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by the above, please do not use this service.</p>
+
+                <h2>2. Use License</h2>
+                <p>Permission is granted to temporarily download one copy of the materials (information or software) on this website for personal, non-commercial transitory viewing only. This is the grant of a license, not a transfer of title, and under this license you may not:</p>
+                <ul>
+                    <li>Modify or copy the materials</li>
+                    <li>Use the materials for any commercial purpose or for any public display</li>
+                    <li>Attempt to reverse engineer any software on the website</li>
+                    <li>Remove any copyright or other proprietary notations from the materials</li>
+                    <li>Transfer the materials to another person or "mirror" the materials on any other server</li>
+                </ul>
+
+                <h2>3. Disclaimer</h2>
+                <p>The materials on this website are provided on an 'as is' basis. I make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
+
+                <h2>4. Limitations</h2>
+                <p>In no event shall I or my suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on this website, even if I or an authorized representative has been notified orally or in writing of the possibility of such damage.</p>
+
+                <h2>5. Accuracy of Materials</h2>
+                <p>The materials appearing on this website could include technical, typographical, or photographic errors. I do not warrant that any of the materials on this website are accurate, complete, or current. I may make changes to the materials contained on this website at any time without notice.</p>
+
+                <h2>6. Links</h2>
+                <p>I have not reviewed all of the sites linked to my website and am not responsible for the contents of any such linked site. The inclusion of any link does not imply endorsement by me of the site. Use of any such linked website is at the user's own risk.</p>
+
+                <h2>7. Modifications</h2>
+                <p>I may revise these terms of service for this website at any time without notice. By using this website, you are agreeing to be bound by the then current version of these terms of service.</p>
+
+                <h2>8. Governing Law</h2>
+                <p>These terms and conditions are governed by and construed in accordance with the laws of the jurisdiction where I operate, and you irrevocably submit to the exclusive jurisdiction of the courts located in that state or location.</p>
+
+                <h2>9. Contact</h2>
+                <p>If you have any questions about these Terms of Service, please <a href="index.html">contact me</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Faruk Adewale Yekeen. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="cookie-policy.html">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

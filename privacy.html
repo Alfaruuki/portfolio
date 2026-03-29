@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Faruk Adewale Yekeen</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" x-data="{navigationOpen: false}">
+        <div class="navbar-container">
+            <button class="navbar-logo" onclick="window.location.href='index.html'">
+                <span>FAY</span>
+            </button>
+            <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="index.html#projects" class="nav-button" @click="navigationOpen = false">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="about.html" class="nav-button" @click="navigationOpen = false">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#testimonials" class="nav-button" @click="navigationOpen = false">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html" id="contact-btn-nav" class="nav-button" @click="navigationOpen = false">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <button class="hamburger" @click="navigationOpen = !navigationOpen">
+                <span x-show.transition="!navigationOpen"></span>
+                <span></span>
+                <span x-show.transition="!navigationOpen"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Privacy Policy Section -->
+    <section class="policy-page">
+        <div class="container">
+            <div class="policy-content">
+                <h1>Privacy Policy</h1>
+                <p class="last-updated">Last updated: March 29, 2026</p>
+
+                <h2>1. Introduction</h2>
+                <p>This Privacy Policy explains how I collect, use, and protect your personal information when you visit this portfolio website and use my services.</p>
+
+                <h2>2. Information I Collect</h2>
+                <p>I may collect the following types of information:</p>
+                <ul>
+                    <li><strong>Contact Information:</strong> Name, email address, phone number, and message content when you submit the contact form</li>
+                    <li><strong>Technical Information:</strong> IP address, browser type, operating system, and pages visited</li>
+                    <li><strong>Usage Data:</strong> How you interact with the website and services</li>
+                </ul>
+
+                <h2>3. How I Use Your Information</h2>
+                <p>I use the collected information for:</p>
+                <ul>
+                    <li>Responding to your inquiries and providing services</li>
+                    <li>Improving and optimizing the website</li>
+                    <li>Analyzing website traffic and user behavior</li>
+                    <li>Marketing and promotional purposes (with your consent)</li>
+                </ul>
+
+                <h2>4. Data Security</h2>
+                <p>I take appropriate measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no transmission over the internet or electronic storage is completely secure.</p>
+
+                <h2>5. Third-Party Services</h2>
+                <p>This website may use third-party services such as analytics tools and hosting providers. These services may collect information about your use of the site. Please refer to their privacy policies for details.</p>
+
+                <h2>6. Cookies</h2>
+                <p>This website uses cookies to enhance your experience. See our <a href="cookie-policy.html">Cookie Policy</a> for more information.</p>
+
+                <h2>7. Your Rights</h2>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access your personal information</li>
+                    <li>Request corrections to your information</li>
+                    <li>Request deletion of your information</li>
+                    <li>Opt-out of marketing communications</li>
+                </ul>
+
+                <h2>8. Contact Me</h2>
+                <p>If you have questions about this Privacy Policy, please <a href="index.html">contact me</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 Faruk Adewale Yekeen. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="privacy.html">Privacy</a>
+                <a href="terms.html">Terms</a>
+                <a href="cookie-policy.html">Cookies</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</body>
+</html>

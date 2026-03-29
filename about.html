@@ -30,7 +30,7 @@
                         <a href="index.html#testimonials" class="nav-button" @click="navigationOpen = false">Testimonials</a>
                     </li>
                     <li class="nav-item">
-                        <a href="index.html#contact" class="nav-button" @click="navigationOpen = false">Contact</a>
+                        <a href="#" class="nav-button" id="about-contact-btn" @click="navigationOpen = false">Contact</a>
                     </li>
                 </ul>
             </div>
@@ -49,25 +49,77 @@
                 <div class="about-left">
                     <h2>About</h2>
                     <div class="about-text">
-                        <p>Welcome. I'm Faruk, a data analyst and full-stack developer. I started my career in data analysis over 5 years ago, learning on the job and building expertise in modern analytics tools and platforms.</p>
-                        <p>In 2020 I began focusing on full-stack development, building scalable applications and creating data-driven solutions. I've worked with startups and established companies, helping them leverage data and technology to drive growth.</p>
-                        <p>Currently, I specialize in combining analytics with modern development practices to deliver comprehensive business solutions. Whether it's creating interactive dashboards, building mobile applications, or developing robust backend systems, I focus on delivering solutions that make a real impact.</p>
-                        <p>I'm passionate about continuous learning and staying at the forefront of technology trends. Let's work together to turn your ideas into reality.</p>
+                        <p>I'm Faruk Adewale Yekeen, a Data Analyst & Full-Stack Developer with a passion for creating data-driven solutions that solve real business problems. My expertise combines analytics insights with modern development practices.</p>
+                        <p>I specialize in three core areas: data analysis and visualization, web development, and artificial intelligence solutions. Whether it's building scalable web applications, analyzing complex datasets, or implementing AI-powered features, I bring a holistic approach to every project.</p>
+                        <p>My journey started in data analysis, where I learned to extract insights from raw data. I've since expanded into full-stack development and AI integration, helping startups and established companies automate processes, make smarter decisions, and scale their operations.</p>
+                        <p>I believe in continuous learning and staying at the forefront of technology. Every project is an opportunity to deliver not just code, but business value. Let's work together to turn your ideas into impactful solutions.</p>
                     </div>
                 </div>
 
                 <div class="about-right">
                     <h3>Get to know me</h3>
                     <div class="about-menu">
-                        <a href="#" class="about-menu-item">
+                        <a href="#" class="about-menu-item skills-menu-item" id="skills-toggle">
                             <i class="fas fa-wrench"></i>
                             <span>Skills</span>
                         </a>
-                        <a href="#" class="about-menu-item">
+                        <a href="#" class="about-menu-item" id="workhistory-toggle">
                             <i class="fas fa-briefcase"></i>
                             <span>Work History</span>
                         </a>
                     </div>
+                    
+                    <!-- Skills Bars Section (Hidden by default) -->
+                    <div id="skills-content" class="skills-content" style="display: none;">
+                        <ul class="skills-bar-container">
+                            <li>
+                                <div class="progressbar-title">
+                                    <h3>Data Analysis & Visualization</h3>
+                                    <span class="percent" id="data-percent">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <span class="progressbar progressred" id="progress-data"></span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="progressbar-title">
+                                    <h3>Web Development (Frontend & Backend)</h3>
+                                    <span class="percent" id="fullstack-percent">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <span class="progressbar progressblue" id="progress-fullstack"></span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="progressbar-title">
+                                    <h3>Artificial Intelligence Solutions</h3>
+                                    <span class="percent" id="javascript-percent">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <span class="progressbar progresspurple" id="progress-javascript"></span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="progressbar-title">
+                                    <h3>Mobile Development</h3>
+                                    <span class="percent" id="webdesign-percent">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <span class="progressbar progressorange" id="progress-webdesign"></span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="progressbar-title">
+                                    <h3>Mobile Development</h3>
+                                    <span class="percent" id="mobile-percent">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <span class="progressbar progressgreen" id="progress-mobile"></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
                     <div class="about-image">
                         <img src="assets/founder.jpeg" alt="Faruk A Yekeen">
                     </div>
@@ -84,48 +136,50 @@
             <div class="skills-grid">
                 <div class="skill-card">
                     <div class="skill-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Data Analysis & Visualization</h3>
+                    <p>I'm skilled in transforming raw data into actionable insights. Over the years I've worked with various analytics tools and platforms to build dashboards, reports, and predictive models that help businesses make smarter decisions.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">
                         <i class="fas fa-code"></i>
                     </div>
-                    <h3>Website and Visual Design</h3>
-                    <p>I'm a skilled, award-winning visual designer. Over the last 5 years I've likely designed more than 150 websites (I've lost count!). The foundational principles I use in website design I carry into multiple deliverable types like deck templates, emails, social ads, video graphics, print design and more.</p>
+                    <h3>Full-Stack Development</h3>
+                    <p>I build scalable, responsive web and mobile applications from frontend to backend. With expertise in modern frameworks and technologies, I create solutions that are performant, secure, and user-friendly.</p>
                 </div>
 
                 <div class="skill-card">
                     <div class="skill-icon">
-                        <i class="fas fa-palette"></i>
+                        <i class="fas fa-brain"></i>
                     </div>
-                    <h3>Branding</h3>
-                    <p>I started my career with logo design. I've designed hundreds. Brands are much more than logos of course. And I love extending a brand's visual system with all the visual tools it needs to be flexible.</p>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-image"></i>
-                    </div>
-                    <h3>Illustration</h3>
-                    <p>I use strong illustration skills to support my overall design work. I can design icon libraries, spot illustrations, and patterns. I'm learning to illustrate people, but I'm still quite limited at that.</p>
+                    <h3>AI & Automation</h3>
+                    <p>I integrate artificial intelligence and machine learning solutions into applications to automate processes and enhance functionality. From predictive analytics to intelligent automation, I help businesses leverage AI effectively.</p>
                 </div>
 
                 <div class="skill-card">
                     <div class="skill-icon">
                         <i class="fas fa-rocket"></i>
                     </div>
-                    <h3>Webflow Development</h3>
-                    <p>I'm an expert Webflow developer. I consider performance, accessibility, animation, responsiveness, and ease-of-use in each build.</p>
+                    <h3>Web & Mobile Solutions</h3>
+                    <p>I develop comprehensive solutions that combine web technologies with mobile-first design. I focus on creating products that are intuitive, performant, and deliver real business value.</p>
                 </div>
             </div>
 
             <div class="all-capabilities">
-                <h3>All Capabilities</h3>
+                <h3>Technical Stack</h3>
                 <div class="capabilities-list">
-                    <span class="capability">Animation</span>
-                    <span class="capability">Art Direction</span>
-                    <span class="capability">Brand Extension</span>
-                    <span class="capability">Creative Direction</span>
-                    <span class="capability">Development</span>
-                    <span class="capability">Identity Design</span>
-                    <span class="capability">Illustration</span>
-                    <span class="capability">Web Design</span>
+                    <span class="capability">Python</span>
+                    <span class="capability">JavaScript</span>
+                    <span class="capability">React</span>
+                    <span class="capability">Node.js</span>
+                    <span class="capability">SQL & NoSQL</span>
+                    <span class="capability">Data Analytics</span>
+                    <span class="capability">Machine Learning</span>
+                    <span class="capability">API Development</span>
+                    <span class="capability">Cloud Services</span>
+                    <span class="capability">Responsive Design</span>
                 </div>
             </div>
         </div>
@@ -168,6 +222,124 @@
         </div>
     </section>
 
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="contact-modal">
+        <div class="contact-modal-content">
+            <span class="contact-modal-close">&times;</span>
+            <div class="contact-modal-header">
+                <h2>Keep in Touch</h2>
+                <div class="contact-modal-underline"></div>
+            </div>
+            
+            <form action="#" method="post" id="contact_form" class="contact-form">
+                <div class="form-row">
+                    <div class="form-group name">
+                        <label for="name"></label>
+                        <input type="text" placeholder="My name is" name="name" id="name_input" required>
+                    </div>
+                    <div class="form-group email">
+                        <label for="email"></label>
+                        <input type="email" placeholder="My e-mail is" name="email" id="email_input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group telephone">
+                        <label for="country_code"></label>
+                        <select name="country_code" id="country_code_input" required>
+                            <option disabled hidden selected>Country Code</option>
+                            <option value="+1">🇺🇸 +1 (USA)</option>
+                            <option value="+44">🇬🇧 +44 (UK)</option>
+                            <option value="+91">🇮🇳 +91 (India)</option>
+                            <option value="+86">🇨🇳 +86 (China)</option>
+                            <option value="+81">🇯🇵 +81 (Japan)</option>
+                            <option value="+49">🇩🇪 +49 (Germany)</option>
+                            <option value="+33">🇫🇷 +33 (France)</option>
+                            <option value="+39">🇮🇹 +39 (Italy)</option>
+                            <option value="+34">🇪🇸 +34 (Spain)</option>
+                            <option value="+61">🇦🇺 +61 (Australia)</option>
+                            <option value="+1">🇨🇦 +1 (Canada)</option>
+                            <option value="+55">🇧🇷 +55 (Brazil)</option>
+                            <option value="+234">🇳🇬 +234 (Nigeria)</option>
+                            <option value="+27">🇿🇦 +27 (South Africa)</option>
+                            <option value="+966">🇸🇦 +966 (Saudi Arabia)</option>
+                            <option value="+971">🇦🇪 +971 (UAE)</option>
+                            <option value="+60">🇲🇾 +60 (Malaysia)</option>
+                            <option value="+65">🇸🇬 +65 (Singapore)</option>
+                            <option value="+82">🇰🇷 +82 (South Korea)</option>
+                            <option value="+66">🇹🇭 +66 (Thailand)</option>
+                            <option value="+92">🇵🇰 +92 (Pakistan)</option>
+                            <option value="+880">🇧🇩 +880 (Bangladesh)</option>
+                            <option value="+84">🇻🇳 +84 (Vietnam)</option>
+                            <option value="+62">🇮🇩 +62 (Indonesia)</option>
+                            <option value="+63">🇵🇭 +63 (Philippines)</option>
+                            <option value="+90">🇹🇷 +90 (Turkey)</option>
+                            <option value="+47">🇳🇴 +47 (Norway)</option>
+                            <option value="+46">🇸🇪 +46 (Sweden)</option>
+                            <option value="+45">🇩🇰 +45 (Denmark)</option>
+                            <option value="+41">🇨🇭 +41 (Switzerland)</option>
+                            <option value="+43">🇦🇹 +43 (Austria)</option>
+                            <option value="+31">🇳🇱 +31 (Netherlands)</option>
+                            <option value="+32">🇧🇪 +32 (Belgium)</option>
+                            <option value="+353">🇮🇪 +353 (Ireland)</option>
+                            <option value="+358">🇫🇮 +358 (Finland)</option>
+                            <option value="+48">🇵🇱 +48 (Poland)</option>
+                            <option value="+30">🇬🇷 +30 (Greece)</option>
+                            <option value="+36">🇭🇺 +36 (Hungary)</option>
+                            <option value="+420">🇨🇿 +420 (Czech Republic)</option>
+                            <option value="+421">🇸🇰 +421 (Slovakia)</option>
+                            <option value="+40">🇷🇴 +40 (Romania)</option>
+                            <option value="+359">🇧🇬 +359 (Bulgaria)</option>
+                            <option value="+385">🇭🇷 +385 (Croatia)</option>
+                            <option value="+386">🇸🇮 +386 (Slovenia)</option>
+                            <option value="+39">🇻🇦 +39 (Vatican)</option>
+                            <option value="+1">🇲🇽 +1 (Mexico)</option>
+                            <option value="+503">🇸🇻 +503 (El Salvador)</option>
+                            <option value="+504">🇭🇳 +504 (Honduras)</option>
+                            <option value="+505">🇳🇮 +505 (Nicaragua)</option>
+                            <option value="+506">🇨🇷 +506 (Costa Rica)</option>
+                            <option value="+507">🇵🇦 +507 (Panama)</option>
+                            <option value="+508">🇵🇲 +508 (Saint Pierre)</option>
+                            <option value="+509">🇭🇹 +509 (Haiti)</option>
+                            <option value="+1">🇯🇲 +1 (Jamaica)</option>
+                            <option value="+1">🇧🇧 +1 (Barbados)</option>
+                            <option value="+1">🇵🇷 +1 (Puerto Rico)</option>
+                        </select>
+                    </div>
+                    <div class="form-group telephone-number">
+                        <label for="telephone"></label>
+                        <input type="text" placeholder="Phone number" name="telephone" id="telephone_input" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group subject">
+                        <label for="subject"></label>
+                        <select placeholder="Subject line" name="subject" id="subject_input" required>
+                            <option disabled hidden selected>Subject line</option>
+                            <option>I'd like to start a project</option>
+                            <option>I'd like to ask a question</option>
+                            <option>I'd like to make a proposal</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group message">
+                        <label for="message"></label>
+                        <textarea name="message" placeholder="I'd like to chat about" id="message_input" cols="30" rows="5" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-submit">
+                        <input type="submit" value="Send Message" id="form_button" />
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
@@ -175,7 +347,7 @@
             <div class="footer-links">
                 <a href="#">Privacy</a>
                 <a href="#">Terms</a>
-                <a href="index.html#contact">Contact</a>
+                <a href="index.html" onclick="window.location.href='index.html'; setTimeout(() => document.getElementById('contact-modal').style.display = 'block', 100); return false;">Contact</a>
             </div>
         </div>
     </footer>
@@ -183,5 +355,114 @@
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    
+    <script>
+        // Contact Modal Functions
+        function openContactModal() {
+            const modal = document.getElementById('contact-modal');
+            if (modal) {
+                modal.style.display = 'block';
+            }
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Skills and Work History toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillsToggle = document.getElementById('skills-toggle');
+            const skillsContent = document.getElementById('skills-content');
+            const workHistoryToggle = document.getElementById('workhistory-toggle');
+            const workHistorySection = document.getElementById('work-history');
+            const aboutContactBtn = document.getElementById('about-contact-btn');
+            const contactModal = document.getElementById('contact-modal');
+            const modalClose = document.querySelector('.contact-modal-close');
+            let skillsAnimated = false;
+            
+            // Contact button opens modal
+            if (aboutContactBtn) {
+                aboutContactBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    openContactModal();
+                });
+            }
+            
+            // Modal close button
+            if (modalClose) {
+                modalClose.addEventListener('click', function() {
+                    closeContactModal();
+                });
+            }
+            
+            // Close modal when clicking outside
+            if (contactModal) {
+                window.addEventListener('click', function(event) {
+                    if (event.target === contactModal) {
+                        closeContactModal();
+                    }
+                });
+            }
+            
+            // Skills toggle
+            skillsToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hide work history if open
+                if (workHistorySection.style.display !== 'none') {
+                    workHistorySection.style.display = 'none';
+                }
+                
+                if (skillsContent.style.display === 'none') {
+                    skillsContent.style.display = 'block';
+                    
+                    // Animate progress bars if not already animated
+                    if (!skillsAnimated) {
+                        animateSkillBars();
+                        skillsAnimated = true;
+                    }
+                } else {
+                    skillsContent.style.display = 'none';
+                }
+            });
+            
+            // Work History toggle - scroll to section
+            workHistoryToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Hide skills if open
+                if (skillsContent.style.display !== 'none') {
+                    skillsContent.style.display = 'none';
+                }
+                
+                // Show work history section
+                workHistorySection.style.display = 'block';
+                
+                // Scroll to work history section smoothly
+                setTimeout(() => {
+                    workHistorySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            });
+            
+            function animateSkillBars() {
+                const skillData = {
+                    'data': '95%',
+                    'fullstack': '88%',
+                    'javascript': '85%',
+                    'webdesign': '90%',
+                    'mobile': '80%'
+                };
+                
+                Object.keys(skillData).forEach((skill, index) => {
+                    setTimeout(function() {
+                        document.getElementById(skill + '-percent').textContent = skillData[skill];
+                    }, (200 + index * 200));
+                });
+            }
+        });
+    </script>
 </body>
 </html>
