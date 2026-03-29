@@ -1,6 +1,19 @@
-// Initialize Shader Hero
+// Initialize Data Grid Hero
 document.addEventListener('DOMContentLoaded', function() {
-    initShaderHero('#shader-canvas');
+    initDataGridHero({
+        rows: 20,
+        cols: 30,
+        spacing: 4,
+        duration: 5.0,
+        color: '#7C3AED', // Purple
+        animationType: 'pulse',
+        pulseEffect: true,
+        mouseGlow: true,
+        opacityMin: 0.05,
+        opacityMax: 0.6,
+        background: '#000000',
+        containerSelector: '#grid-container'
+    });
 });
 
 // Register ScrollTrigger and Flip

@@ -242,15 +242,19 @@ body::before::after {
     overflow: hidden;
 }
 
-.shader-background {
+.grid-background {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    display: block;
     z-index: 0;
-    touch-action: none;
+    background: #000000;
+}
+
+.grid-cell {
+    transition: opacity 0.1s ease;
+    will-change: opacity;
 }
 
 .hero-content {
@@ -2124,6 +2128,27 @@ section {
 .policy-content a:hover {
     color: var(--primary);
     text-decoration: underline;
+}
+
+/* Data Grid Hero Animations */
+@keyframes cell-pulse {
+    from {
+        opacity: var(--opacity-min, 0.05);
+    }
+    to {
+        opacity: var(--opacity-max, 0.6);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 @keyframes animStarBig {
