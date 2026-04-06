@@ -10,6 +10,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="shape-background.js"></script>
+    <script src="hidden-header.js"></script>
+    <script src="init-about-background.js"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -69,8 +72,8 @@
                         </a>
                     </div>
                     
-                    <!-- Skills Bars Section (Hidden by default) -->
-                    <div id="skills-content" class="skills-content" style="display: none;">
+                    <!-- Skills Bars Section (Visible by default) -->
+                    <div id="skills-content" class="skills-content">
                         <ul class="skills-bar-container">
                             <li>
                                 <div class="progressbar-title">
@@ -382,6 +385,16 @@
             const contactModal = document.getElementById('contact-modal');
             const modalClose = document.querySelector('.contact-modal-close');
             let skillsAnimated = false;
+
+            // Initialize: Show both skills and work history on page load
+            skillsContent.style.display = 'block';
+            workHistorySection.style.display = 'block';
+            
+            // Animate skill bars on page load
+            setTimeout(() => {
+                animateSkillBars();
+                skillsAnimated = true;
+            }, 300);
             
             // Contact button opens modal
             if (aboutContactBtn) {

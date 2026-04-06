@@ -9,12 +9,16 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons@latest/font/simple-icons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="data-grid-hero.js"></script>
-    <script src="vapor-text-effect.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="animated-shader-background.js"></script>
+    <script src="liquid-gradient-button.js"></script>
+    <script src="shape-background.js"></script>
+    <script src="hidden-header.js"></script>
 </head>
 <body>
     <!-- Navigation -->
@@ -54,60 +58,64 @@
         <div class="hero-content">
             <p class="hero-description">Hey, welcome to my portfolio! I'm Faruk Adewale Yekeen, a passionate</p>
             
-            <!-- Vapor Text Effect Container -->
-            <div class="vapor-text-container">
-                <canvas id="vapor-canvas"></canvas>
-            </div>
+            <h2 class="hero-roles">Data-Driven Full-Stack Developer & AI Engineer</h2>
             
-            <p class="hero-description">I offer data-driven web, artificial intelligence (AI), and mobile solutions that help startups automate processes and make smarter decisions.</p>
+            <p class="hero-description">I build web and mobile applications, and integrate AI solutions that help startups automate processes, gain insights from data, and make smarter decisions.</p>
             
             <div class="hero-buttons">
                 <button class="btn btn-primary" data-section="projects">See Portfolio<span class="arrow">→</span></button>
                 <button class="btn btn-secondary" id="contact-btn">Get in Touch</button>
             </div>
 
-            <h3 class="customers-heading">Trusted by Leading Brands</h3>
-            <div class="customers-marquee">
-                <div class="marquee-track">
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-google"></i></div>
-                        <div class="customer-name">Google</div>
+            <h3 class="customers-heading">Technologies I Work With</h3>
+            <div class="tech-stack">
+                <div class="tech-stack-track">
+                    <div class="tech-items">
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/html5/E34C26" alt="HTML5"/> HTML</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/css3/1572B6" alt="CSS3"/> CSS</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript"/> JavaScript</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/react/61DAFB" alt="React"/> React</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/vuedotjs/4FC08D" alt="Vue.js"/> Vue</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="Tailwind CSS"/> Tailwind</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/fastapi/009688" alt="FastAPI"/> FastAPI</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/nodedotjs/339933" alt="Node.js"/> Node.js</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Python"/> Python</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/postgresql/336791" alt="PostgreSQL"/> PostgreSQL</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/mysql/00758F" alt="MySQL"/> MySQL</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase"/> Supabase</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/amazons3/FF9900" alt="Amazon S3"/> AWS S3</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/googlecloud/4285F4" alt="Google Cloud"/> Google Cloud</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/googlecloud/EA4335" alt="Cloud Run"/> Cloud Run</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/mailgun/F06B66" alt="Mailgun"/> Mailgun</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/amazon/FF9900" alt="Amazon SES"/> Amazon SES</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/powerbi/F2CC0C" alt="Power BI"/> Power BI</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="Excel"/> Excel</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/scikitlearn/F7931E" alt="Machine Learning"/> ML</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/openai/412991" alt="OpenAI"/> OpenAI</span>
                     </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-meta"></i></div>
-                        <div class="customer-name">Meta</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-windows"></i></div>
-                        <div class="customer-name">Microsoft</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-amazon"></i></div>
-                        <div class="customer-name">Amazon</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-apple"></i></div>
-                        <div class="customer-name">Apple</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-google"></i></div>
-                        <div class="customer-name">Google</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-meta"></i></div>
-                        <div class="customer-name">Meta</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-windows"></i></div>
-                        <div class="customer-name">Microsoft</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-amazon"></i></div>
-                        <div class="customer-name">Amazon</div>
-                    </div>
-                    <div class="customer-item">
-                        <div class="customer-logo"><i class="fab fa-apple"></i></div>
-                        <div class="customer-name">Apple</div>
+                    <!-- Repeat for continuous scroll -->
+                    <div class="tech-items">
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/html5/E34C26" alt="HTML5"/> HTML</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/css3/1572B6" alt="CSS3"/> CSS</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript"/> JavaScript</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/react/61DAFB" alt="React"/> React</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/vuedotjs/4FC08D" alt="Vue.js"/> Vue</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/tailwindcss/06B6D4" alt="Tailwind CSS"/> Tailwind</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/fastapi/009688" alt="FastAPI"/> FastAPI</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/nodedotjs/339933" alt="Node.js"/> Node.js</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/python/3776AB" alt="Python"/> Python</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/postgresql/336791" alt="PostgreSQL"/> PostgreSQL</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/mysql/00758F" alt="MySQL"/> MySQL</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/supabase/3FCF8E" alt="Supabase"/> Supabase</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/amazons3/FF9900" alt="Amazon S3"/> AWS S3</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/googlecloud/4285F4" alt="Google Cloud"/> Google Cloud</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/googlecloud/EA4335" alt="Cloud Run"/> Cloud Run</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/mailgun/F06B66" alt="Mailgun"/> Mailgun</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/amazon/FF9900" alt="Amazon SES"/> Amazon SES</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/powerbi/F2CC0C" alt="Power BI"/> Power BI</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="Excel"/> Excel</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/scikitlearn/F7931E" alt="Machine Learning"/> ML</span>
+                        <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/openai/412991" alt="OpenAI"/> OpenAI</span>
                     </div>
                 </div>
             </div>
@@ -148,122 +156,196 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="projects">
+    <section id="projects" class="projects-new">
         <div class="container">
-            <h2 class="section-title">Projects</h2>
-            <p class="section-subtitle">Real-world solutions that combine data analysis with modern development</p>
+            <div class="projects-header">
+                <h2 class="projects-title">Featured Projects</h2>
+                <p class="projects-description">
+                    Explore a curated collection of web and digital solutions I've crafted for leading brands and innovative startups. Each project showcases real-world problem-solving combined with cutting-edge technology.
+                </p>
+            </div>
 
-            <div class="projects-carousel">
-                <div class="projects-track">
-                    <!-- Project 1 -->
-                <div class="project-wrapper">
-                    <div class="project-card-carousel">
-                        <div class="project-image">
-                            <div class="project-icon sales">
-                                <i class="fas fa-chart-line"></i>
+            <div class="projects-grid">
+                <!-- Project Card 1 -->
+                <div class="project-card" data-project="1">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop" alt="Sales Analytics Dashboard" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">Sales Analytics Dashboard</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
                             </div>
+                            <p class="project-card-description">Interactive Power BI dashboard providing real-time sales insights and performance metrics for data-driven decision making.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Power BI</span>
+                                <span class="tag">SQL</span>
+                                <span class="tag">Data Analytics</span>
+                            </div>
+                            <a href="#" class="project-link">
+                                <span>View Project</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
-                        <div class="project-hover-overlay">
-                            <a href="#" class="project-arrow-btn">→</a>
-                        </div>
-                    </div>
-                    <h3>Sales Analytics</h3>
-                    <div class="project-tags">
-                        <span>Power BI</span>
-                        <span>SQL</span>
                     </div>
                 </div>
 
-                <!-- Project 2 -->
-                <div class="project-wrapper">
-                    <div class="project-card-carousel">
-                        <div class="project-image">
-                            <div class="project-icon mobile">
-                                <i class="fas fa-mobile-alt"></i>
+                <!-- Project Card 2 -->
+                <div class="project-card" data-project="2">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1512941691920-25bda36fda6d?w=600&h=400&fit=crop" alt="Mobile Expense Tracker" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">Mobile Expense Tracker</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
                             </div>
+                            <p class="project-card-description">Full-stack mobile application for tracking expenses with real-time sync, budget planning, and insightful analytics.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">React Native</span>
+                                <span class="tag">Firebase</span>
+                                <span class="tag">Mobile App</span>
+                            </div>
+                            <a href="#" class="project-link">
+                                <span>View Project</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
-                        <div class="project-hover-overlay">
-                            <a href="#" class="project-arrow-btn">→</a>
-                        </div>
-                    </div>
-                    <h3>Mobile Expense Tracker</h3>
-                    <div class="project-tags">
-                        <span>React Native</span>
-                        <span>Firebase</span>
                     </div>
                 </div>
 
-                <!-- Project 3 -->
-                <div class="project-wrapper">
-                    <div class="project-card-carousel">
-                        <div class="project-image">
-                            <div class="project-icon ecommerce">
-                                <i class="fas fa-shopping-cart"></i>
+                <!-- Project Card 3 -->
+                <div class="project-card" data-project="3">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1600298881974-6be191ceeda1?w=600&h=400&fit=crop" alt="E-Commerce Platform" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">E-Commerce Platform</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
                             </div>
+                            <p class="project-card-description">Scalable e-commerce solution featuring product management, payment integration, and advanced search capabilities.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">PostgreSQL</span>
+                                <span class="tag">Stripe</span>
+                            </div>
+                            <a href="#" class="project-link">
+                                <span>View Project</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
-                        <div class="project-hover-overlay">
-                            <a href="#" class="project-arrow-btn">→</a>
-                        </div>
-                    </div>
-                    <h3>E-Commerce Platform</h3>
-                    <div class="project-tags">
-                        <span>React</span>
-                        <span>PostgreSQL</span>
                     </div>
                 </div>
 
-                <!-- Project 4 -->
-                <div class="project-wrapper">
-                    <div class="project-card-carousel">
-                        <div class="project-image">
-                            <div class="project-icon analysis">
-                                <i class="fas fa-database"></i>
-                            </div>
+                <!-- Project Card 4 -->
+                <div class="project-card" data-project="4">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop" alt="Customer Segmentation" loading="lazy">
+                            <div class="project-overlay"></div>
                         </div>
-                        <div class="project-hover-overlay">
-                            <a href="#" class="project-arrow-btn">→</a>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">Customer Segmentation AI</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Machine learning model for customer segmentation enabling personalized marketing and targeted campaigns.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">scikit-learn</span>
+                                <span class="tag">ML</span>
+                            </div>
+                            <a href="#" class="project-link">
+                                <span>View Project</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
-                    <h3>Customer Segmentation</h3>
-                        <div class="project-tags">
-                            <span>Python</span>
-                            <span>scikit-learn</span>
-                        </div>
                 </div>
 
-                <!-- Project 5 -->
-                <div class="project-wrapper">
-                    <div class="project-card-carousel">
-                        <div class="project-image">
-                            <div class="project-icon">
-                                <i class="fas fa-code"></i>
+                <!-- Project Card 5 -->
+                <div class="project-card" data-project="5">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600&h=400&fit=crop" alt="Developer Portfolio" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">Developer Portfolio</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
                             </div>
+                            <p class="project-card-description">Modern, interactive portfolio website with smooth animations and engaging user interactions built with latest web technologies.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">React</span>
+                                <span class="tag">Tailwind CSS</span>
+                                <span class="tag">GSAP</span>
+                            </div>
+                            <a href="#" class="project-link">
+                                <span>View Project</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
-                        <div class="project-hover-overlay">
-                            <a href="#" class="project-arrow-btn">→</a>
-                        </div>
-                    </div>
-                    <h3>Portfolio Website</h3>
-                    <div class="project-tags">
-                        <span>React</span>
-                        <span>Tailwind CSS</span>
                     </div>
                 </div>
+
+                <!-- Project Card 6 -->
+                <div class="project-card" data-project="6">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=600&h=400&fit=crop" alt="SaaS Analytics" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">SaaS Analytics Platform</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Comprehensive analytics platform for SaaS companies with custom dashboards, reporting, and data visualization.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Next.js</span>
+                                <span class="tag">MongoDB</span>
+                                <span class="tag">Chart.js</span>
+                            </div>
+                            <a href="#" class="project-link">
+                                <span>View Project</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="carousel-controls">
-                <button class="carousel-button carousel-prev" id="projects-prev">
-                    <i class="fas fa-chevron-left"></i> BACK
-                </button>
-
-                <div class="carousel-progress">
-                    <div class="progress-bar"></div>
+            <div class="projects-cta-wrapper">
+                <div class="projects-cta">
+                    <p>Want to see more of my work?</p>
+                    <button id="browse-projects-btn" class="btn btn-primary">Browse All Projects <span class="arrow">→</span></button>
                 </div>
 
-                <button class="carousel-button carousel-next" id="projects-next">
-                    NEXT <i class="fas fa-chevron-right"></i>
-                </button>
+                <div class="projects-conviction">
+                    <h3>Not convinced yet?</h3>
+                    <p>I would probably convince you on a call</p>
+                    <button class="btn btn-primary" data-section="contact">Get in Touch <span class="arrow">→</span></button>
+                </div>
             </div>
         </div>
     </section>
@@ -489,14 +571,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
     <script src="script.js"></script>
-</body>
-</html>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/Flip.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
-    <script src="script.js"></script>
+    <script src="projects-interactions.js"></script>
 </body>
 </html>
