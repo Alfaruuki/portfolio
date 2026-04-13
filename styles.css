@@ -3976,10 +3976,6 @@ section {
 }
 
 @media (min-width: 1024px) {
-    .hamburger {
-        display: none !important;
-    }
-
     .navbar-menu {
         display: block !important;
     }
