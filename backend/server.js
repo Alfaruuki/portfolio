@@ -138,6 +138,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     };
 
     await insertContactSubmission(parsed.data, meta);
+    console.log(`Contact submission saved for ${parsed.data.email} (${parsed.data.sourcePage})`);
     await sendContactEmail(parsed.data);
 
     return res.status(200).json({ ok: true, message: 'Message received successfully.' });
