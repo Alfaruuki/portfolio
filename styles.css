@@ -3945,6 +3945,12 @@ section {
 }
 
 @media (max-width: 768px) {
+    body::before,
+    body::before::after {
+        display: none;
+        animation: none;
+    }
+
     .hero {
         margin-top: 64px;
         min-height: calc(100svh - 64px);

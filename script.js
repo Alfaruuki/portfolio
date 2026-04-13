@@ -1,5 +1,8 @@
 // Initialize Vapor Text Effect
 document.addEventListener('DOMContentLoaded', function() {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    if (isMobile) return;
+
     initVaporTextEffect({
         canvasId: 'vapor-canvas',
         texts: ['Data Analyst', 'Full-Stack Developer', 'AI Solutions Expert'],
@@ -19,17 +22,19 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Initialize Data Grid Hero
 document.addEventListener('DOMContentLoaded', function() {
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
     initDataGridHero({
-        rows: 20,
-        cols: 30,
+        rows: isMobile ? 12 : 20,
+        cols: isMobile ? 18 : 30,
         spacing: 4,
-        duration: 5.0,
+        duration: isMobile ? 3.5 : 5.0,
         color: '#4A2375', // Dark purple
         animationType: 'pulse',
         pulseEffect: true,
-        mouseGlow: true,
+        mouseGlow: !isMobile,
         opacityMin: 0.05,
-        opacityMax: 0.6,
+        opacityMax: isMobile ? 0.35 : 0.6,
         background: '#000000',
         containerSelector: '#grid-container'
     });
