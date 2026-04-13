@@ -95,18 +95,66 @@ async function sendContactEmail(data) {
   const resend = new Resend(apiKey);
   const fromAddress = process.env.EMAIL_FROM || 'Portfolio Contact <onboarding@resend.dev>';
 
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="UTF-8">
+        <style>
+          body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #1f2937; }
+          .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+          .header { background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+          .header h1 { margin: 0; font-size: 28px; font-weight: 600; }
+          .content { background: #f9fafb; padding: 30px; border-radius: 0 0 8px 8px; }
+          .field { margin-bottom: 20px; }
+          .label { font-weight: 600; color: #6b7280; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+          .value { color: #1f2937; margin-top: 4px; font-size: 16px; }
+          .message-box { background: white; padding: 15px; border-left: 4px solid #7c3aed; margin-top: 10px; border-radius: 4px; }
+          .footer { text-align: center; margin-top: 30px; color: #6b7280; font-size: 12px; }
+          .divider { height: 1px; background: #e5e7eb; margin: 20px 0; }
+        </style>
+      </head>
+      <body>
+        <div class="container">
+          <div class="header">
+            <h1>✨ New Message</h1>
+          </div>
+          <div class="content">
+            <div class="field">
+              <div class="label">From</div>
+              <div class="value">${sanitize(data.name)}</div>
+            </div>
+            <div class="field">
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:${sanitize(data.email)}" style="color: #7c3aed; text-decoration: none;">${sanitize(data.email)}</a></div>
+            </div>
+            <div class="field">
+              <div class="label">Phone</div>
+              <div class="value">${sanitize(data.country_code)} ${sanitize(data.telephone)}</div>
+            </div>
+            <div class="divider"></div>
+            <div class="field">
+              <div class="label">Subject</div>
+              <div class="value">${sanitize(data.subject)}</div>
+            </div>
+            <div class="field">
+              <div class="label">Message</div>
+              <div class="message-box">${data.message.replace(/\n/g, '<br>')}</div>
+            </div>
+            <div class="footer">
+              <p>This message was sent from your portfolio contact form</p>
+            </div>
+          </div>
+        </div>
+      </body>
+    </html>
+  `;
+
   const { error } = await resend.emails.send({
     from: fromAddress,
     to: receiver,
     subject: data.subject,
-    text: [
-      `Name:    ${data.name}`,
-      `Email:   ${data.email}`,
-      `Phone:   ${data.country_code} ${data.telephone}`,
-      '',
-      'Message:',
-      data.message,
-    ].join('\n'),
+    html: htmlContent,
   });
 
   if (error) {
