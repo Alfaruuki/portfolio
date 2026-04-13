@@ -11,6 +11,7 @@ dotenv.config();
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
+let isDatabaseReady = false;
 const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || '')
   .split(',')
   .map((item) => item.trim())
@@ -111,11 +112,20 @@ async function sendContactEmail(data) {
 }
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, service: 'farukportfolio-backend', time: new Date().toISOString() });
+  res.json({
+    ok: true,
+    service: 'farukportfolio-backend',
+    database: isDatabaseReady ? 'ready' : 'initializing',
+    time: new Date().toISOString(),
+  });
 });
 
 app.post('/api/contact', contactLimiter, async (req, res) => {
   try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
     const parsed = validateContact(req.body || {});
     if (!parsed.ok) {
       return res.status(400).json(parsed);
@@ -144,13 +154,19 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ ok: false, error: 'Unexpected server error.' });
 });
 
-initDb()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Backend running on http://localhost:${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error('Failed to connect to database:', err.message);
-    process.exit(1);
-  });
+async function initializeDatabaseWithRetry() {
+  try {
+    await initDb();
+    isDatabaseReady = true;
+    console.log('Database connection established.');
+  } catch (err) {
+    isDatabaseReady = false;
+    console.error('Database init failed. Retrying in 10s:', err.message);
+    setTimeout(initializeDatabaseWithRetry, 10000);
+  }
+}
+
+app.listen(PORT, () => {
+  console.log(`Backend running on port ${PORT}`);
+  initializeDatabaseWithRetry();
+});
