@@ -168,10 +168,20 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // Contact Modal Functionality
+function updateBodyScrollLock() {
+    const contactModal = document.getElementById('contact-modal');
+    const productsModal = document.getElementById('products-modal');
+    const isContactOpen = contactModal && contactModal.style.display === 'block';
+    const isProductsOpen = productsModal && productsModal.style.display === 'block';
+
+    document.body.classList.toggle('modal-open', Boolean(isContactOpen || isProductsOpen));
+}
+
 function openContactModal() {
     const modal = document.getElementById('contact-modal');
     if (modal) {
         modal.style.display = 'block';
+        updateBodyScrollLock();
     }
 }
 
@@ -179,6 +189,34 @@ function closeContactModal() {
     const modal = document.getElementById('contact-modal');
     if (modal) {
         modal.style.display = 'none';
+        updateBodyScrollLock();
+    }
+}
+
+function openProductsModal() {
+    const modal = document.getElementById('products-modal');
+    if (modal) {
+        modal.style.display = 'block';
+    }
+
+    const tabs = document.querySelectorAll('.products-category-tab');
+    const cards = document.querySelectorAll('.product-catalog-card');
+
+    tabs.forEach(tab => tab.classList.remove('is-active'));
+    const topPicksTab = document.querySelector('.products-category-tab[data-category="all"]');
+    if (topPicksTab) {
+        topPicksTab.classList.add('is-active');
+    }
+
+    cards.forEach(card => card.classList.remove('is-hidden'));
+    updateBodyScrollLock();
+}
+
+function closeProductsModal() {
+    const modal = document.getElementById('products-modal');
+    if (modal) {
+        modal.style.display = 'none';
+        updateBodyScrollLock();
     }
 }
 
@@ -188,9 +226,25 @@ document.addEventListener('DOMContentLoaded', function() {
     const navMenu = document.querySelector('.navbar-menu');
     const hamburger = document.querySelector('.hamburger');
     const contactBtn = document.getElementById('contact-btn');
+    const productsBtn = document.getElementById('products-btn');
     const modalClose = document.querySelector('.contact-modal-close');
     const contactModal = document.getElementById('contact-modal');
-    
+    const productsModal = document.getElementById('products-modal');
+    const productsModalClose = document.querySelector('.products-modal-close');
+    const productDemoLinks = document.querySelectorAll('.product-demo-link');
+    const productCategoryTabs = document.querySelectorAll('.products-category-tab');
+    const productCatalogCards = document.querySelectorAll('.product-catalog-card');
+
+    function closeMobileMenu() {
+        if (navMenu) {
+            const alpineEl = navMenu.__x;
+            if (alpineEl && alpineEl.$data) {
+                alpineEl.$data.navigationOpen = false;
+            }
+        }
+    }
+
+
     navButtons.forEach(button => {
         button.addEventListener('click', function(e) {
             e.preventDefault();
@@ -199,13 +253,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // If Contact button, open modal instead of scrolling
             if (sectionId === 'contact') {
                 openContactModal();
-                // Close mobile menu
-                if (navMenu) {
-                    const alpineEl = navMenu.__x;
-                    if (alpineEl && alpineEl.$data) {
-                        alpineEl.$data.navigationOpen = false;
-                    }
-                }
+                closeMobileMenu();
                 return;
             }
             
@@ -221,16 +269,18 @@ document.addEventListener('DOMContentLoaded', function() {
                     behavior: 'smooth'
                 });
                 
-                // Close mobile menu after navigation
-                if (navMenu) {
-                    const alpineEl = navMenu.__x;
-                    if (alpineEl && alpineEl.$data) {
-                        alpineEl.$data.navigationOpen = false;
-                    }
-                }
+                closeMobileMenu();
             }
         });
     });
+
+    if (productsBtn) {
+        productsBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            openProductsModal();
+            closeMobileMenu();
+        });
+    }
     
     // Contact button opens modal
     if (contactBtn) {
@@ -255,15 +305,87 @@ document.addEventListener('DOMContentLoaded', function() {
             closeContactModal();
         });
     }
-    
+
+    if (productsModalClose) {
+        productsModalClose.addEventListener('click', function() {
+            closeProductsModal();
+        });
+    }
+
+
     // Close modal when clicking outside the modal content
     if (contactModal) {
         window.addEventListener('click', function(event) {
             if (event.target === contactModal) {
                 closeContactModal();
             }
+            if (event.target === productsModal) {
+                closeProductsModal();
+            }
         });
     }
+
+    productDemoLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            closeProductsModal();
+            openContactModal();
+        });
+    });
+
+    productCategoryTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+            const selectedCategory = this.dataset.category;
+
+            productCategoryTabs.forEach(item => item.classList.remove('is-active'));
+            this.classList.add('is-active');
+
+            let visibleCount = 0;
+
+            productCatalogCards.forEach(card => {
+                if (selectedCategory === 'all') {
+                    card.classList.remove('is-hidden');
+                    visibleCount++;
+                    return;
+                }
+
+                const cardCategories = (card.dataset.category || '')
+                    .toLowerCase()
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean);
+
+                if (cardCategories.includes(selectedCategory)) {
+                    card.classList.remove('is-hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('is-hidden');
+                }
+            });
+
+            // Failsafe: if no card matches, show all cards.
+            if (visibleCount === 0) {
+                productCatalogCards.forEach(card => card.classList.remove('is-hidden'));
+                const topPicksTab = document.querySelector('.products-category-tab[data-category="all"]');
+                productCategoryTabs.forEach(item => item.classList.remove('is-active'));
+                if (topPicksTab) {
+                    topPicksTab.classList.add('is-active');
+                }
+            }
+        });
+    });
+
+    if (window.location.hash === '#products-modal') {
+        openProductsModal();
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeProductsModal();
+            closeContactModal();
+        }
+    });
     
     // Form submission
     const contactForm = document.getElementById('contact_form');
@@ -441,6 +563,87 @@ document.querySelectorAll('.skill-card').forEach(card => {
             stagger: 0.05
         });
     });
+});
+
+// Cookie Consent Management
+class CookieConsent {
+    constructor() {
+        this.banner = document.getElementById('cookie-consent-banner');
+        this.acceptBtn = document.getElementById('cookie-accept');
+        this.declineBtn = document.getElementById('cookie-decline');
+        this.cookieKey = 'faruk_cookie_consent';
+        this.init();
+    }
+
+    init() {
+        // Check if user has already made a choice
+        if (!this.hasConsentChoice()) {
+            this.showBanner();
+        }
+
+        // Add event listeners
+        this.acceptBtn.addEventListener('click', () => this.acceptCookies());
+        this.declineBtn.addEventListener('click', () => this.declineCookies());
+    }
+
+    hasConsentChoice() {
+        return localStorage.getItem(this.cookieKey) !== null;
+    }
+
+    showBanner() {
+        if (this.banner) {
+            this.banner.classList.add('show');
+        }
+    }
+
+    hideBanner() {
+        if (this.banner) {
+            this.banner.classList.remove('show');
+        }
+    }
+
+    acceptCookies() {
+        localStorage.setItem(this.cookieKey, JSON.stringify({
+            status: 'accepted',
+            timestamp: new Date().toISOString()
+        }));
+        
+        // Enable analytics cookies, marketing cookies, etc.
+        this.enableCookies();
+        this.hideBanner();
+    }
+
+    declineCookies() {
+        localStorage.setItem(this.cookieKey, JSON.stringify({
+            status: 'declined',
+            timestamp: new Date().toISOString()
+        }));
+        
+        // Disable non-essential cookies
+        this.disableCookies();
+        this.hideBanner();
+    }
+
+    enableCookies() {
+        // Enable analytics, marketing, and other non-essential cookies
+        console.log('Cookies enabled');
+        // You can add your tracking code here (Google Analytics, etc.)
+    }
+
+    disableCookies() {
+        // Disable non-essential cookies
+        console.log('Cookies declined - only essential cookies active');
+    }
+
+    resetConsent() {
+        localStorage.removeItem(this.cookieKey);
+        this.showBanner();
+    }
+}
+
+// Initialize Cookie Consent on page load
+document.addEventListener('DOMContentLoaded', () => {
+    new CookieConsent();
 });
 
 // Preload animation on page load

@@ -24,6 +24,9 @@
             <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                 <ul class="nav-list">
                     <li class="nav-item">
+                        <a href="index.html#products-modal" class="nav-button" @click="navigationOpen = false">Products</a>
+                    </li>
+                    <li class="nav-item">
                         <a href="index.html#projects" class="nav-button" @click="navigationOpen = false">Projects</a>
                     </li>
                     <li class="nav-item">
@@ -60,129 +63,16 @@
                 </div>
 
                 <div class="about-right">
-                    <h3>Get to know me</h3>
                     <div class="about-menu">
-                        <a href="#" class="about-menu-item skills-menu-item" id="skills-toggle">
-                            <i class="fas fa-wrench"></i>
-                            <span>Skills</span>
-                        </a>
                         <a href="#" class="about-menu-item" id="workhistory-toggle">
                             <i class="fas fa-briefcase"></i>
                             <span>Work History</span>
                         </a>
                     </div>
                     
-                    <!-- Skills Bars Section (Visible by default) -->
-                    <div id="skills-content" class="skills-content">
-                        <ul class="skills-bar-container">
-                            <li>
-                                <div class="progressbar-title">
-                                    <h3>Data Analysis & Visualization</h3>
-                                    <span class="percent" id="data-percent">0%</span>
-                                </div>
-                                <div class="bar-container">
-                                    <span class="progressbar progressred" id="progress-data"></span>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="progressbar-title">
-                                    <h3>Web Development (Frontend & Backend)</h3>
-                                    <span class="percent" id="fullstack-percent">0%</span>
-                                </div>
-                                <div class="bar-container">
-                                    <span class="progressbar progressblue" id="progress-fullstack"></span>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="progressbar-title">
-                                    <h3>Artificial Intelligence Solutions</h3>
-                                    <span class="percent" id="javascript-percent">0%</span>
-                                </div>
-                                <div class="bar-container">
-                                    <span class="progressbar progresspurple" id="progress-javascript"></span>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="progressbar-title">
-                                    <h3>Mobile Development</h3>
-                                    <span class="percent" id="webdesign-percent">0%</span>
-                                </div>
-                                <div class="bar-container">
-                                    <span class="progressbar progressorange" id="progress-webdesign"></span>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="progressbar-title">
-                                    <h3>Mobile Development</h3>
-                                    <span class="percent" id="mobile-percent">0%</span>
-                                </div>
-                                <div class="bar-container">
-                                    <span class="progressbar progressgreen" id="progress-mobile"></span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    
                     <div class="about-image">
                         <img src="assets/founder.jpeg" alt="Faruk A Yekeen">
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="skills">
-        <div class="container">
-            <h2>Skills</h2>
-            
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>Data Analysis & Visualization</h3>
-                    <p>I'm skilled in transforming raw data into actionable insights. Over the years I've worked with various analytics tools and platforms to build dashboards, reports, and predictive models that help businesses make smarter decisions.</p>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>Full-Stack Development</h3>
-                    <p>I build scalable, responsive web and mobile applications from frontend to backend. With expertise in modern frameworks and technologies, I create solutions that are performant, secure, and user-friendly.</p>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h3>AI & Automation</h3>
-                    <p>I integrate artificial intelligence and machine learning solutions into applications to automate processes and enhance functionality. From predictive analytics to intelligent automation, I help businesses leverage AI effectively.</p>
-                </div>
-
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-rocket"></i>
-                    </div>
-                    <h3>Web & Mobile Solutions</h3>
-                    <p>I develop comprehensive solutions that combine web technologies with mobile-first design. I focus on creating products that are intuitive, performant, and deliver real business value.</p>
-                </div>
-            </div>
-
-            <div class="all-capabilities">
-                <h3>Technical Stack</h3>
-                <div class="capabilities-list">
-                    <span class="capability">Python</span>
-                    <span class="capability">JavaScript</span>
-                    <span class="capability">React</span>
-                    <span class="capability">Node.js</span>
-                    <span class="capability">SQL & NoSQL</span>
-                    <span class="capability">Data Analytics</span>
-                    <span class="capability">Machine Learning</span>
-                    <span class="capability">API Development</span>
-                    <span class="capability">Cloud Services</span>
-                    <span class="capability">Responsive Design</span>
                 </div>
             </div>
         </div>
@@ -196,29 +86,56 @@
             <div class="work-timeline">
                 <div class="work-entry">
                     <div class="work-header">
-                        <h3>Webflow</h3>
-                        <span class="work-status">Current</span>
+                        <h3>Houserite</h3>
+                        <div class="work-meta">
+                            <div class="work-date">APRIL 2025 - PRESENT (1 year +)</div>
+                        </div>
                     </div>
-                    <div class="work-date">MAY 2025 - PRESENT</div>
                     <div class="work-divider"></div>
                     
-                    <div class="work-position">Staff Brand Designer, Web</div>
-                    <div class="work-description">
-                        <p>I sit on the brand team at Webflow contributing both to the flagship site and to other brand implementations.</p>
+                    <div class="work-content">
+                        <div class="work-position">Full Stack Developer (Freelance)</div>
+                        <div class="work-description">
+                            <p>Developed a Flutter mobile app (25+ screens) with property listings, authentication, Google Maps integration, property images and videos upload.</p>
+                            <p>Built a Python FastAPI backend with PostgreSQL and deployed production services on Railway with Docker and CI/CD.</p>
+                            <p>Developed the landing page and integrated it with the backend services.</p>
+                        </div>
                     </div>
                 </div>
 
                 <div class="work-entry">
                     <div class="work-header">
-                        <h3>Aspect</h3>
+                        <h3>Josh Water jobs</h3>
+                        <div class="work-meta">
+                            <div class="work-date">JANUARY 2025 - MARCH 2025 (3 months)</div>
+                        </div>
                     </div>
-                    <div class="work-date">JULY 2024 - MAY 2025</div>
                     <div class="work-divider"></div>
                     
-                    <div class="work-position">Lead Brand Designer, Interactive</div>
-                    <div class="work-description">
-                        <p>At Aspect I had a dual role. I served as a lead designer, helping to maintain and extend the brand.</p>
-                        <p>I also served as our in-house Webflow developer, helping to scale the Aspect website.</p>
+                    <div class="work-content">
+                        <div class="work-position">Data-Oriented Full Stack Developer (Contract)</div>
+                        <div class="work-description">
+                            <p>Built a React.js dashboard and Node.js/Express data-processing workflows for unstructured job description categorization.</p>
+                            <p>Implemented dynamic keyword-matching logic and optimized MongoDB aggregation queries to surface in-demand skills and trends.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="work-entry">
+                    <div class="work-header">
+                        <h3>Career Connect Academy</h3>
+                        <div class="work-meta">
+                            <div class="work-date">MARCH 2023 - DECEMBER 2024 (1 year 9 months)</div>
+                        </div>
+                    </div>
+                    <div class="work-divider"></div>
+                    
+                    <div class="work-content">
+                        <div class="work-position">Web Developer (Intern &amp; Junior)</div>
+                        <div class="work-description">
+                            <p>Designed and deployed 15+ custom WordPress themes and static websites for small businesses and startups.</p>
+                            <p>Improved site performance and SEO through asset optimization, clean frontend implementation, and ongoing maintenance.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -346,7 +263,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2024 Faruk Adewale Yekeen. All rights reserved.</p>
+            <p>&copy; 2026. Faruk Adewale Yekeen. All rights reserved.</p>
             <div class="footer-links">
                 <a href="privacy.html">Privacy</a>
                 <a href="terms.html">Terms</a>
@@ -377,17 +294,13 @@
 
         // Skills and Work History toggle
         document.addEventListener('DOMContentLoaded', function() {
-            const skillsToggle = document.getElementById('skills-toggle');
-            const skillsContent = document.getElementById('skills-content');
             const workHistoryToggle = document.getElementById('workhistory-toggle');
             const workHistorySection = document.getElementById('work-history');
             const aboutContactBtn = document.getElementById('about-contact-btn');
             const contactModal = document.getElementById('contact-modal');
             const modalClose = document.querySelector('.contact-modal-close');
-            let skillsAnimated = false;
 
-            // Initialize: Show both skills and work history on page load
-            skillsContent.style.display = 'block';
+            // Initialize: Show work history on page load
             workHistorySection.style.display = 'block';
             
             // Animate skill bars on page load
@@ -411,48 +324,9 @@
                 });
             }
             
-            // Close modal when clicking outside
-            if (contactModal) {
-                window.addEventListener('click', function(event) {
-                    if (event.target === contactModal) {
-                        closeContactModal();
-                    }
-                });
-            }
-            
-            // Skills toggle
-            skillsToggle.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                // Hide work history if open
-                if (workHistorySection.style.display !== 'none') {
-                    workHistorySection.style.display = 'none';
-                }
-                
-                if (skillsContent.style.display === 'none') {
-                    skillsContent.style.display = 'block';
-                    
-                    // Animate progress bars if not already animated
-                    if (!skillsAnimated) {
-                        animateSkillBars();
-                        skillsAnimated = true;
-                    }
-                } else {
-                    skillsContent.style.display = 'none';
-                }
-            });
-            
             // Work History toggle - scroll to section
             workHistoryToggle.addEventListener('click', function(e) {
                 e.preventDefault();
-                
-                // Hide skills if open
-                if (skillsContent.style.display !== 'none') {
-                    skillsContent.style.display = 'none';
-                }
-                
-                // Show work history section
-                workHistorySection.style.display = 'block';
                 
                 // Scroll to work history section smoothly
                 setTimeout(() => {

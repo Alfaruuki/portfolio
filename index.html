@@ -30,6 +30,9 @@
             <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                 <ul class="nav-list">
                     <li class="nav-item">
+                        <button id="products-btn" class="nav-button" @click="navigationOpen = false">Products</button>
+                    </li>
+                    <li class="nav-item">
                         <button data-section="projects" class="nav-button" @click="navigationOpen = false">Projects</button>
                     </li>
                     <li class="nav-item">
@@ -58,7 +61,7 @@
         <div class="hero-content">
             <p class="hero-description">Hey, welcome to my portfolio! I'm Faruk Adewale Yekeen, a passionate</p>
             
-            <h2 class="hero-roles">Data-Driven Full-Stack Developer & AI Engineer</h2>
+            <h2 class="hero-roles">Full-Stack Developer, Data Analyst & AI Engineer</h2>
             
             <p class="hero-description">I build web and mobile applications, and integrate AI solutions that help startups automate processes, gain insights from data, and make smarter decisions.</p>
             
@@ -67,7 +70,7 @@
                 <button class="btn btn-secondary" id="contact-btn">Get in Touch</button>
             </div>
 
-            <h3 class="customers-heading">Technologies I Work With</h3>
+            <h3 class="customers-heading">Technologies I have Worked With</h3>
             <div class="tech-stack">
                 <div class="tech-stack-track">
                     <div class="tech-items">
@@ -93,7 +96,6 @@
                         <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/scikitlearn/F7931E" alt="Machine Learning"/> ML</span>
                         <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/openai/412991" alt="OpenAI"/> OpenAI</span>
                     </div>
-                    <!-- Repeat for continuous scroll -->
                     <div class="tech-items">
                         <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/html5/E34C26" alt="HTML5"/> HTML</span>
                         <span class="tech-item"><img class="tech-icon" src="https://cdn.simpleicons.org/css3/1572B6" alt="CSS3"/> CSS</span>
@@ -119,37 +121,6 @@
                     </div>
                 </div>
             </div>
-
-            <div class="trust-section">
-                <div class="trust-stats">
-                    <div class="stat-item">
-                        <span class="stat-number">5+</span>
-                        <span class="stat-label">Leading Brands</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number">100%</span>
-                        <span class="stat-label">Client Satisfaction</span>
-                    </div>
-                </div>
-
-                <div class="trust-badges">
-                    <div class="badge">
-                        <i class="fas fa-shield-alt"></i>
-                        <span>Verified Developer</span>
-                    </div>
-                    <div class="badge">
-                        <i class="fas fa-certificate"></i>
-                        <span>Certified</span>
-                    </div>
-                    <div class="badge">
-                        <i class="fas fa-lock"></i>
-                        <span>Secure & Trusted</span>
-                    </div>
-                </div>
-
-                <button class="btn-certificates">View Certificates & Awards</button>
-            </div>
         </div>
             <span></span>
         </div>
@@ -161,7 +132,7 @@
             <div class="projects-header">
                 <h2 class="projects-title">Featured Projects</h2>
                 <p class="projects-description">
-                    Explore a curated collection of web and digital solutions I've crafted for leading brands and innovative startups. Each project showcases real-world problem-solving combined with cutting-edge technology.
+                    Explore these curated collection of my web and digital solutions I've crafted for leading brands and innovative startups. Each project showcases real-world problem-solving combined with cutting-edge technology.
                 </p>
             </div>
 
@@ -432,6 +403,314 @@
         </div>
     </section>
 
+    <!-- Products Modal -->
+    <div id="products-modal" class="products-modal">
+        <div class="products-modal-content">
+            <span class="products-modal-close">&times;</span>
+            <div class="contact-modal-header">
+                <h2>My Products</h2>
+                <div class="contact-modal-underline"></div>
+                <p class="products-modal-intro">Monetizable product ideas grouped by category — built to launch fast and generate recurring revenue.</p>
+            </div>
+
+            <div class="products-category-tabs" role="tablist" aria-label="Product categories">
+                <button class="products-category-tab is-active" type="button" data-category="all">All (10)</button>
+                <button class="products-category-tab" type="button" data-category="education">Education (3)</button>
+                <button class="products-category-tab" type="button" data-category="productivity">Productivity (4)</button>
+                <button class="products-category-tab" type="button" data-category="research">Research &amp; Analysis (2)</button>
+                <button class="products-category-tab" type="button" data-category="ecommerce">E-commerce (5)</button>
+                <button class="products-category-tab" type="button" data-category="lifestyle">Lifestyle (3)</button>
+            </div>
+
+            <div class="projects-grid products-modal-grid">
+                <div class="project-card product-catalog-card" data-category="education">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop" alt="SmartLearn LMS" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">SmartLearn LMS</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">AI-powered learning platform for schools and tutors with assessments, student analytics, and course subscriptions.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">LMS</span>
+                                <span class="tag">FastAPI</span>
+                                <span class="tag">PostgreSQL</span>
+                            </div>
+                            <div class="product-badge">Subscription + Institution Licensing</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="productivity ecommerce">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&h=400&fit=crop" alt="AutoPilot CRM Assistant" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">AutoPilot CRM Assistant</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">An AI-powered workflow product that captures leads, sends follow-ups, summarizes conversations, and keeps sales teams organized without manual admin work.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">OpenAI</span>
+                                <span class="tag">React</span>
+                                <span class="tag">Automation</span>
+                            </div>
+                            <div class="product-badge">SaaS Subscription + Usage Tiering</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="research productivity">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="InsightFlow Analytics" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">InsightFlow Analytics</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Business intelligence suite for founders with KPI dashboards, cohort analysis, and board-ready reports.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Power BI</span>
+                                <span class="tag">SQL</span>
+                                <span class="tag">Forecasting</span>
+                            </div>
+                            <div class="product-badge">Monthly Subscription + Team Seats</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="ecommerce">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=600&h=400&fit=crop" alt="StockSense Inventory" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">StockSense Inventory</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-boxes-stacked"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Inventory and order management platform with smart reorder predictions and supplier performance insights.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Node.js</span>
+                                <span class="tag">Supabase</span>
+                                <span class="tag">Operations</span>
+                            </div>
+                            <div class="product-badge">Per Store Subscription + Add-ons</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="lifestyle">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?w=600&h=400&fit=crop" alt="FitTrack Coach" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">FitTrack Coach</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-heartbeat"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Personalized fitness and habit coaching app with AI plans, progress tracking, and premium wellness bundles.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Mobile App</span>
+                                <span class="tag">AI Coach</span>
+                                <span class="tag">Wellness</span>
+                            </div>
+                            <div class="product-badge">Freemium + Premium Plan</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="research education">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop" alt="Research Copilot Pro" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">Research Copilot Pro</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-microscope"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Tool for researchers and analysts to summarize papers, compare studies, and generate insight briefs faster.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">NLP</span>
+                                <span class="tag">Knowledge Base</span>
+                                <span class="tag">Reports</span>
+                            </div>
+                            <div class="product-badge">Pro Subscription + API Credits</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="education">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop" alt="ExamPrep AI" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">ExamPrep AI</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-book-open"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Adaptive exam prep platform that generates personalized quizzes, explains weak areas, and tracks student progress over time.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">EdTech</span>
+                                <span class="tag">AI Tutor</span>
+                                <span class="tag">Assessment</span>
+                            </div>
+                            <div class="product-badge">Freemium + School Licensing</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="ecommerce lifestyle">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&h=400&fit=crop" alt="Creator Storefront Kit" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">Creator Storefront Kit</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-store"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">No-code storefront builder for creators to sell digital products, courses, and subscriptions with automated email funnels.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">E-commerce</span>
+                                <span class="tag">Digital Products</span>
+                                <span class="tag">Payments</span>
+                            </div>
+                            <div class="product-badge">Monthly Plan + Transaction Fee</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="ecommerce productivity">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop" alt="MarketSignal Radar" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">MarketSignal Radar</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-signal"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Competitive intelligence dashboard that monitors market movements, pricing shifts, and customer sentiment in real time.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Analytics</span>
+                                <span class="tag">Monitoring</span>
+                                <span class="tag">B2B SaaS</span>
+                            </div>
+                            <div class="product-badge">Subscription + Enterprise Tier</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card product-catalog-card" data-category="productivity ecommerce lifestyle">
+                    <div class="project-card-inner">
+                        <div class="project-card-image">
+                            <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=400&fit=crop" alt="Creator Content Planner" loading="lazy">
+                            <div class="project-overlay"></div>
+                        </div>
+                        <div class="project-card-content">
+                            <div class="project-card-header">
+                                <h3 class="project-card-title">Creator Content Planner</h3>
+                                <div class="project-card-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                            </div>
+                            <p class="project-card-description">Planning tool for creators and small teams to generate post ideas, schedule content, and repurpose top-performing formats.</p>
+                            <div class="project-card-tags">
+                                <span class="tag">Content</span>
+                                <span class="tag">Automation</span>
+                                <span class="tag">Creator Economy</span>
+                            </div>
+                            <div class="product-badge">Subscription + Team Seats</div>
+                            <button class="project-link product-demo-link" type="button">
+                                <span>Request Demo</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="products-modal-footer">
+                <p>Need something tailored to your business?</p>
+                <button class="btn btn-primary product-demo-link" type="button">Request a Custom Demo <span class="arrow">→</span></button>
+            </div>
+        </div>
+    </div>
+
 
 
     <!-- Contact Modal -->
@@ -439,7 +718,7 @@
         <div class="contact-modal-content">
             <span class="contact-modal-close">&times;</span>
             <div class="contact-modal-header">
-                <h2>Keep in Touch</h2>
+                <h2>Get in Touch</h2>
                 <div class="contact-modal-underline"></div>
             </div>
             
@@ -549,6 +828,21 @@
                     </div>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent-banner" class="cookie-consent-banner">
+        <div class="cookie-consent-content">
+            <div class="cookie-consent-text">
+                <h3>🍪 Cookie Consent</h3>
+                <p>We use cookies to enhance your browsing experience, analyze site traffic, and serve personalized content. By continuing to use this website, you agree to our use of cookies.</p>
+            </div>
+            <div class="cookie-consent-actions">
+                <a href="cookie-policy.html" class="cookie-policy-link">Learn more</a>
+                <button id="cookie-decline" class="cookie-btn cookie-decline">Decline</button>
+                <button id="cookie-accept" class="cookie-btn cookie-accept">Accept All</button>
+            </div>
         </div>
     </div>
 

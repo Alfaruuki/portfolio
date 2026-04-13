@@ -21,6 +21,9 @@
             <div class="navbar-menu" @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                 <ul class="nav-list">
                     <li class="nav-item">
+                        <a href="index.html#products-modal" class="nav-button" @click="navigationOpen = false">Products</a>
+                    </li>
+                    <li class="nav-item">
                         <a href="index.html#projects" class="nav-button" @click="navigationOpen = false">Projects</a>
                     </li>
                     <li class="nav-item">
