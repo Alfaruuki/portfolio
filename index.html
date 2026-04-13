@@ -27,7 +27,7 @@
             <button class="navbar-logo" data-section="home">
                 <span>FAY</span>
             </button>
-            <div class="navbar-menu" x-cloak @click.away="navigationOpen = false" x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+            <div class="navbar-menu" x-cloak @click.away="navigationOpen = false" @click.stop x-show="navigationOpen" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
                 <ul class="nav-list">
                     <li class="nav-item">
                         <button id="products-btn" class="nav-button" @click="navigationOpen = false">Products</button>
@@ -46,7 +46,7 @@
                     </li>
                 </ul>
             </div>
-            <button class="hamburger" :class="{ 'active': navigationOpen }" @click="navigationOpen = !navigationOpen" aria-label="Toggle navigation menu" :aria-expanded="navigationOpen.toString()">
+            <button class="hamburger" :class="{ 'active': navigationOpen }" @click.stop="navigationOpen = !navigationOpen" aria-label="Toggle navigation menu" :aria-expanded="navigationOpen.toString()">
                 <span></span>
                 <span></span>
                 <span></span>
