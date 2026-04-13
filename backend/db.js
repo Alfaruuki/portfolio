@@ -74,6 +74,119 @@ const defaultFeaturedProjects = [
   },
 ];
 
+const defaultProducts = [
+  {
+    title: 'SmartLearn LMS',
+    description: 'AI-powered learning platform for schools and tutors with assessments, student analytics, and course subscriptions.',
+    image_url: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop',
+    image_alt: 'SmartLearn LMS',
+    icon_class: 'fas fa-graduation-cap',
+    tags: ['LMS', 'FastAPI', 'PostgreSQL'],
+    categories: ['education'],
+    badge_text: 'Subscription + Institution Licensing',
+    sort_order: 1,
+  },
+  {
+    title: 'AutoPilot CRM Assistant',
+    description: 'An AI-powered workflow product that captures leads, sends follow-ups, summarizes conversations, and keeps sales teams organized without manual admin work.',
+    image_url: 'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&h=400&fit=crop',
+    image_alt: 'AutoPilot CRM Assistant',
+    icon_class: 'fas fa-robot',
+    tags: ['OpenAI', 'React', 'Automation'],
+    categories: ['productivity', 'ecommerce'],
+    badge_text: 'SaaS Subscription + Usage Tiering',
+    sort_order: 2,
+  },
+  {
+    title: 'InsightFlow Analytics',
+    description: 'Business intelligence suite for founders with KPI dashboards, cohort analysis, and board-ready reports.',
+    image_url: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
+    image_alt: 'InsightFlow Analytics',
+    icon_class: 'fas fa-chart-pie',
+    tags: ['Power BI', 'SQL', 'Forecasting'],
+    categories: ['research', 'productivity'],
+    badge_text: 'Monthly Subscription + Team Seats',
+    sort_order: 3,
+  },
+  {
+    title: 'StockSense Inventory',
+    description: 'Inventory and order management platform with smart reorder predictions and supplier performance insights.',
+    image_url: 'https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=600&h=400&fit=crop',
+    image_alt: 'StockSense Inventory',
+    icon_class: 'fas fa-boxes-stacked',
+    tags: ['Node.js', 'Supabase', 'Operations'],
+    categories: ['ecommerce'],
+    badge_text: 'Per Store Subscription + Add-ons',
+    sort_order: 4,
+  },
+  {
+    title: 'FitTrack Coach',
+    description: 'Personalized fitness and habit coaching app with AI plans, progress tracking, and premium wellness bundles.',
+    image_url: 'https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?w=600&h=400&fit=crop',
+    image_alt: 'FitTrack Coach',
+    icon_class: 'fas fa-heartbeat',
+    tags: ['Mobile App', 'AI Coach', 'Wellness'],
+    categories: ['lifestyle'],
+    badge_text: 'Freemium + Premium Plan',
+    sort_order: 5,
+  },
+  {
+    title: 'Research Copilot Pro',
+    description: 'Tool for researchers and analysts to summarize papers, compare studies, and generate insight briefs faster.',
+    image_url: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=400&fit=crop',
+    image_alt: 'Research Copilot Pro',
+    icon_class: 'fas fa-microscope',
+    tags: ['NLP', 'Knowledge Base', 'Reports'],
+    categories: ['research', 'education'],
+    badge_text: 'Pro Subscription + API Credits',
+    sort_order: 6,
+  },
+  {
+    title: 'ExamPrep AI',
+    description: 'Adaptive exam prep platform that generates personalized quizzes, explains weak areas, and tracks student progress over time.',
+    image_url: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&h=400&fit=crop',
+    image_alt: 'ExamPrep AI',
+    icon_class: 'fas fa-book-open',
+    tags: ['EdTech', 'AI Tutor', 'Assessment'],
+    categories: ['education'],
+    badge_text: 'Freemium + School Licensing',
+    sort_order: 7,
+  },
+  {
+    title: 'Creator Storefront Kit',
+    description: 'No-code storefront builder for creators to sell digital products, courses, and subscriptions with automated email funnels.',
+    image_url: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=600&h=400&fit=crop',
+    image_alt: 'Creator Storefront Kit',
+    icon_class: 'fas fa-store',
+    tags: ['E-commerce', 'Digital Products', 'Payments'],
+    categories: ['ecommerce', 'lifestyle'],
+    badge_text: 'Monthly Plan + Transaction Fee',
+    sort_order: 8,
+  },
+  {
+    title: 'MarketSignal Radar',
+    description: 'Competitive intelligence dashboard that monitors market movements, pricing shifts, and customer sentiment in real time.',
+    image_url: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop',
+    image_alt: 'MarketSignal Radar',
+    icon_class: 'fas fa-signal',
+    tags: ['Analytics', 'Monitoring', 'B2B SaaS'],
+    categories: ['ecommerce', 'productivity'],
+    badge_text: 'Subscription + Enterprise Tier',
+    sort_order: 9,
+  },
+  {
+    title: 'Creator Content Planner',
+    description: 'Planning tool for creators and small teams to generate post ideas, schedule content, and repurpose top-performing formats.',
+    image_url: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=600&h=400&fit=crop',
+    image_alt: 'Creator Content Planner',
+    icon_class: 'fas fa-calendar-check',
+    tags: ['Content', 'Automation', 'Creator Economy'],
+    categories: ['productivity', 'ecommerce', 'lifestyle'],
+    badge_text: 'Subscription + Team Seats',
+    sort_order: 10,
+  },
+];
+
 async function seedDefaultFeaturedProjects() {
   const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM projects;');
   if (rows[0]?.count > 0) return;
@@ -94,6 +207,32 @@ async function seedDefaultFeaturedProjects() {
         project.project_url,
         true,
         project.sort_order,
+      ]
+    );
+  }
+}
+
+async function seedDefaultProducts() {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM products;');
+  if (rows[0]?.count > 0) return;
+
+  for (const product of defaultProducts) {
+    await pool.query(
+      `INSERT INTO products
+        (id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order, is_active)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+      [
+        randomUUID(),
+        product.title,
+        product.description,
+        product.image_url,
+        product.image_alt,
+        product.icon_class,
+        product.tags,
+        product.categories,
+        product.badge_text,
+        product.sort_order,
+        true,
       ]
     );
   }
@@ -134,7 +273,25 @@ export async function initDb() {
     );
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS products (
+      id          UUID PRIMARY KEY,
+      title       TEXT NOT NULL,
+      description TEXT NOT NULL,
+      image_url   TEXT NOT NULL,
+      image_alt   TEXT NOT NULL,
+      icon_class  TEXT NOT NULL,
+      tags        TEXT[] NOT NULL DEFAULT '{}',
+      categories  TEXT[] NOT NULL DEFAULT '{}',
+      badge_text  TEXT NOT NULL,
+      sort_order  INTEGER NOT NULL DEFAULT 0,
+      is_active   BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
   await seedDefaultFeaturedProjects();
+  await seedDefaultProducts();
   console.log('Database ready.');
 }
 
@@ -168,6 +325,17 @@ export async function getFeaturedProjects() {
     `SELECT id, title, description, image_url, image_alt, icon_class, tags, project_url, sort_order
      FROM projects
      WHERE is_featured = TRUE
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+
+  return result.rows;
+}
+
+export async function getProducts() {
+  const result = await pool.query(
+    `SELECT id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order
+     FROM products
+     WHERE is_active = TRUE
      ORDER BY sort_order ASC, created_at ASC`
   );
 

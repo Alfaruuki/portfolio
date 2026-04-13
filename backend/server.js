@@ -5,7 +5,7 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { Resend } from 'resend';
-import { getFeaturedProjects, initDb, insertContactSubmission } from './db.js';
+import { getFeaturedProjects, getProducts, initDb, insertContactSubmission } from './db.js';
 
 dotenv.config();
 
@@ -189,6 +189,20 @@ app.get('/api/projects', async (_req, res) => {
   } catch (error) {
     console.error('Projects fetch error:', error);
     return res.status(500).json({ ok: false, error: 'Could not load projects.' });
+  }
+});
+
+app.get('/api/products', async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const products = await getProducts();
+    return res.status(200).json({ ok: true, products });
+  } catch (error) {
+    console.error('Products fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load products.' });
   }
 });
 

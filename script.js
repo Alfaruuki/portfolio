@@ -140,6 +140,128 @@ async function loadFeaturedProjects() {
 
 document.addEventListener('DOMContentLoaded', loadFeaturedProjects);
 
+function updateProductCategoryTabCounts(products = []) {
+    const labels = {
+        all: 'All',
+        education: 'Education',
+        productivity: 'Productivity',
+        research: 'Research & Analysis',
+        ecommerce: 'E-commerce',
+        lifestyle: 'Lifestyle',
+    };
+
+    const counts = {
+        all: products.length,
+        education: 0,
+        productivity: 0,
+        research: 0,
+        ecommerce: 0,
+        lifestyle: 0,
+    };
+
+    products.forEach((product) => {
+        (product.categories || []).forEach((category) => {
+            if (Object.prototype.hasOwnProperty.call(counts, category)) {
+                counts[category] += 1;
+            }
+        });
+    });
+
+    document.querySelectorAll('.products-category-tab').forEach((tab) => {
+        const category = tab.dataset.category;
+        if (!labels[category]) return;
+        tab.textContent = `${labels[category]} (${counts[category] || 0})`;
+    });
+}
+
+function renderProducts(products = []) {
+    const grid = document.getElementById('products-catalog-grid');
+    if (!grid) return;
+
+    updateProductCategoryTabCounts(products);
+
+    if (!products.length) {
+        grid.innerHTML = `
+            <div class="project-card product-catalog-card project-card-loading">
+                <div class="project-card-inner">
+                    <div class="project-card-content">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">Products coming soon</h3>
+                        </div>
+                        <p class="project-card-description">There are no products available right now.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = products.map((product) => {
+        const tagsMarkup = (product.tags || [])
+            .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+            .join('');
+        const categories = (product.categories || []).join(' ');
+
+        return `
+            <div class="project-card product-catalog-card" data-category="${escapeHtml(categories)}">
+                <div class="project-card-inner">
+                    <div class="project-card-image">
+                        <img src="${escapeHtml(product.image_url)}" alt="${escapeHtml(product.image_alt || product.title)}" loading="lazy">
+                        <div class="project-overlay"></div>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">${escapeHtml(product.title)}</h3>
+                            <div class="project-card-icon">
+                                <i class="${escapeHtml(product.icon_class)}"></i>
+                            </div>
+                        </div>
+                        <p class="project-card-description">${escapeHtml(product.description)}</p>
+                        <div class="project-card-tags">${tagsMarkup}</div>
+                        <div class="product-badge">${escapeHtml(product.badge_text)}</div>
+                        <button class="project-link product-demo-link" type="button">
+                            <span>Request Demo</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+async function loadProductsCatalog() {
+    const grid = document.getElementById('products-catalog-grid');
+    if (!grid || typeof API_BASE_URL === 'undefined') return;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/products`);
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            throw new Error(result.error || 'Could not load products.');
+        }
+
+        renderProducts(result.products || []);
+    } catch (error) {
+        console.error('Products catalog load failed:', error);
+        grid.innerHTML = `
+            <div class="project-card product-catalog-card project-card-loading">
+                <div class="project-card-inner">
+                    <div class="project-card-content">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">Could not load products</h3>
+                        </div>
+                        <p class="project-card-description">Please refresh the page and try again.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadProductsCatalog);
+
 // Register ScrollTrigger and Flip
 gsap.registerPlugin(ScrollTrigger, Flip);
 
@@ -336,9 +458,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const contactModal = document.getElementById('contact-modal');
     const productsModal = document.getElementById('products-modal');
     const productsModalClose = document.querySelector('.products-modal-close');
-    const productDemoLinks = document.querySelectorAll('.product-demo-link');
     const productCategoryTabs = document.querySelectorAll('.products-category-tab');
-    const productCatalogCards = document.querySelectorAll('.product-catalog-card');
 
     function closeMobileMenu() {
         if (navMenu) {
@@ -430,17 +550,20 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    productDemoLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            closeProductsModal();
-            openContactModal();
-        });
+    document.addEventListener('click', function(e) {
+        const productDemoLink = e.target.closest('.product-demo-link');
+        if (!productDemoLink) return;
+
+        e.preventDefault();
+        closeProductsModal();
+        openContactModal();
     });
 
     productCategoryTabs.forEach(tab => {
         tab.addEventListener('click', function() {
             const selectedCategory = this.dataset.category;
+            const productCatalogCards = document.querySelectorAll('.product-catalog-card');
+            const productCategoryTabs = document.querySelectorAll('.products-category-tab');
 
             productCategoryTabs.forEach(item => item.classList.remove('is-active'));
             this.classList.add('is-active');
