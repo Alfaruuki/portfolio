@@ -4,7 +4,8 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
-import { Resend } from 'resend';
+import Mailgun from 'mailgun.js';
+import FormData from 'form-data';
 import { initDb, insertContactSubmission } from './db.js';
 
 dotenv.config();
@@ -85,20 +86,27 @@ async function sendContactEmail(data) {
   const sendEmail = String(process.env.SEND_EMAIL || 'false').toLowerCase() === 'true';
   if (!sendEmail) return;
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = process.env.MAILGUN_API_KEY;
+  const domain = process.env.MAILGUN_DOMAIN;
   const receiver = process.env.CONTACT_RECEIVER;
-  if (!apiKey || !receiver) {
-    console.warn('Email not sent: RESEND_API_KEY or CONTACT_RECEIVER not set.');
+  if (!apiKey || !domain || !receiver) {
+    console.warn('Email not sent: MAILGUN_API_KEY, MAILGUN_DOMAIN, or CONTACT_RECEIVER not set.');
     return;
   }
 
-  const resend = new Resend(apiKey);
+  const mailgun = new Mailgun(FormData);
+  const mg = mailgun.client({
+    username: 'api',
+    key: apiKey,
+    // Use EU endpoint if your Mailgun account is in the EU region:
+    // url: 'https://api.eu.mailgun.net',
+  });
 
-  const fromAddress = process.env.EMAIL_FROM || 'Portfolio Contact <onboarding@resend.dev>';
+  const fromAddress = process.env.EMAIL_FROM || `Portfolio Contact <mailgun@${domain}>`;
 
-  const { error } = await resend.emails.send({
+  const result = await mg.messages.create(domain, {
     from: fromAddress,
-    to: receiver,
+    to: [receiver],
     subject: `[Portfolio] ${data.subject}`,
     text: [
       `Name:    ${data.name}`,
@@ -111,11 +119,7 @@ async function sendContactEmail(data) {
     ].join('\n'),
   });
 
-  if (error) {
-    throw new Error(error.message);
-  }
-
-  console.log(`Email notification sent to ${receiver}`);
+  console.log(`Email notification sent to ${receiver} (id: ${result.id})`);
 }
 
 app.get('/api/health', (_req, res) => {
