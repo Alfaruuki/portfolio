@@ -281,42 +281,128 @@ window.addEventListener('load', () => {
     }
 });
 
-// Testimonial Slider Auto-Rotation
-document.addEventListener('DOMContentLoaded', function() {
-    const testimonialSlides = document.querySelectorAll('.testimonial-slide');
-    console.log('Testimonial slides found:', testimonialSlides.length);
+function renderTestimonials(testimonials = []) {
+    const slider = document.getElementById('testimonials-slider');
+    if (!slider) return;
+
+    if (!testimonials.length) {
+        slider.innerHTML = `
+            <div class="testimonial-slide testimonial-slide-loading">
+                <div class="testimonial_box">
+                    <div class="testimonial_box-inner">
+                        <div class="testimonial_box-top">
+                            <div class="testimonial_box-text">
+                                <p>No testimonials available right now.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    slider.innerHTML = testimonials.map((testimonial) => `
+        <div class="testimonial-slide">
+            <div class="testimonial_box">
+                <div class="testimonial_box-inner">
+                    <div class="testimonial_box-top">
+                        <div class="testimonial_box-icon">
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        <div class="testimonial_box-text">
+                            <p>${escapeHtml(testimonial.quote)}</p>
+                        </div>
+                        <div class="testimonial_box-img">
+                            <img src="${escapeHtml(testimonial.avatar_url)}" alt="${escapeHtml(testimonial.avatar_alt || testimonial.name)}" loading="lazy">
+                        </div>
+                        <div class="testimonial_box-name">
+                            <h4>${escapeHtml(testimonial.name)}</h4>
+                        </div>
+                        <div class="testimonial_box-job">
+                            <p>${escapeHtml(testimonial.role)}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    document.dispatchEvent(new CustomEvent('testimonials:rendered'));
+}
+
+async function loadTestimonials() {
+    const slider = document.getElementById('testimonials-slider');
+    if (!slider || typeof API_BASE_URL === 'undefined') return;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/testimonials`);
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            throw new Error(result.error || 'Could not load testimonials.');
+        }
+
+        renderTestimonials(result.testimonials || []);
+    } catch (error) {
+        console.error('Testimonials load failed:', error);
+        slider.innerHTML = `
+            <div class="testimonial-slide testimonial-slide-loading">
+                <div class="testimonial_box">
+                    <div class="testimonial_box-inner">
+                        <div class="testimonial_box-top">
+                            <div class="testimonial_box-text">
+                                <p>Could not load testimonials right now.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadTestimonials);
+
+let testimonialRotationTimer = null;
+
+function initTestimonialsSlider() {
+    const testimonialSlides = document.querySelectorAll('.testimonial-slide:not(.testimonial-slide-loading)');
+    if (testimonialRotationTimer) {
+        clearInterval(testimonialRotationTimer);
+        testimonialRotationTimer = null;
+    }
+
+    if (!testimonialSlides.length) return;
+
     let currentTestimonialIndex = 0;
     const totalTestimonials = testimonialSlides.length;
-    
+
     function updateTestimonialPositions() {
         testimonialSlides.forEach((slide, index) => {
-            // Remove all position classes
             slide.classList.remove('left-slide', 'middle-slide', 'right-slide');
-            
-            // Calculate position relative to current index
-            let position = (index - currentTestimonialIndex + totalTestimonials) % totalTestimonials;
-            
+
+            const position = (index - currentTestimonialIndex + totalTestimonials) % totalTestimonials;
             if (position === 0) {
                 slide.classList.add('middle-slide');
-                console.log('Slide', index, '-> middle');
             } else if (position === totalTestimonials - 1) {
                 slide.classList.add('left-slide');
-                console.log('Slide', index, '-> left');
             } else if (position === 1) {
                 slide.classList.add('right-slide');
-                console.log('Slide', index, '-> right');
             }
         });
     }
-    
-    // Initial update
+
     updateTestimonialPositions();
-    
-    // Auto-rotate every 15 seconds
-    setInterval(() => {
+
+    testimonialRotationTimer = setInterval(() => {
         currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
         updateTestimonialPositions();
     }, 15000);
+}
+
+document.addEventListener('DOMContentLoaded', initTestimonialsSlider);
+document.addEventListener('testimonials:rendered', initTestimonialsSlider);
 
     // Projects Carousel
     let currentProjectIndex = 0;

@@ -5,7 +5,7 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { Resend } from 'resend';
-import { getFeaturedProjects, getProducts, initDb, insertContactSubmission } from './db.js';
+import { getFeaturedProjects, getProducts, getTestimonials, initDb, insertContactSubmission } from './db.js';
 
 dotenv.config();
 
@@ -203,6 +203,20 @@ app.get('/api/products', async (_req, res) => {
   } catch (error) {
     console.error('Products fetch error:', error);
     return res.status(500).json({ ok: false, error: 'Could not load products.' });
+  }
+});
+
+app.get('/api/testimonials', async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const testimonials = await getTestimonials();
+    return res.status(200).json({ ok: true, testimonials });
+  } catch (error) {
+    console.error('Testimonials fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load testimonials.' });
   }
 });
 

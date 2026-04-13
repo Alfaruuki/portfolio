@@ -187,6 +187,33 @@ const defaultProducts = [
   },
 ];
 
+const defaultTestimonials = [
+  {
+    quote: 'Faruk delivered an exceptional analytics dashboard that transformed how we track business metrics. Highly professional and attentive to detail.',
+    name: 'Sarah Johnson',
+    role: 'CEO, Tech Startup',
+    avatar_url: 'https://i.ibb.co/hKgs8gm/profile.jpg',
+    avatar_alt: 'Sarah Johnson',
+    sort_order: 1,
+  },
+  {
+    quote: 'Working with Faruk was a game-changer. The mobile app he built exceeded our expectations and our users love it. Great communication throughout.',
+    name: 'Michael Chen',
+    role: 'Product Manager, FinTech',
+    avatar_url: 'https://i.ibb.co/hKgs8gm/profile.jpg',
+    avatar_alt: 'Michael Chen',
+    sort_order: 2,
+  },
+  {
+    quote: 'The data analysis insights Faruk provided helped us optimize our operations and reduce costs significantly. Truly impressive work.',
+    name: 'Emma Rodriguez',
+    role: 'Operations Director, E-Commerce',
+    avatar_url: 'https://i.ibb.co/hKgs8gm/profile.jpg',
+    avatar_alt: 'Emma Rodriguez',
+    sort_order: 3,
+  },
+];
+
 async function seedDefaultFeaturedProjects() {
   const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM projects;');
   if (rows[0]?.count > 0) return;
@@ -232,6 +259,29 @@ async function seedDefaultProducts() {
         product.categories,
         product.badge_text,
         product.sort_order,
+        true,
+      ]
+    );
+  }
+}
+
+async function seedDefaultTestimonials() {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM testimonials;');
+  if (rows[0]?.count > 0) return;
+
+  for (const testimonial of defaultTestimonials) {
+    await pool.query(
+      `INSERT INTO testimonials
+        (id, quote, name, role, avatar_url, avatar_alt, sort_order, is_active)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [
+        randomUUID(),
+        testimonial.quote,
+        testimonial.name,
+        testimonial.role,
+        testimonial.avatar_url,
+        testimonial.avatar_alt,
+        testimonial.sort_order,
         true,
       ]
     );
@@ -290,8 +340,23 @@ export async function initDb() {
     );
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS testimonials (
+      id          UUID PRIMARY KEY,
+      quote       TEXT NOT NULL,
+      name        TEXT NOT NULL,
+      role        TEXT NOT NULL,
+      avatar_url  TEXT NOT NULL,
+      avatar_alt  TEXT NOT NULL,
+      sort_order  INTEGER NOT NULL DEFAULT 0,
+      is_active   BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
   await seedDefaultFeaturedProjects();
   await seedDefaultProducts();
+  await seedDefaultTestimonials();
   console.log('Database ready.');
 }
 
@@ -335,6 +400,17 @@ export async function getProducts() {
   const result = await pool.query(
     `SELECT id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order
      FROM products
+     WHERE is_active = TRUE
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+
+  return result.rows;
+}
+
+export async function getTestimonials() {
+  const result = await pool.query(
+    `SELECT id, quote, name, role, avatar_url, avatar_alt, sort_order
+     FROM testimonials
      WHERE is_active = TRUE
      ORDER BY sort_order ASC, created_at ASC`
   );
