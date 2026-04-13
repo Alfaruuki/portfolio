@@ -3975,12 +3975,6 @@ section {
     }
 }
 
-@media (min-width: 1024px) {
-    .navbar-menu {
-        display: block !important;
-    }
-}
-
 /* Final safeguard: keep hamburger visible on mobile/tablet */
 @media (max-width: 1023px) {
     .hamburger {
