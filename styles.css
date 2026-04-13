@@ -3910,15 +3910,16 @@ section {
     }
 
     .navbar-menu {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 100%;
+        position: fixed;
+        left: auto;
+        right: 0.75rem;
+        top: 4.2rem;
         bottom: auto;
-        width: 100%;
+        width: min(86vw, 320px);
         max-height: calc(100svh - 64px);
         background: rgba(12, 14, 28, 0.98);
-        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
         box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
         z-index: 1200;
         padding: 0.4rem 0;
