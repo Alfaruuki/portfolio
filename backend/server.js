@@ -17,6 +17,38 @@ const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || '')
   .map((item) => item.trim())
   .filter(Boolean);
 
+function isAllowedOrigin(origin = '') {
+  if (!origin) return true;
+
+  if (FRONTEND_ORIGINS.includes(origin)) {
+    return true;
+  }
+
+  try {
+    const { hostname, protocol } = new URL(origin);
+    if (protocol !== 'https:' && protocol !== 'http:') return false;
+
+    // Production domains
+    if (hostname === 'alfaruuki.com' || hostname === 'www.alfaruuki.com') {
+      return true;
+    }
+
+    // Vercel preview deployments
+    if (hostname.endsWith('.vercel.app')) {
+      return true;
+    }
+
+    // Local development
+    if (hostname === 'localhost' || hostname === '127.0.0.1') {
+      return true;
+    }
+  } catch {
+    return false;
+  }
+
+  return false;
+}
+
 // Required on Railway/other reverse-proxy platforms for correct client IP handling
 app.set('trust proxy', 1);
 
@@ -27,10 +59,10 @@ app.use(morgan('dev'));
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin) return callback(null, true);
-      if (!FRONTEND_ORIGINS.length || FRONTEND_ORIGINS.includes(origin)) {
+      if (isAllowedOrigin(origin)) {
         return callback(null, true);
       }
+      console.warn('CORS blocked origin:', origin);
       return callback(new Error('CORS blocked'));
     },
   })
