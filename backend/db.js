@@ -1,5 +1,6 @@
 import pg from 'pg';
 import dotenv from 'dotenv';
+import { randomUUID } from 'node:crypto';
 
 dotenv.config();
 
@@ -13,7 +14,7 @@ const pool = new Pool({
 export async function initDb() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS contact_submissions (
-      id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+      id          UUID PRIMARY KEY,
       name        TEXT NOT NULL,
       email       TEXT NOT NULL,
       country_code TEXT NOT NULL,
@@ -32,12 +33,14 @@ export async function initDb() {
 }
 
 export async function insertContactSubmission(data, meta = {}) {
+  const id = randomUUID();
   const result = await pool.query(
     `INSERT INTO contact_submissions
-      (name, email, country_code, telephone, subject, message, source_page, source_context, ip, user_agent, referer)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+      (id, name, email, country_code, telephone, subject, message, source_page, source_context, ip, user_agent, referer)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
      RETURNING id, created_at`,
     [
+      id,
       data.name,
       data.email,
       data.country_code,
