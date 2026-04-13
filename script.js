@@ -40,6 +40,106 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+function escapeHtml(value = '') {
+    return String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function renderFeaturedProjects(projects = []) {
+    const grid = document.getElementById('featured-projects-grid');
+    if (!grid) return;
+
+    if (!projects.length) {
+        grid.innerHTML = `
+            <div class="project-card project-card-loading">
+                <div class="project-card-inner">
+                    <div class="project-card-content">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">Featured projects coming soon</h3>
+                        </div>
+                        <p class="project-card-description">There are no featured projects available right now.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = projects.map((project, index) => {
+        const tagsMarkup = (project.tags || [])
+            .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+            .join('');
+
+        const href = project.project_url || '#';
+        const targetAttrs = href !== '#'
+            ? ' target="_blank" rel="noopener noreferrer"'
+            : '';
+
+        return `
+            <div class="project-card" data-project="${index + 1}">
+                <div class="project-card-inner">
+                    <div class="project-card-image">
+                        <img src="${escapeHtml(project.image_url)}" alt="${escapeHtml(project.image_alt || project.title)}" loading="lazy">
+                        <div class="project-overlay"></div>
+                    </div>
+                    <div class="project-card-content">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">${escapeHtml(project.title)}</h3>
+                            <div class="project-card-icon">
+                                <i class="${escapeHtml(project.icon_class)}"></i>
+                            </div>
+                        </div>
+                        <p class="project-card-description">${escapeHtml(project.description)}</p>
+                        <div class="project-card-tags">${tagsMarkup}</div>
+                        <a href="${escapeHtml(href)}" class="project-link"${targetAttrs}>
+                            <span>View Project</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+
+    window.dispatchEvent(new CustomEvent('projects:rendered'));
+}
+
+async function loadFeaturedProjects() {
+    const grid = document.getElementById('featured-projects-grid');
+    if (!grid || typeof API_BASE_URL === 'undefined') return;
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/api/projects`);
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            throw new Error(result.error || 'Could not load featured projects.');
+        }
+
+        renderFeaturedProjects(result.projects || []);
+    } catch (error) {
+        console.error('Featured projects load failed:', error);
+        grid.innerHTML = `
+            <div class="project-card project-card-loading">
+                <div class="project-card-inner">
+                    <div class="project-card-content">
+                        <div class="project-card-header">
+                            <h3 class="project-card-title">Could not load featured projects</h3>
+                        </div>
+                        <p class="project-card-description">Please refresh the page and try again.</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadFeaturedProjects);
+
 // Register ScrollTrigger and Flip
 gsap.registerPlugin(ScrollTrigger, Flip);
 

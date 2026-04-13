@@ -5,7 +5,7 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { Resend } from 'resend';
-import { initDb, insertContactSubmission } from './db.js';
+import { getFeaturedProjects, initDb, insertContactSubmission } from './db.js';
 
 dotenv.config();
 
@@ -176,6 +176,20 @@ app.get('/api/health', (_req, res) => {
     database: isDatabaseReady ? 'ready' : 'initializing',
     time: new Date().toISOString(),
   });
+});
+
+app.get('/api/projects', async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const projects = await getFeaturedProjects();
+    return res.status(200).json({ ok: true, projects });
+  } catch (error) {
+    console.error('Projects fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load projects.' });
+  }
 });
 
 app.post('/api/contact', contactLimiter, async (req, res) => {

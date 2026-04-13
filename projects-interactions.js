@@ -17,6 +17,8 @@ function initProjectsInteractions() {
 
     // Scroll-triggered reveal animation
     projectCards.forEach((card, index) => {
+        if (card.dataset.animationBound === 'true') return;
+
         gsap.from(card, {
             scrollTrigger: {
                 trigger: card,
@@ -28,11 +30,16 @@ function initProjectsInteractions() {
             duration: 0.6,
             delay: index * 0.1,
         });
+
+        card.dataset.animationBound = 'true';
     });
 
     // Enhanced hover parallax effect for images
     projectCards.forEach((card) => {
+        if (card.dataset.hoverBound === 'true') return;
+
         const image = card.querySelector('.project-card-image img');
+        if (!image) return;
         
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
@@ -61,6 +68,8 @@ function initProjectsInteractions() {
                 ease: 'power2.out',
             });
         });
+
+        card.dataset.hoverBound = 'true';
     });
 
     // Stagger animation on load
@@ -80,6 +89,7 @@ document.addEventListener('DOMContentLoaded', initProjectsInteractions);
 
 // Re-initialize on dynamic content load
 window.addEventListener('load', initProjectsInteractions);
+window.addEventListener('projects:rendered', initProjectsInteractions);
 
 // Mouse tracking for cursor effect
 document.addEventListener('mousemove', (e) => {
@@ -100,24 +110,28 @@ document.addEventListener('mousemove', (e) => {
 });
 
 // Smooth scroll behavior for project links
-document.querySelectorAll('.project-link').forEach((link) => {
-    link.addEventListener('click', (e) => {
-        const href = link.getAttribute('href');
-        
-        if (href && href !== '#') {
-            e.preventDefault();
-            
-            // Add exit animation
-            const card = link.closest('.project-card');
-            gsap.to(card, {
-                opacity: 0.7,
-                scale: 0.95,
-                duration: 0.2,
-                onComplete: () => {
-                    window.location.href = href;
-                },
-            });
-        }
+document.addEventListener('click', (e) => {
+    const link = e.target.closest('.project-link');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+
+    e.preventDefault();
+    const card = link.closest('.project-card');
+
+    if (typeof gsap === 'undefined' || !card) {
+        window.location.href = href;
+        return;
+    }
+
+    gsap.to(card, {
+        opacity: 0.7,
+        scale: 0.95,
+        duration: 0.2,
+        onComplete: () => {
+            window.open(href, link.target === '_blank' ? '_blank' : '_self', link.target === '_blank' ? 'noopener' : undefined);
+        },
     });
 });
 
