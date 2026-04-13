@@ -3420,3 +3420,457 @@ section {
         text-align: center;
     }
 }
+
+    /* ===== COMPREHENSIVE MOBILE OPTIMIZATION ===== */
+
+    /* Viewport & Base Mobile Fixes */
+    @media (max-width: 768px) {
+        html {
+            scroll-padding-top: 4rem;
+        }
+
+        body {
+            font-size: 16px;
+        }
+
+        /* Hero Section - Mobile */
+        .hero {
+            min-height: 100vh;
+            padding: 0 1.5rem 2rem;
+            margin-top: 60px;
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 7vw, 3rem);
+            margin-bottom: 0.5rem;
+            margin-top: -1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.125rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-roles {
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            margin: 2rem auto;
+        }
+
+        .hero-description {
+            font-size: 0.95rem;
+            margin: 2rem auto;
+        }
+
+        .hero-buttons {
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.5rem;
+            font-size: 0.95rem;
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        .btn-primary, .btn-secondary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Container Adjustments */
+        .container {
+            padding: 0 1.5rem;
+        }
+
+        /* Section Padding */
+        section {
+            padding: 3rem 0 !important;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+        }
+
+        /* Grid Adjustments */
+        .tech-grid {
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .tech-item {
+            font-size: 0.85rem;
+            padding: 0.5rem;
+        }
+
+        .tech-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Forms - Mobile Optimized */
+        .contact-form {
+            padding: 1.5rem;
+        }
+
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .form-group {
+            width: 100%;
+            margin-bottom: 0;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            font-size: 16px;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            min-height: 44px;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+        }
+
+        /* Modal - Mobile */
+        .contact-modal-content,
+        .products-modal-content {
+            width: 95%;
+            max-width: 95%;
+            max-height: 90vh;
+            padding: 1.25rem;
+            border-radius: 12px;
+        }
+
+        .contact-modal-header h2,
+        .products-modal-content h2 {
+            font-size: 1.5rem;
+        }
+
+        /* Product Cards - Mobile */
+        .project-card {
+            border-radius: 8px;
+        }
+
+        .project-card-title {
+            font-size: 1.1rem;
+        }
+
+        .project-card-description {
+            font-size: 0.875rem;
+        }
+
+        /* Testimonials - Mobile */
+        .testimonial_box-text p {
+            font-size: 0.95rem;
+        }
+
+        .testimonial_box-name h4 {
+            font-size: 1rem;
+        }
+
+        .testimonial_box-job p {
+            font-size: 0.8rem;
+        }
+
+        /* Projects CTA - Mobile */
+        .projects-cta,
+        .projects-conviction {
+            padding: 1.5rem;
+        }
+
+        .projects-cta p,
+        .projects-conviction p {
+            font-size: 0.95rem;
+        }
+
+        .projects-cta h3,
+        .projects-conviction h3 {
+            font-size: 1.3rem;
+        }
+
+        /* Tab Controls - Mobile */
+        .products-category-tabs {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 0.5rem 0;
+        }
+
+        .products-category-tab {
+            white-space: nowrap;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        /* Navbar Adjustments */
+        .navbar-container {
+            padding: 0.75rem 1rem;
+        }
+
+        .navbar-logo {
+            font-size: 0.9rem;
+        }
+
+        .hamburger {
+            width: 36px;
+            height: 36px;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            height: 2px;
+        }
+    }
+
+    /* Extra Small Devices (< 480px) */
+    @media (max-width: 480px) {
+        html {
+            scroll-padding-top: 3.5rem;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 0 1rem 1.5rem;
+        }
+
+        .hero-title {
+            font-size: clamp(1.75rem, 6vw, 2.5rem);
+        }
+
+        .hero-roles {
+            font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+            margin: 1.5rem auto;
+        }
+
+        .hero-subtitle,
+        .hero-description {
+            font-size: 0.9rem;
+            margin: 1rem auto;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Container */
+        .container {
+            padding: 0 1rem;
+        }
+
+        section {
+            padding: 2rem 0 !important;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+        }
+
+        /* Forms */
+        .contact-form {
+            padding: 1rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.75rem;
+            font-size: 16px;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Modal */
+        .contact-modal-content,
+        .products-modal-content {
+            width: 98%;
+            max-width: 98%;
+            padding: 1rem;
+        }
+
+        .contact-modal-header h2 {
+            font-size: 1.3rem;
+        }
+
+        .contact-modal-underline {
+            width: 40px;
+        }
+
+        /* Products Modal */
+        .products-category-tabs {
+            flex-wrap: wrap;
+            gap: 0.25rem;
+        }
+
+        .products-category-tab {
+            padding: 0.4rem 0.6rem;
+            font-size: 0.75rem;
+        }
+
+        /* Project Grid */
+        .projects-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .project-card-title {
+            font-size: 1rem;
+        }
+
+        .project-card-description {
+            font-size: 0.8rem;
+        }
+
+        .project-card-tags {
+            gap: 0.25rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+        }
+
+        /* CTA */
+        .projects-cta-wrapper {
+            flex-direction: column;
+        }
+
+        .projects-cta,
+        .projects-conviction {
+            padding: 1rem;
+        }
+
+        .projects-cta p,
+        .projects-conviction p {
+            font-size: 0.9rem;
+        }
+
+        .projects-cta h3,
+        .projects-conviction h3 {
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .footer-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section p {
+            font-size: 0.85rem;
+        }
+
+        /* Social Links */
+        .social-links {
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1.25rem;
+        }
+
+        /* Cookie Consent */
+        .cookie-consent-content {
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .cookie-consent-text h3 {
+            font-size: 1rem;
+        }
+
+        .cookie-consent-text p {
+            font-size: 0.8rem;
+        }
+
+        .cookie-btn {
+            width: 100%;
+            padding: 0.5rem;
+            font-size: 0.8rem;
+        }
+    }
+
+    /* Touch Device Optimizations */
+    @media (hover: none) and (pointer: coarse) {
+        .btn {
+            min-height: 48px;
+            min-width: 48px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            font-size: 16px;
+            min-height: 44px;
+        }
+
+        button,
+        a[role="button"],
+        .social-icon,
+        .product-demo-link,
+        .nav-button {
+            min-height: 44px;
+            min-width: 44px;
+            padding: 12px;
+        }
+
+        .project-link {
+            min-height: 44px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Remove hover effects on touch, use active state instead */
+        .btn:active,
+        button:active {
+            opacity: 0.8;
+        }
+    }
+
+    /* Landscape Mobile */
+    @media (max-height: 600px) and (orientation: landscape) {
+        .hero {
+            min-height: auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 1.75rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .hero-subtitle {
+            display: none;
+        }
+
+        .hero-buttons {
+            margin-bottom: 1rem;
+        }
+    }
