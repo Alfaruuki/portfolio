@@ -404,6 +404,7 @@ function initTestimonialsSlider() {
 document.addEventListener('DOMContentLoaded', initTestimonialsSlider);
 document.addEventListener('testimonials:rendered', initTestimonialsSlider);
 
+document.addEventListener('DOMContentLoaded', function() {
     // Projects Carousel
     let currentProjectIndex = 0;
     const projectCards = document.querySelectorAll('.project-card-carousel');
