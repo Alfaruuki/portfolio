@@ -3883,12 +3883,14 @@ section {
 @media (max-width: 768px) {
     .navbar {
         min-height: 64px;
+        overflow: visible;
     }
 
     .navbar-container {
         position: relative;
         min-height: 64px;
         padding: 0.75rem 1rem;
+        overflow: visible;
     }
 
     .hamburger {
@@ -3908,15 +3910,20 @@ section {
     }
 
     .navbar-menu {
-        left: auto;
+        position: absolute;
+        left: 0;
         right: 0;
-        top: 64px;
-        width: min(82vw, 320px);
+        top: 100%;
+        bottom: auto;
+        width: 100%;
+        max-height: calc(100svh - 64px);
         background: rgba(12, 14, 28, 0.98);
-        border-left: 1px solid rgba(255, 255, 255, 0.08);
-        box-shadow: -20px 0 40px rgba(0, 0, 0, 0.45);
-        z-index: 1101;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+        z-index: 1200;
         padding: 0.4rem 0;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .nav-button {
