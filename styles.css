@@ -3984,3 +3984,25 @@ section {
         display: block !important;
     }
 }
+
+/* Final safeguard: keep hamburger visible on mobile/tablet */
+@media (max-width: 1023px) {
+    .hamburger {
+        display: inline-flex !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        padding: 0 !important;
+        background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+        border: 1px solid rgba(168, 85, 247, 0.9) !important;
+        box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    }
+
+    .hamburger span {
+        display: block !important;
+        width: 22px !important;
+        height: 2px !important;
+        background: #ffffff !important;
+        opacity: 1 !important;
+    }
+}
