@@ -390,14 +390,54 @@ document.addEventListener('DOMContentLoaded', function() {
     // Form submission
     const contactForm = document.getElementById('contact_form');
     if (contactForm) {
-        contactForm.addEventListener('submit', function(e) {
+        contactForm.addEventListener('submit', async function(e) {
             e.preventDefault();
-            // You can add form submission logic here
-            // For now, just close the modal
-            console.log('Form submitted');
-            closeContactModal();
-            // Reset form
-            this.reset();
+
+            const submitButton = this.querySelector('#form_button');
+            const originalLabel = submitButton ? submitButton.value : '';
+            if (submitButton) {
+                submitButton.disabled = true;
+                submitButton.value = 'Sending...';
+            }
+
+            const payload = {
+                name: this.querySelector('#name_input')?.value || '',
+                email: this.querySelector('#email_input')?.value || '',
+                country_code: this.querySelector('#country_code_input')?.value || '',
+                telephone: this.querySelector('#telephone_input')?.value || '',
+                subject: this.querySelector('#subject_input')?.value || '',
+                message: this.querySelector('#message_input')?.value || '',
+                sourcePage: window.location.pathname.split('/').pop() || 'index.html',
+                sourceContext: 'contact_form'
+            };
+
+            try {
+                const response = await fetch('http://localhost:4000/api/contact', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok || !result.ok) {
+                    throw new Error(result.error || 'Failed to submit form.');
+                }
+
+                closeContactModal();
+                this.reset();
+                alert('Thanks! Your message has been received.');
+            } catch (error) {
+                console.error('Contact form submission failed:', error);
+                alert(error.message || 'Could not send message right now. Please try again.');
+            } finally {
+                if (submitButton) {
+                    submitButton.disabled = false;
+                    submitButton.value = originalLabel || 'Send Message';
+                }
+            }
         });
     }
     
