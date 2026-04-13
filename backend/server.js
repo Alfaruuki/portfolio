@@ -17,6 +17,9 @@ const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || '')
   .map((item) => item.trim())
   .filter(Boolean);
 
+// Required on Railway/other reverse-proxy platforms for correct client IP handling
+app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(express.json({ limit: '100kb' }));
 app.use(morgan('dev'));
@@ -89,6 +92,9 @@ async function sendContactEmail(data) {
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT || 587),
     secure: String(process.env.SMTP_SECURE || 'false').toLowerCase() === 'true',
+    connectionTimeout: 15000,
+    greetingTimeout: 10000,
+    socketTimeout: 20000,
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS,
@@ -139,7 +145,11 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
 
     await insertContactSubmission(parsed.data, meta);
     console.log(`Contact submission saved for ${parsed.data.email} (${parsed.data.sourcePage})`);
-    await sendContactEmail(parsed.data);
+    try {
+      await sendContactEmail(parsed.data);
+    } catch (emailError) {
+      console.error('Email delivery failed (submission still saved):', emailError.message);
+    }
 
     return res.status(200).json({ ok: true, message: 'Message received successfully.' });
   } catch (error) {
