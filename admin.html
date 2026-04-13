@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Admin Dashboard</title>
+  <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Portfolio Content Admin</h1>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <label for="admin-key">Admin API Key</label>
+          <input id="admin-key" type="password" placeholder="Enter ADMIN_API_KEY">
+        </div>
+        <div style="align-self:end;">
+          <button id="connect-btn">Connect</button>
+        </div>
+      </div>
+      <div id="status" class="status"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="projects">Projects</button>
+      <button class="tab-btn" data-tab="products">Products</button>
+      <button class="tab-btn" data-tab="testimonials">Testimonials</button>
+    </div>
+
+    <section id="tab-projects" class="tab active">
+      <div class="card">
+        <h2>Projects</h2>
+        <form id="project-form">
+          <input id="project-id" type="hidden">
+          <div class="row">
+            <div><label>Title</label><input id="project-title" required></div>
+            <div><label>Image URL</label><input id="project-image-url" required></div>
+            <div><label>Image Alt</label><input id="project-image-alt"></div>
+            <div><label>Icon Class</label><input id="project-icon-class" placeholder="fas fa-code" required></div>
+            <div><label>Project URL</label><input id="project-url" value="#"></div>
+            <div><label>Sort Order</label><input id="project-sort-order" type="number" value="0"></div>
+          </div>
+          <div class="row">
+            <div><label>Tags (comma-separated)</label><input id="project-tags" placeholder="React, PostgreSQL"></div>
+            <div><label><input id="project-featured" type="checkbox" checked> Featured</label></div>
+          </div>
+          <div><label>Description</label><textarea id="project-description" required></textarea></div>
+          <div class="actions">
+            <button type="submit">Save Project</button>
+            <button type="button" id="project-reset" class="secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>Sort</th><th>Featured</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="projects-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-products" class="tab">
+      <div class="card">
+        <h2>Products</h2>
+        <form id="product-form">
+          <input id="product-id" type="hidden">
+          <div class="row">
+            <div><label>Title</label><input id="product-title" required></div>
+            <div><label>Image URL</label><input id="product-image-url" required></div>
+            <div><label>Image Alt</label><input id="product-image-alt"></div>
+            <div><label>Icon Class</label><input id="product-icon-class" required></div>
+            <div><label>Badge Text</label><input id="product-badge-text" required></div>
+            <div><label>Sort Order</label><input id="product-sort-order" type="number" value="0"></div>
+          </div>
+          <div class="row">
+            <div><label>Tags (comma-separated)</label><input id="product-tags"></div>
+            <div><label>Categories (comma-separated)</label><input id="product-categories" placeholder="education, productivity"></div>
+            <div><label><input id="product-active" type="checkbox" checked> Active</label></div>
+          </div>
+          <div><label>Description</label><textarea id="product-description" required></textarea></div>
+          <div class="actions">
+            <button type="submit">Save Product</button>
+            <button type="button" id="product-reset" class="secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>Sort</th><th>Active</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="products-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-testimonials" class="tab">
+      <div class="card">
+        <h2>Testimonials</h2>
+        <form id="testimonial-form">
+          <input id="testimonial-id" type="hidden">
+          <div class="row">
+            <div><label>Name</label><input id="testimonial-name" required></div>
+            <div><label>Role</label><input id="testimonial-role" required></div>
+            <div><label>Avatar URL</label><input id="testimonial-avatar-url" required></div>
+            <div><label>Avatar Alt</label><input id="testimonial-avatar-alt"></div>
+            <div><label>Sort Order</label><input id="testimonial-sort-order" type="number" value="0"></div>
+            <div><label><input id="testimonial-active" type="checkbox" checked> Active</label></div>
+          </div>
+          <div><label>Quote</label><textarea id="testimonial-quote" required></textarea></div>
+          <div class="actions">
+            <button type="submit">Save Testimonial</button>
+            <button type="button" id="testimonial-reset" class="secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Sort</th><th>Active</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="testimonials-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="api-config.js"></script>
+  <script src="admin-dashboard.js"></script>
+</body>
+</html>

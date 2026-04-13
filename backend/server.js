@@ -5,7 +5,28 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { Resend } from 'resend';
-import { getFeaturedProjects, getProducts, getTestimonials, initDb, insertContactSubmission } from './db.js';
+import {
+  createProduct,
+  createProject,
+  createTestimonial,
+  deleteProduct,
+  deleteProject,
+  deleteTestimonial,
+  getAllProducts,
+  getAllProjects,
+  getAllTestimonials,
+  getFeaturedProjects,
+  getProductById,
+  getProducts,
+  getProjectById,
+  getTestimonialById,
+  getTestimonials,
+  initDb,
+  insertContactSubmission,
+  updateProduct,
+  updateProject,
+  updateTestimonial,
+} from './db.js';
 
 dotenv.config();
 
@@ -111,6 +132,115 @@ function validateContact(payload) {
       sourceContext,
     },
   };
+}
+
+function requireAdminAuth(req, res, next) {
+  const adminKey = process.env.ADMIN_API_KEY;
+  if (!adminKey) {
+    return res.status(503).json({ ok: false, error: 'Admin API key is not configured.' });
+  }
+
+  const incomingKey = req.get('x-admin-key') || '';
+  if (incomingKey !== adminKey) {
+    return res.status(401).json({ ok: false, error: 'Unauthorized.' });
+  }
+
+  return next();
+}
+
+function toTextArray(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => sanitize(item)).filter(Boolean);
+  }
+
+  if (typeof value === 'string') {
+    return value
+      .split(',')
+      .map((item) => sanitize(item))
+      .filter(Boolean);
+  }
+
+  return [];
+}
+
+function toBoolean(value, fallback = false) {
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'string') {
+    if (value.toLowerCase() === 'true') return true;
+    if (value.toLowerCase() === 'false') return false;
+  }
+  return fallback;
+}
+
+function toInteger(value, fallback = 0) {
+  const parsed = Number.parseInt(String(value), 10);
+  return Number.isFinite(parsed) ? parsed : fallback;
+}
+
+function validateProjectPayload(payload = {}) {
+  const project = {
+    title: sanitize(payload.title),
+    description: sanitize(payload.description),
+    image_url: sanitize(payload.image_url),
+    image_alt: sanitize(payload.image_alt),
+    icon_class: sanitize(payload.icon_class),
+    tags: toTextArray(payload.tags),
+    project_url: sanitize(payload.project_url || '#') || '#',
+    is_featured: toBoolean(payload.is_featured, true),
+    sort_order: toInteger(payload.sort_order, 0),
+  };
+
+  if (!project.title) return { ok: false, error: 'Project title is required.' };
+  if (!project.description) return { ok: false, error: 'Project description is required.' };
+  if (!project.image_url) return { ok: false, error: 'Project image URL is required.' };
+  if (!project.image_alt) project.image_alt = project.title;
+  if (!project.icon_class) return { ok: false, error: 'Project icon class is required.' };
+
+  return { ok: true, data: project };
+}
+
+function validateProductPayload(payload = {}) {
+  const product = {
+    title: sanitize(payload.title),
+    description: sanitize(payload.description),
+    image_url: sanitize(payload.image_url),
+    image_alt: sanitize(payload.image_alt),
+    icon_class: sanitize(payload.icon_class),
+    tags: toTextArray(payload.tags),
+    categories: toTextArray(payload.categories),
+    badge_text: sanitize(payload.badge_text),
+    sort_order: toInteger(payload.sort_order, 0),
+    is_active: toBoolean(payload.is_active, true),
+  };
+
+  if (!product.title) return { ok: false, error: 'Product title is required.' };
+  if (!product.description) return { ok: false, error: 'Product description is required.' };
+  if (!product.image_url) return { ok: false, error: 'Product image URL is required.' };
+  if (!product.image_alt) product.image_alt = product.title;
+  if (!product.icon_class) return { ok: false, error: 'Product icon class is required.' };
+  if (!product.badge_text) return { ok: false, error: 'Product badge text is required.' };
+
+  return { ok: true, data: product };
+}
+
+function validateTestimonialPayload(payload = {}) {
+  const testimonial = {
+    quote: sanitize(payload.quote),
+    name: sanitize(payload.name),
+    role: sanitize(payload.role),
+    avatar_url: sanitize(payload.avatar_url),
+    avatar_alt: sanitize(payload.avatar_alt),
+    sort_order: toInteger(payload.sort_order, 0),
+    is_active: toBoolean(payload.is_active, true),
+  };
+
+  if (!testimonial.quote) return { ok: false, error: 'Testimonial quote is required.' };
+  if (!testimonial.name) return { ok: false, error: 'Testimonial name is required.' };
+  if (!testimonial.role) return { ok: false, error: 'Testimonial role is required.' };
+  if (!testimonial.avatar_url) return { ok: false, error: 'Testimonial avatar URL is required.' };
+  if (!testimonial.avatar_alt) testimonial.avatar_alt = testimonial.name;
+
+  return { ok: true, data: testimonial };
 }
 
 async function sendContactEmail(data) {
@@ -249,6 +379,171 @@ app.get('/api/testimonials', async (_req, res) => {
   } catch (error) {
     console.error('Testimonials fetch error:', error);
     return res.status(500).json({ ok: false, error: 'Could not load testimonials.' });
+  }
+});
+
+app.get('/api/admin/projects', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const projects = await getAllProjects();
+    return res.status(200).json({ ok: true, projects });
+  } catch (error) {
+    console.error('Admin projects fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load projects.' });
+  }
+});
+
+app.post('/api/admin/projects', requireAdminAuth, async (req, res) => {
+  try {
+    const parsed = validateProjectPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const project = await createProject(parsed.data);
+    return res.status(201).json({ ok: true, project });
+  } catch (error) {
+    console.error('Admin create project error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not create project.' });
+  }
+});
+
+app.put('/api/admin/projects/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const existing = await getProjectById(req.params.id);
+    if (!existing) return res.status(404).json({ ok: false, error: 'Project not found.' });
+
+    const merged = { ...existing, ...(req.body || {}) };
+    const parsed = validateProjectPayload(merged);
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const project = await updateProject(req.params.id, parsed.data);
+    return res.status(200).json({ ok: true, project });
+  } catch (error) {
+    console.error('Admin update project error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not update project.' });
+  }
+});
+
+app.delete('/api/admin/projects/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const deleted = await deleteProject(req.params.id);
+    if (!deleted) return res.status(404).json({ ok: false, error: 'Project not found.' });
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error('Admin delete project error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not delete project.' });
+  }
+});
+
+app.get('/api/admin/products', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const products = await getAllProducts();
+    return res.status(200).json({ ok: true, products });
+  } catch (error) {
+    console.error('Admin products fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load products.' });
+  }
+});
+
+app.post('/api/admin/products', requireAdminAuth, async (req, res) => {
+  try {
+    const parsed = validateProductPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const product = await createProduct(parsed.data);
+    return res.status(201).json({ ok: true, product });
+  } catch (error) {
+    console.error('Admin create product error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not create product.' });
+  }
+});
+
+app.put('/api/admin/products/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const existing = await getProductById(req.params.id);
+    if (!existing) return res.status(404).json({ ok: false, error: 'Product not found.' });
+
+    const merged = { ...existing, ...(req.body || {}) };
+    const parsed = validateProductPayload(merged);
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const product = await updateProduct(req.params.id, parsed.data);
+    return res.status(200).json({ ok: true, product });
+  } catch (error) {
+    console.error('Admin update product error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not update product.' });
+  }
+});
+
+app.delete('/api/admin/products/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const deleted = await deleteProduct(req.params.id);
+    if (!deleted) return res.status(404).json({ ok: false, error: 'Product not found.' });
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error('Admin delete product error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not delete product.' });
+  }
+});
+
+app.get('/api/admin/testimonials', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const testimonials = await getAllTestimonials();
+    return res.status(200).json({ ok: true, testimonials });
+  } catch (error) {
+    console.error('Admin testimonials fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load testimonials.' });
+  }
+});
+
+app.post('/api/admin/testimonials', requireAdminAuth, async (req, res) => {
+  try {
+    const parsed = validateTestimonialPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const testimonial = await createTestimonial(parsed.data);
+    return res.status(201).json({ ok: true, testimonial });
+  } catch (error) {
+    console.error('Admin create testimonial error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not create testimonial.' });
+  }
+});
+
+app.put('/api/admin/testimonials/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const existing = await getTestimonialById(req.params.id);
+    if (!existing) return res.status(404).json({ ok: false, error: 'Testimonial not found.' });
+
+    const merged = { ...existing, ...(req.body || {}) };
+    const parsed = validateTestimonialPayload(merged);
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const testimonial = await updateTestimonial(req.params.id, parsed.data);
+    return res.status(200).json({ ok: true, testimonial });
+  } catch (error) {
+    console.error('Admin update testimonial error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not update testimonial.' });
+  }
+});
+
+app.delete('/api/admin/testimonials/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const deleted = await deleteTestimonial(req.params.id);
+    if (!deleted) return res.status(404).json({ ok: false, error: 'Testimonial not found.' });
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error('Admin delete testimonial error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not delete testimonial.' });
   }
 });
 

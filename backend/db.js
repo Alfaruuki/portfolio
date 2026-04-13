@@ -418,4 +418,244 @@ export async function getTestimonials() {
   return result.rows;
 }
 
+export async function getAllProjects() {
+  const result = await pool.query(
+    `SELECT id, title, description, image_url, image_alt, icon_class, tags, project_url, is_featured, sort_order, created_at
+     FROM projects
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+
+  return result.rows;
+}
+
+export async function getProjectById(id) {
+  const result = await pool.query(
+    `SELECT id, title, description, image_url, image_alt, icon_class, tags, project_url, is_featured, sort_order, created_at
+     FROM projects
+     WHERE id = $1`,
+    [id]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function createProject(data) {
+  const id = randomUUID();
+  const result = await pool.query(
+    `INSERT INTO projects
+      (id, title, description, image_url, image_alt, icon_class, tags, project_url, is_featured, sort_order)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+     RETURNING id, title, description, image_url, image_alt, icon_class, tags, project_url, is_featured, sort_order, created_at`,
+    [
+      id,
+      data.title,
+      data.description,
+      data.image_url,
+      data.image_alt,
+      data.icon_class,
+      data.tags,
+      data.project_url,
+      data.is_featured,
+      data.sort_order,
+    ]
+  );
+
+  return result.rows[0];
+}
+
+export async function updateProject(id, data) {
+  const result = await pool.query(
+    `UPDATE projects
+     SET title = $2,
+         description = $3,
+         image_url = $4,
+         image_alt = $5,
+         icon_class = $6,
+         tags = $7,
+         project_url = $8,
+         is_featured = $9,
+         sort_order = $10
+     WHERE id = $1
+     RETURNING id, title, description, image_url, image_alt, icon_class, tags, project_url, is_featured, sort_order, created_at`,
+    [
+      id,
+      data.title,
+      data.description,
+      data.image_url,
+      data.image_alt,
+      data.icon_class,
+      data.tags,
+      data.project_url,
+      data.is_featured,
+      data.sort_order,
+    ]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function deleteProject(id) {
+  const result = await pool.query('DELETE FROM projects WHERE id = $1 RETURNING id', [id]);
+  return result.rows[0] || null;
+}
+
+export async function getAllProducts() {
+  const result = await pool.query(
+    `SELECT id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order, is_active, created_at
+     FROM products
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+
+  return result.rows;
+}
+
+export async function getProductById(id) {
+  const result = await pool.query(
+    `SELECT id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order, is_active, created_at
+     FROM products
+     WHERE id = $1`,
+    [id]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function createProduct(data) {
+  const id = randomUUID();
+  const result = await pool.query(
+    `INSERT INTO products
+      (id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order, is_active)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+     RETURNING id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order, is_active, created_at`,
+    [
+      id,
+      data.title,
+      data.description,
+      data.image_url,
+      data.image_alt,
+      data.icon_class,
+      data.tags,
+      data.categories,
+      data.badge_text,
+      data.sort_order,
+      data.is_active,
+    ]
+  );
+
+  return result.rows[0];
+}
+
+export async function updateProduct(id, data) {
+  const result = await pool.query(
+    `UPDATE products
+     SET title = $2,
+         description = $3,
+         image_url = $4,
+         image_alt = $5,
+         icon_class = $6,
+         tags = $7,
+         categories = $8,
+         badge_text = $9,
+         sort_order = $10,
+         is_active = $11
+     WHERE id = $1
+     RETURNING id, title, description, image_url, image_alt, icon_class, tags, categories, badge_text, sort_order, is_active, created_at`,
+    [
+      id,
+      data.title,
+      data.description,
+      data.image_url,
+      data.image_alt,
+      data.icon_class,
+      data.tags,
+      data.categories,
+      data.badge_text,
+      data.sort_order,
+      data.is_active,
+    ]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function deleteProduct(id) {
+  const result = await pool.query('DELETE FROM products WHERE id = $1 RETURNING id', [id]);
+  return result.rows[0] || null;
+}
+
+export async function getAllTestimonials() {
+  const result = await pool.query(
+    `SELECT id, quote, name, role, avatar_url, avatar_alt, sort_order, is_active, created_at
+     FROM testimonials
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+
+  return result.rows;
+}
+
+export async function getTestimonialById(id) {
+  const result = await pool.query(
+    `SELECT id, quote, name, role, avatar_url, avatar_alt, sort_order, is_active, created_at
+     FROM testimonials
+     WHERE id = $1`,
+    [id]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function createTestimonial(data) {
+  const id = randomUUID();
+  const result = await pool.query(
+    `INSERT INTO testimonials
+      (id, quote, name, role, avatar_url, avatar_alt, sort_order, is_active)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+     RETURNING id, quote, name, role, avatar_url, avatar_alt, sort_order, is_active, created_at`,
+    [
+      id,
+      data.quote,
+      data.name,
+      data.role,
+      data.avatar_url,
+      data.avatar_alt,
+      data.sort_order,
+      data.is_active,
+    ]
+  );
+
+  return result.rows[0];
+}
+
+export async function updateTestimonial(id, data) {
+  const result = await pool.query(
+    `UPDATE testimonials
+     SET quote = $2,
+         name = $3,
+         role = $4,
+         avatar_url = $5,
+         avatar_alt = $6,
+         sort_order = $7,
+         is_active = $8
+     WHERE id = $1
+     RETURNING id, quote, name, role, avatar_url, avatar_alt, sort_order, is_active, created_at`,
+    [
+      id,
+      data.quote,
+      data.name,
+      data.role,
+      data.avatar_url,
+      data.avatar_alt,
+      data.sort_order,
+      data.is_active,
+    ]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function deleteTestimonial(id) {
+  const result = await pool.query('DELETE FROM testimonials WHERE id = $1 RETURNING id', [id]);
+  return result.rows[0] || null;
+}
+
 export default pool;
