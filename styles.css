@@ -3893,13 +3893,13 @@ section {
 
     .hamburger {
         display: flex !important;
-        position: absolute;
-        right: 1rem;
-        top: 50%;
-        transform: translateY(-50%);
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
         width: 42px;
         height: 42px;
-        margin: 0;
+        margin: 0 0 0 auto;
         z-index: 1102;
     }
 
@@ -3982,6 +3982,12 @@ section {
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
+        position: relative !important;
+        right: auto !important;
+        top: auto !important;
+        transform: none !important;
+        margin-left: auto !important;
+        margin-right: 0 !important;
         padding: 0 !important;
         background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
         border: 1px solid rgba(168, 85, 247, 0.9) !important;
