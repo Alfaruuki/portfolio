@@ -4,7 +4,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
-import nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 import { initDb, insertContactSubmission } from './db.js';
 
 dotenv.config();
@@ -85,36 +85,37 @@ async function sendContactEmail(data) {
   const sendEmail = String(process.env.SEND_EMAIL || 'false').toLowerCase() === 'true';
   if (!sendEmail) return;
 
+  const apiKey = process.env.RESEND_API_KEY;
   const receiver = process.env.CONTACT_RECEIVER;
-  if (!receiver) return;
+  if (!apiKey || !receiver) {
+    console.warn('Email not sent: RESEND_API_KEY or CONTACT_RECEIVER not set.');
+    return;
+  }
 
-  const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT || 587),
-    secure: String(process.env.SMTP_SECURE || 'false').toLowerCase() === 'true',
-    connectionTimeout: 15000,
-    greetingTimeout: 10000,
-    socketTimeout: 20000,
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
-  });
+  const resend = new Resend(apiKey);
 
-  await transporter.sendMail({
-    from: `Portfolio Contact <${process.env.SMTP_USER}>`,
+  const fromAddress = process.env.EMAIL_FROM || 'Portfolio Contact <onboarding@resend.dev>';
+
+  const { error } = await resend.emails.send({
+    from: fromAddress,
     to: receiver,
     subject: `[Portfolio] ${data.subject}`,
     text: [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      `Phone: ${data.country_code} ${data.telephone}`,
-      `Source: ${data.sourcePage} (${data.sourceContext})`,
+      `Name:    ${data.name}`,
+      `Email:   ${data.email}`,
+      `Phone:   ${data.country_code} ${data.telephone}`,
+      `Source:  ${data.sourcePage} (${data.sourceContext})`,
       '',
       'Message:',
       data.message,
     ].join('\n'),
   });
+
+  if (error) {
+    throw new Error(error.message);
+  }
+
+  console.log(`Email notification sent to ${receiver}`);
 }
 
 app.get('/api/health', (_req, res) => {
