@@ -155,6 +155,11 @@ async function sendContactEmail(data) {
     to: receiver,
     subject: data.subject,
     html: htmlContent,
+    reply_to: data.email, // Allow replies to go back to the sender
+    headers: {
+      'X-Priority': '3',
+      'Importance': 'normal',
+    },
   });
 
   if (error) {
