@@ -4,21 +4,13 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
-import fs from 'node:fs/promises';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
 import nodemailer from 'nodemailer';
+import { initDb, insertContactSubmission } from './db.js';
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
-const DATA_DIR = path.join(__dirname, 'data');
-const CONTACT_LOG_FILE = path.join(DATA_DIR, 'contact-submissions.jsonl');
 const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || '')
   .split(',')
   .map((item) => item.trim())
@@ -85,18 +77,6 @@ function validateContact(payload) {
   };
 }
 
-async function appendContactSubmission(data, meta = {}) {
-  await fs.mkdir(DATA_DIR, { recursive: true });
-  const record = {
-    id: randomUUID(),
-    createdAt: new Date().toISOString(),
-    data,
-    meta,
-  };
-  await fs.appendFile(CONTACT_LOG_FILE, `${JSON.stringify(record)}\n`, 'utf8');
-  return record;
-}
-
 async function sendContactEmail(data) {
   const sendEmail = String(process.env.SEND_EMAIL || 'false').toLowerCase() === 'true';
   if (!sendEmail) return;
@@ -147,7 +127,7 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
       referer: req.get('referer') || '',
     };
 
-    await appendContactSubmission(parsed.data, meta);
+    await insertContactSubmission(parsed.data, meta);
     await sendContactEmail(parsed.data);
 
     return res.status(200).json({ ok: true, message: 'Message received successfully.' });
@@ -164,6 +144,13 @@ app.use((err, _req, res, _next) => {
   return res.status(500).json({ ok: false, error: 'Unexpected server error.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`Backend running on http://localhost:${PORT}`);
-});
+initDb()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`Backend running on http://localhost:${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('Failed to connect to database:', err.message);
+    process.exit(1);
+  });
