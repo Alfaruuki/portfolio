@@ -4010,3 +4010,9 @@ section {
         opacity: 1 !important;
     }
 }
+
+@media (max-width: 768px) {
+    .hamburger {
+        margin-right: 20% !important;
+    }
+}
