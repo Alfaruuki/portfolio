@@ -78,12 +78,12 @@ async function detectCountryFromIp() {
 async function autoDetectCountry() {
   if (!getCountryCodeSelects().length) return;
 
-  const browserCountry = inferCountryFromBrowser();
-  if (browserCountry && applyPhoneCode(countryToPhoneCode[browserCountry])) return;
-
   const ipCountry = await detectCountryFromIp();
-  if (ipCountry) {
-    applyPhoneCode(countryToPhoneCode[ipCountry]);
+  if (ipCountry && applyPhoneCode(countryToPhoneCode[ipCountry])) return;
+
+  const browserCountry = inferCountryFromBrowser();
+  if (browserCountry) {
+    applyPhoneCode(countryToPhoneCode[browserCountry]);
   }
 }
 
