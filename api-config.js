@@ -1,7 +1,5 @@
 // API configuration
-// After deploying the backend to Railway, replace RAILWAY_BACKEND_URL
-// with your actual Railway service URL, e.g.:
-// https://farukportfolio-backend-production.up.railway.app
+// Automatically routes to local backend in dev, Railway backend in production
 
 const API_BASE_URL = (() => {
     const hostname = window.location.hostname;
@@ -9,6 +7,6 @@ const API_BASE_URL = (() => {
     if (hostname === 'localhost' || hostname === '127.0.0.1') {
         return 'http://localhost:4000';
     }
-    // Production – set your Railway backend URL here
-    return 'https://RAILWAY_BACKEND_URL';
+    // Production – Railway backend
+    return 'https://portfolio-production-d2eb.up.railway.app';
 })();
