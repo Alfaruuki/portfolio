@@ -441,12 +441,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Hamburger animation on click
-    if (hamburger) {
-        hamburger.addEventListener('click', function() {
-            this.classList.toggle('active');
-        });
-    }
+    // Hamburger active state is managed by Alpine (`navigationOpen`)
 });
 
 // GSAP Animations
