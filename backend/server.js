@@ -98,12 +98,11 @@ async function sendContactEmail(data) {
   const { error } = await resend.emails.send({
     from: fromAddress,
     to: receiver,
-    subject: `[Portfolio] ${data.subject}`,
+    subject: data.subject,
     text: [
       `Name:    ${data.name}`,
       `Email:   ${data.email}`,
       `Phone:   ${data.country_code} ${data.telephone}`,
-      `Source:  ${data.sourcePage} (${data.sourceContext})`,
       '',
       'Message:',
       data.message,
