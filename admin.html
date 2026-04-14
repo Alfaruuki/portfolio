@@ -27,6 +27,7 @@
       <button class="tab-btn active" data-tab="projects">Projects</button>
       <button class="tab-btn" data-tab="products">Products</button>
       <button class="tab-btn" data-tab="testimonials">Testimonials</button>
+      <button class="tab-btn" data-tab="about">About & Work History</button>
     </div>
 
     <section id="tab-projects" class="tab active">
@@ -127,6 +128,57 @@
             <tr><th>Name</th><th>Sort</th><th>Active</th><th>Actions</th></tr>
           </thead>
           <tbody id="testimonials-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-about" class="tab">
+      <div class="card">
+        <h2>About Page Content</h2>
+        <form id="about-form">
+          <div class="row">
+            <div><label>Headline</label><input id="about-headline-input" required></div>
+            <div><label>Profile Image URL</label><input id="about-image-url" required></div>
+            <div><label>Profile Image Alt</label><input id="about-image-alt" required></div>
+          </div>
+          <div>
+            <label>Paragraphs (one per line)</label>
+            <textarea id="about-paragraphs" required></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit">Save About Content</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Work History</h2>
+        <form id="work-history-form">
+          <input id="work-history-id" type="hidden">
+          <div class="row">
+            <div><label>Company</label><input id="work-company" required></div>
+            <div><label>Date Range</label><input id="work-date-range" required></div>
+            <div><label>Position</label><input id="work-position" required></div>
+            <div><label>Sort Order</label><input id="work-sort-order" type="number" value="0"></div>
+            <div><label><input id="work-active" type="checkbox" checked> Active</label></div>
+          </div>
+          <div>
+            <label>Highlights (one per line)</label>
+            <textarea id="work-highlights" required></textarea>
+          </div>
+          <div class="actions">
+            <button type="submit">Save Work Entry</button>
+            <button type="button" id="work-history-reset" class="secondary">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Company</th><th>Sort</th><th>Active</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="work-history-table-body"></tbody>
         </table>
       </div>
     </section>

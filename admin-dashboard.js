@@ -4,6 +4,8 @@ const state = {
   projects: [],
   products: [],
   testimonials: [],
+  about: null,
+  workHistory: [],
 };
 
 function byId(id) {
@@ -19,6 +21,13 @@ function setStatus(message, isError = false) {
 function parseCsv(value = '') {
   return value
     .split(',')
+    .map((v) => v.trim())
+    .filter(Boolean);
+}
+
+function parseLines(value = '') {
+  return value
+    .split('\n')
     .map((v) => v.trim())
     .filter(Boolean);
 }
@@ -93,6 +102,23 @@ function fillTestimonialForm(testimonial = null) {
   byId('testimonial-sort-order').value = String(testimonial?.sort_order ?? 0);
 }
 
+function fillAboutForm(about = null) {
+  byId('about-headline-input').value = about?.headline || 'About';
+  byId('about-image-url').value = about?.profile_image_url || '';
+  byId('about-image-alt').value = about?.profile_image_alt || '';
+  byId('about-paragraphs').value = (about?.paragraphs || []).join('\n');
+}
+
+function fillWorkHistoryForm(entry = null) {
+  byId('work-history-id').value = entry?.id || '';
+  byId('work-company').value = entry?.company || '';
+  byId('work-date-range').value = entry?.date_range || '';
+  byId('work-position').value = entry?.position || '';
+  byId('work-highlights').value = (entry?.highlights || []).join('\n');
+  byId('work-sort-order').value = String(entry?.sort_order ?? 0);
+  byId('work-active').checked = Boolean(entry?.is_active ?? true);
+}
+
 function renderProjects() {
   const tbody = byId('projects-table-body');
   tbody.innerHTML = state.projects.map((project) => `
@@ -138,20 +164,40 @@ function renderTestimonials() {
   `).join('');
 }
 
+function renderWorkHistory() {
+  const tbody = byId('work-history-table-body');
+  tbody.innerHTML = state.workHistory.map((entry) => `
+    <tr>
+      <td>${entry.company}</td>
+      <td>${entry.sort_order}</td>
+      <td>${entry.is_active ? 'Yes' : 'No'}</td>
+      <td class="actions">
+        <button class="secondary" data-action="edit-work-history" data-id="${entry.id}">Edit</button>
+        <button class="danger" data-action="delete-work-history" data-id="${entry.id}">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
 async function loadAllData() {
-  const [projectsRes, productsRes, testimonialsRes] = await Promise.all([
+  const [projectsRes, productsRes, testimonialsRes, aboutRes] = await Promise.all([
     adminFetch('/api/admin/projects'),
     adminFetch('/api/admin/products'),
     adminFetch('/api/admin/testimonials'),
+    adminFetch('/api/admin/about'),
   ]);
 
   state.projects = projectsRes.projects || [];
   state.products = productsRes.products || [];
   state.testimonials = testimonialsRes.testimonials || [];
+  state.about = aboutRes.about || null;
+  state.workHistory = aboutRes.workHistory || [];
 
   renderProjects();
   renderProducts();
   renderTestimonials();
+  renderWorkHistory();
+  fillAboutForm(state.about);
 }
 
 async function handleProjectSubmit(e) {
@@ -234,6 +280,46 @@ async function handleTestimonialSubmit(e) {
   await loadAllData();
 }
 
+async function handleAboutSubmit(e) {
+  e.preventDefault();
+
+  const payload = {
+    headline: byId('about-headline-input').value,
+    profile_image_url: byId('about-image-url').value,
+    profile_image_alt: byId('about-image-alt').value,
+    paragraphs: parseLines(byId('about-paragraphs').value),
+  };
+
+  await adminFetch('/api/admin/about', { method: 'PUT', body: JSON.stringify(payload) });
+  setStatus('About content updated.');
+  await loadAllData();
+}
+
+async function handleWorkHistorySubmit(e) {
+  e.preventDefault();
+  const id = byId('work-history-id').value.trim();
+
+  const payload = {
+    company: byId('work-company').value,
+    date_range: byId('work-date-range').value,
+    position: byId('work-position').value,
+    highlights: parseLines(byId('work-highlights').value),
+    sort_order: Number.parseInt(byId('work-sort-order').value || '0', 10),
+    is_active: byId('work-active').checked,
+  };
+
+  if (id) {
+    await adminFetch(`/api/admin/work-history/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+    setStatus('Work history entry updated.');
+  } else {
+    await adminFetch('/api/admin/work-history', { method: 'POST', body: JSON.stringify(payload) });
+    setStatus('Work history entry created.');
+  }
+
+  fillWorkHistoryForm(null);
+  await loadAllData();
+}
+
 function bindTableActions() {
   document.addEventListener('click', async (e) => {
     const button = e.target.closest('button[data-action]');
@@ -268,6 +354,15 @@ function bindTableActions() {
         await adminFetch(`/api/admin/testimonials/${id}`, { method: 'DELETE' });
         await loadAllData();
       }
+
+      if (action === 'edit-work-history') {
+        fillWorkHistoryForm(state.workHistory.find((w) => w.id === id) || null);
+      }
+      if (action === 'delete-work-history') {
+        if (!window.confirm('Delete this work history entry?')) return;
+        await adminFetch(`/api/admin/work-history/${id}`, { method: 'DELETE' });
+        await loadAllData();
+      }
     } catch (error) {
       setStatus(error.message, true);
     }
@@ -295,10 +390,13 @@ document.addEventListener('DOMContentLoaded', () => {
   byId('project-form').addEventListener('submit', (e) => handleProjectSubmit(e).catch((err) => setStatus(err.message, true)));
   byId('product-form').addEventListener('submit', (e) => handleProductSubmit(e).catch((err) => setStatus(err.message, true)));
   byId('testimonial-form').addEventListener('submit', (e) => handleTestimonialSubmit(e).catch((err) => setStatus(err.message, true)));
+  byId('about-form').addEventListener('submit', (e) => handleAboutSubmit(e).catch((err) => setStatus(err.message, true)));
+  byId('work-history-form').addEventListener('submit', (e) => handleWorkHistorySubmit(e).catch((err) => setStatus(err.message, true)));
 
   byId('project-reset').addEventListener('click', () => fillProjectForm(null));
   byId('product-reset').addEventListener('click', () => fillProductForm(null));
   byId('testimonial-reset').addEventListener('click', () => fillTestimonialForm(null));
+  byId('work-history-reset').addEventListener('click', () => fillWorkHistoryForm(null));
 
   if (state.adminKey) {
     connectAdmin().catch((error) => setStatus(error.message, true));

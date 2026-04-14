@@ -53,8 +53,8 @@
         <div class="container">
             <div class="about-wrapper">
                 <div class="about-left">
-                    <h2>About</h2>
-                    <div class="about-text">
+                    <h2 id="about-headline">About</h2>
+                    <div class="about-text" id="about-text-content">
                         <p>I'm Faruk Adewale Yekeen, a Data Analyst & Full-Stack Developer with a passion for creating data-driven solutions that solve real business problems. My expertise combines analytics insights with modern development practices.</p>
                         <p>I specialize in three core areas: data analysis and visualization, web development, and artificial intelligence solutions. Whether it's building scalable web applications, analyzing complex datasets, or implementing AI-powered features, I bring a holistic approach to every project.</p>
                         <p>My journey started in data analysis, where I learned to extract insights from raw data. I've since expanded into full-stack development and AI integration, helping startups and established companies automate processes, make smarter decisions, and scale their operations.</p>
@@ -71,7 +71,7 @@
                     </div>
                     
                     <div class="about-image">
-                        <img src="assets/founder.jpeg" alt="Faruk A Yekeen">
+                        <img id="about-profile-image" src="assets/founder.jpeg" alt="Faruk A Yekeen">
                     </div>
                 </div>
             </div>
@@ -83,59 +83,10 @@
         <div class="container">
             <h2>Work history</h2>
             
-            <div class="work-timeline">
+            <div class="work-timeline" id="work-history-timeline">
                 <div class="work-entry">
                     <div class="work-header">
-                        <h3>Houserite</h3>
-                        <div class="work-meta">
-                            <div class="work-date">APRIL 2025 - PRESENT (1 year +)</div>
-                        </div>
-                    </div>
-                    <div class="work-divider"></div>
-                    
-                    <div class="work-content">
-                        <div class="work-position">Full Stack Developer (Freelance)</div>
-                        <div class="work-description">
-                            <p>Developed a Flutter mobile app (25+ screens) with property listings, authentication, Google Maps integration, property images and videos upload.</p>
-                            <p>Built a Python FastAPI backend with PostgreSQL and deployed production services on Railway with Docker and CI/CD.</p>
-                            <p>Developed the landing page and integrated it with the backend services.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="work-entry">
-                    <div class="work-header">
-                        <h3>Josh Water jobs</h3>
-                        <div class="work-meta">
-                            <div class="work-date">JANUARY 2025 - MARCH 2025 (3 months)</div>
-                        </div>
-                    </div>
-                    <div class="work-divider"></div>
-                    
-                    <div class="work-content">
-                        <div class="work-position">Data-Oriented Full Stack Developer (Contract)</div>
-                        <div class="work-description">
-                            <p>Built a React.js dashboard and Node.js/Express data-processing workflows for unstructured job description categorization.</p>
-                            <p>Implemented dynamic keyword-matching logic and optimized MongoDB aggregation queries to surface in-demand skills and trends.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="work-entry">
-                    <div class="work-header">
-                        <h3>Career Connect Academy</h3>
-                        <div class="work-meta">
-                            <div class="work-date">MARCH 2023 - DECEMBER 2024 (1 year 9 months)</div>
-                        </div>
-                    </div>
-                    <div class="work-divider"></div>
-                    
-                    <div class="work-content">
-                        <div class="work-position">Web Developer (Intern &amp; Junior)</div>
-                        <div class="work-description">
-                            <p>Designed and deployed 15+ custom WordPress themes and static websites for small businesses and startups.</p>
-                            <p>Improved site performance and SEO through asset optimization, clean frontend implementation, and ongoing maintenance.</p>
-                        </div>
+                        <h3>Loading work history...</h3>
                     </div>
                 </div>
             </div>
@@ -276,6 +227,94 @@
     <script defer src="api-config.js"></script>
     
     <script>
+        function escapeHtml(value = '') {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderAboutPageContent(data = {}) {
+            const about = data.about || null;
+            const workHistory = data.workHistory || [];
+
+            if (about) {
+                const headlineEl = document.getElementById('about-headline');
+                const textEl = document.getElementById('about-text-content');
+                const imageEl = document.getElementById('about-profile-image');
+
+                if (headlineEl) {
+                    headlineEl.textContent = about.headline || 'About';
+                }
+
+                if (textEl && Array.isArray(about.paragraphs) && about.paragraphs.length) {
+                    textEl.innerHTML = about.paragraphs
+                        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+                        .join('');
+                }
+
+                if (imageEl) {
+                    imageEl.src = about.profile_image_url || imageEl.src;
+                    imageEl.alt = about.profile_image_alt || imageEl.alt;
+                }
+            }
+
+            const timelineEl = document.getElementById('work-history-timeline');
+            if (!timelineEl) return;
+
+            if (!Array.isArray(workHistory) || !workHistory.length) {
+                timelineEl.innerHTML = `
+                    <div class="work-entry">
+                        <div class="work-header">
+                            <h3>No work history available yet.</h3>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            timelineEl.innerHTML = workHistory.map((entry) => {
+                const highlights = Array.isArray(entry.highlights) ? entry.highlights : [];
+                return `
+                    <div class="work-entry">
+                        <div class="work-header">
+                            <h3>${escapeHtml(entry.company || '')}</h3>
+                            <div class="work-meta">
+                                <div class="work-date">${escapeHtml(entry.date_range || '')}</div>
+                            </div>
+                        </div>
+                        <div class="work-divider"></div>
+
+                        <div class="work-content">
+                            <div class="work-position">${escapeHtml(entry.position || '')}</div>
+                            <div class="work-description">
+                                ${highlights.map((item) => `<p>${escapeHtml(item)}</p>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadAboutPageContent() {
+            if (typeof API_BASE_URL === 'undefined') return;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/about`);
+                const result = await response.json();
+
+                if (!response.ok || !result.ok) {
+                    throw new Error(result.error || 'Could not load about content.');
+                }
+
+                renderAboutPageContent(result);
+            } catch (error) {
+                console.error('About page content load failed:', error);
+            }
+        }
+
         // Contact Modal Functions
         function openContactModal() {
             const modal = document.getElementById('contact-modal');
@@ -293,6 +332,8 @@
 
         // Skills and Work History toggle
         document.addEventListener('DOMContentLoaded', function() {
+            loadAboutPageContent();
+
             const workHistoryToggle = document.getElementById('workhistory-toggle');
             const workHistorySection = document.getElementById('work-history');
             const aboutContactBtn = document.getElementById('about-contact-btn');

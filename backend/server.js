@@ -6,12 +6,16 @@ import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { Resend } from 'resend';
 import {
+  createWorkHistory,
   createProduct,
   createProject,
   createTestimonial,
+  deleteWorkHistory,
   deleteProduct,
   deleteProject,
   deleteTestimonial,
+  getAboutContent,
+  getAllWorkHistory,
   getAllProducts,
   getAllProjects,
   getAllTestimonials,
@@ -21,11 +25,15 @@ import {
   getProjectById,
   getTestimonialById,
   getTestimonials,
+  getWorkHistory,
+  getWorkHistoryById,
   initDb,
   insertContactSubmission,
+  updateAboutContent,
   updateProduct,
   updateProject,
   updateTestimonial,
+  updateWorkHistory,
 } from './db.js';
 
 dotenv.config();
@@ -243,6 +251,39 @@ function validateTestimonialPayload(payload = {}) {
   return { ok: true, data: testimonial };
 }
 
+function validateAboutPayload(payload = {}) {
+  const about = {
+    headline: sanitize(payload.headline || 'About') || 'About',
+    paragraphs: toTextArray(payload.paragraphs),
+    profile_image_url: sanitize(payload.profile_image_url),
+    profile_image_alt: sanitize(payload.profile_image_alt),
+  };
+
+  if (!about.paragraphs.length) return { ok: false, error: 'About paragraphs are required.' };
+  if (!about.profile_image_url) return { ok: false, error: 'About profile image URL is required.' };
+  if (!about.profile_image_alt) about.profile_image_alt = 'Profile image';
+
+  return { ok: true, data: about };
+}
+
+function validateWorkHistoryPayload(payload = {}) {
+  const entry = {
+    company: sanitize(payload.company),
+    date_range: sanitize(payload.date_range),
+    position: sanitize(payload.position),
+    highlights: toTextArray(payload.highlights),
+    sort_order: toInteger(payload.sort_order, 0),
+    is_active: toBoolean(payload.is_active, true),
+  };
+
+  if (!entry.company) return { ok: false, error: 'Company is required.' };
+  if (!entry.date_range) return { ok: false, error: 'Date range is required.' };
+  if (!entry.position) return { ok: false, error: 'Position is required.' };
+  if (!entry.highlights.length) return { ok: false, error: 'At least one work highlight is required.' };
+
+  return { ok: true, data: entry };
+}
+
 async function sendContactEmail(data) {
   const sendEmail = String(process.env.SEND_EMAIL || 'false').toLowerCase() === 'true';
   if (!sendEmail) return;
@@ -379,6 +420,21 @@ app.get('/api/testimonials', async (_req, res) => {
   } catch (error) {
     console.error('Testimonials fetch error:', error);
     return res.status(500).json({ ok: false, error: 'Could not load testimonials.' });
+  }
+});
+
+app.get('/api/about', async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const about = await getAboutContent();
+    const workHistory = await getWorkHistory();
+    return res.status(200).json({ ok: true, about, workHistory });
+  } catch (error) {
+    console.error('About fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load about page content.' });
   }
 });
 
@@ -544,6 +600,89 @@ app.delete('/api/admin/testimonials/:id', requireAdminAuth, async (req, res) => 
   } catch (error) {
     console.error('Admin delete testimonial error:', error);
     return res.status(500).json({ ok: false, error: 'Could not delete testimonial.' });
+  }
+});
+
+app.get('/api/admin/about', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const about = await getAboutContent();
+    const workHistory = await getAllWorkHistory();
+    return res.status(200).json({ ok: true, about, workHistory });
+  } catch (error) {
+    console.error('Admin about fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load about content.' });
+  }
+});
+
+app.put('/api/admin/about', requireAdminAuth, async (req, res) => {
+  try {
+    const parsed = validateAboutPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const about = await updateAboutContent(parsed.data);
+    return res.status(200).json({ ok: true, about });
+  } catch (error) {
+    console.error('Admin update about error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not update about content.' });
+  }
+});
+
+app.get('/api/admin/work-history', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const workHistory = await getAllWorkHistory();
+    return res.status(200).json({ ok: true, workHistory });
+  } catch (error) {
+    console.error('Admin work history fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load work history.' });
+  }
+});
+
+app.post('/api/admin/work-history', requireAdminAuth, async (req, res) => {
+  try {
+    const parsed = validateWorkHistoryPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const workHistoryEntry = await createWorkHistory(parsed.data);
+    return res.status(201).json({ ok: true, workHistoryEntry });
+  } catch (error) {
+    console.error('Admin create work history error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not create work history entry.' });
+  }
+});
+
+app.put('/api/admin/work-history/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const existing = await getWorkHistoryById(req.params.id);
+    if (!existing) return res.status(404).json({ ok: false, error: 'Work history entry not found.' });
+
+    const merged = { ...existing, ...(req.body || {}) };
+    const parsed = validateWorkHistoryPayload(merged);
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const workHistoryEntry = await updateWorkHistory(req.params.id, parsed.data);
+    return res.status(200).json({ ok: true, workHistoryEntry });
+  } catch (error) {
+    console.error('Admin update work history error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not update work history entry.' });
+  }
+});
+
+app.delete('/api/admin/work-history/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const deleted = await deleteWorkHistory(req.params.id);
+    if (!deleted) return res.status(404).json({ ok: false, error: 'Work history entry not found.' });
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error('Admin delete work history error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not delete work history entry.' });
   }
 });
 

@@ -214,6 +214,55 @@ const defaultTestimonials = [
   },
 ];
 
+const defaultAboutContent = {
+  headline: 'About',
+  paragraphs: [
+    "I'm Faruk Adewale Yekeen, a Data Analyst & Full-Stack Developer with a passion for creating data-driven solutions that solve real business problems. My expertise combines analytics insights with modern development practices.",
+    "I specialize in three core areas: data analysis and visualization, web development, and artificial intelligence solutions. Whether it's building scalable web applications, analyzing complex datasets, or implementing AI-powered features, I bring a holistic approach to every project.",
+    "My journey started in data analysis, where I learned to extract insights from raw data. I've since expanded into full-stack development and AI integration, helping startups and established companies automate processes, make smarter decisions, and scale their operations.",
+    "I believe in continuous learning and staying at the forefront of technology. Every project is an opportunity to deliver not just code, but business value. Let's work together to turn your ideas into impactful solutions.",
+  ],
+  profile_image_url: 'assets/founder.jpeg',
+  profile_image_alt: 'Faruk A Yekeen',
+};
+
+const defaultWorkHistory = [
+  {
+    company: 'Houserite',
+    date_range: 'APRIL 2025 - PRESENT (1 year +)',
+    position: 'Full Stack Developer (Freelance)',
+    highlights: [
+      'Developed a Flutter mobile app (25+ screens) with property listings, authentication, Google Maps integration, property images and videos upload.',
+      'Built a Python FastAPI backend with PostgreSQL and deployed production services on Railway with Docker and CI/CD.',
+      'Developed the landing page and integrated it with the backend services.',
+    ],
+    sort_order: 1,
+    is_active: true,
+  },
+  {
+    company: 'Josh Water jobs',
+    date_range: 'JANUARY 2025 - MARCH 2025 (3 months)',
+    position: 'Data-Oriented Full Stack Developer (Contract)',
+    highlights: [
+      'Built a React.js dashboard and Node.js/Express data-processing workflows for unstructured job description categorization.',
+      'Implemented dynamic keyword-matching logic and optimized MongoDB aggregation queries to surface in-demand skills and trends.',
+    ],
+    sort_order: 2,
+    is_active: true,
+  },
+  {
+    company: 'Career Connect Academy',
+    date_range: 'MARCH 2023 - DECEMBER 2024 (1 year 9 months)',
+    position: 'Web Developer (Intern & Junior)',
+    highlights: [
+      'Designed and deployed 15+ custom WordPress themes and static websites for small businesses and startups.',
+      'Improved site performance and SEO through asset optimization, clean frontend implementation, and ongoing maintenance.',
+    ],
+    sort_order: 3,
+    is_active: true,
+  },
+];
+
 async function seedDefaultFeaturedProjects() {
   const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM projects;');
   if (rows[0]?.count > 0) return;
@@ -288,6 +337,46 @@ async function seedDefaultTestimonials() {
   }
 }
 
+async function seedDefaultAboutContent() {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM about_content;');
+  if (rows[0]?.count > 0) return;
+
+  await pool.query(
+    `INSERT INTO about_content
+      (id, headline, paragraphs, profile_image_url, profile_image_alt)
+     VALUES ($1, $2, $3, $4, $5)`,
+    [
+      randomUUID(),
+      defaultAboutContent.headline,
+      defaultAboutContent.paragraphs,
+      defaultAboutContent.profile_image_url,
+      defaultAboutContent.profile_image_alt,
+    ]
+  );
+}
+
+async function seedDefaultWorkHistory() {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM work_history;');
+  if (rows[0]?.count > 0) return;
+
+  for (const entry of defaultWorkHistory) {
+    await pool.query(
+      `INSERT INTO work_history
+        (id, company, date_range, position, highlights, sort_order, is_active)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+      [
+        randomUUID(),
+        entry.company,
+        entry.date_range,
+        entry.position,
+        entry.highlights,
+        entry.sort_order,
+        entry.is_active,
+      ]
+    );
+  }
+}
+
 export async function initDb() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS contact_submissions (
@@ -354,9 +443,36 @@ export async function initDb() {
     );
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS about_content (
+      id                UUID PRIMARY KEY,
+      headline          TEXT NOT NULL DEFAULT 'About',
+      paragraphs        TEXT[] NOT NULL DEFAULT '{}',
+      profile_image_url TEXT NOT NULL,
+      profile_image_alt TEXT NOT NULL,
+      updated_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS work_history (
+      id          UUID PRIMARY KEY,
+      company     TEXT NOT NULL,
+      date_range  TEXT NOT NULL,
+      position    TEXT NOT NULL,
+      highlights  TEXT[] NOT NULL DEFAULT '{}',
+      sort_order  INTEGER NOT NULL DEFAULT 0,
+      is_active   BOOLEAN NOT NULL DEFAULT TRUE,
+      created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
   await seedDefaultFeaturedProjects();
   await seedDefaultProducts();
   await seedDefaultTestimonials();
+  await seedDefaultAboutContent();
+  await seedDefaultWorkHistory();
   console.log('Database ready.');
 }
 
@@ -416,6 +532,114 @@ export async function getTestimonials() {
   );
 
   return result.rows;
+}
+
+export async function getAboutContent() {
+  const result = await pool.query(
+    `SELECT id, headline, paragraphs, profile_image_url, profile_image_alt, updated_at
+     FROM about_content
+     ORDER BY created_at ASC
+     LIMIT 1`
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function updateAboutContent(data) {
+  const existing = await getAboutContent();
+
+  if (!existing) {
+    const id = randomUUID();
+    const created = await pool.query(
+      `INSERT INTO about_content
+        (id, headline, paragraphs, profile_image_url, profile_image_alt, updated_at)
+       VALUES ($1, $2, $3, $4, $5, NOW())
+       RETURNING id, headline, paragraphs, profile_image_url, profile_image_alt, updated_at`,
+      [id, data.headline, data.paragraphs, data.profile_image_url, data.profile_image_alt]
+    );
+    return created.rows[0];
+  }
+
+  const updated = await pool.query(
+    `UPDATE about_content
+     SET headline = $2,
+         paragraphs = $3,
+         profile_image_url = $4,
+         profile_image_alt = $5,
+         updated_at = NOW()
+     WHERE id = $1
+     RETURNING id, headline, paragraphs, profile_image_url, profile_image_alt, updated_at`,
+    [existing.id, data.headline, data.paragraphs, data.profile_image_url, data.profile_image_alt]
+  );
+
+  return updated.rows[0] || null;
+}
+
+export async function getWorkHistory() {
+  const result = await pool.query(
+    `SELECT id, company, date_range, position, highlights, sort_order
+     FROM work_history
+     WHERE is_active = TRUE
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+
+  return result.rows;
+}
+
+export async function getAllWorkHistory() {
+  const result = await pool.query(
+    `SELECT id, company, date_range, position, highlights, sort_order, is_active, created_at
+     FROM work_history
+     ORDER BY sort_order ASC, created_at ASC`
+  );
+
+  return result.rows;
+}
+
+export async function getWorkHistoryById(id) {
+  const result = await pool.query(
+    `SELECT id, company, date_range, position, highlights, sort_order, is_active, created_at
+     FROM work_history
+     WHERE id = $1`,
+    [id]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function createWorkHistory(data) {
+  const id = randomUUID();
+  const result = await pool.query(
+    `INSERT INTO work_history
+      (id, company, date_range, position, highlights, sort_order, is_active)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     RETURNING id, company, date_range, position, highlights, sort_order, is_active, created_at`,
+    [id, data.company, data.date_range, data.position, data.highlights, data.sort_order, data.is_active]
+  );
+
+  return result.rows[0];
+}
+
+export async function updateWorkHistory(id, data) {
+  const result = await pool.query(
+    `UPDATE work_history
+     SET company = $2,
+         date_range = $3,
+         position = $4,
+         highlights = $5,
+         sort_order = $6,
+         is_active = $7
+     WHERE id = $1
+     RETURNING id, company, date_range, position, highlights, sort_order, is_active, created_at`,
+    [id, data.company, data.date_range, data.position, data.highlights, data.sort_order, data.is_active]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function deleteWorkHistory(id) {
+  const result = await pool.query('DELETE FROM work_history WHERE id = $1 RETURNING id', [id]);
+  return result.rows[0] || null;
 }
 
 export async function getAllProjects() {
