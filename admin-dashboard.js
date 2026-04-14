@@ -8,6 +8,34 @@ const state = {
   workHistory: [],
 };
 
+const ICON_CLASS_SUGGESTIONS = [
+  'fas fa-code',
+  'fas fa-chart-line',
+  'fas fa-chart-pie',
+  'fas fa-brain',
+  'fas fa-robot',
+  'fas fa-mobile-alt',
+  'fas fa-store',
+  'fas fa-graduation-cap',
+  'fas fa-database',
+  'fas fa-cloud',
+  'fas fa-cogs',
+  'fas fa-microscope',
+  'fas fa-bolt',
+  'fas fa-calendar-check',
+];
+
+const BADGE_TEXT_SUGGESTIONS = [
+  'Freemium + Premium Plan',
+  'SaaS Subscription + Usage Tiering',
+  'Monthly Subscription + Team Seats',
+  'Pro Subscription + API Credits',
+  'Subscription + Institution Licensing',
+  'Per Store Subscription + Add-ons',
+  'Monthly Plan + Transaction Fee',
+  'Subscription + Enterprise Tier',
+];
+
 function byId(id) {
   return document.getElementById(id);
 }
@@ -32,12 +60,22 @@ function parseLines(value = '') {
     .filter(Boolean);
 }
 
+function getRandomItem(items = []) {
+  if (!items.length) return '';
+  const index = Math.floor(Math.random() * items.length);
+  return items[index];
+}
+
 async function adminFetch(path, options = {}) {
+  const isFormData = options.body instanceof FormData;
   const headers = {
-    'Content-Type': 'application/json',
     'x-admin-key': state.adminKey,
     ...(options.headers || {}),
   };
+
+  if (!isFormData) {
+    headers['Content-Type'] = 'application/json';
+  }
 
   const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
@@ -49,6 +87,70 @@ async function adminFetch(path, options = {}) {
     throw new Error(result.error || 'Request failed');
   }
   return result;
+}
+
+async function uploadImage(file, folder = 'portfolio') {
+  const formData = new FormData();
+  formData.append('image', file);
+  formData.append('folder', folder);
+
+  const result = await adminFetch('/api/admin/upload-image', {
+    method: 'POST',
+    body: formData,
+  });
+
+  return result.imageUrl;
+}
+
+async function resolveImageUrl({ urlInputId, fileInputId, folder }) {
+  const urlValue = byId(urlInputId).value.trim();
+  if (urlValue) return urlValue;
+
+  const fileInput = byId(fileInputId);
+  const file = fileInput?.files?.[0];
+  if (!file) {
+    throw new Error('Provide an image URL or upload an image file.');
+  }
+
+  setStatus('Uploading image...');
+  return uploadImage(file, folder);
+}
+
+function loadSuggestionDataLists() {
+  const iconDataList = byId('icon-class-suggestions');
+  const badgeDataList = byId('badge-text-suggestions');
+
+  if (iconDataList) {
+    iconDataList.innerHTML = ICON_CLASS_SUGGESTIONS.map((icon) => `<option value="${icon}"></option>`).join('');
+  }
+
+  if (badgeDataList) {
+    badgeDataList.innerHTML = BADGE_TEXT_SUGGESTIONS.map((badge) => `<option value="${badge}"></option>`).join('');
+  }
+}
+
+function bindSuggestionButtons() {
+  const projectIconSuggest = byId('project-icon-suggest');
+  const productIconSuggest = byId('product-icon-suggest');
+  const productBadgeSuggest = byId('product-badge-suggest');
+
+  if (projectIconSuggest) {
+    projectIconSuggest.addEventListener('click', () => {
+      byId('project-icon-class').value = getRandomItem(ICON_CLASS_SUGGESTIONS);
+    });
+  }
+
+  if (productIconSuggest) {
+    productIconSuggest.addEventListener('click', () => {
+      byId('product-icon-class').value = getRandomItem(ICON_CLASS_SUGGESTIONS);
+    });
+  }
+
+  if (productBadgeSuggest) {
+    productBadgeSuggest.addEventListener('click', () => {
+      byId('product-badge-text').value = getRandomItem(BADGE_TEXT_SUGGESTIONS);
+    });
+  }
 }
 
 function bindTabs() {
@@ -203,10 +305,16 @@ async function loadAllData() {
 async function handleProjectSubmit(e) {
   e.preventDefault();
   const id = byId('project-id').value.trim();
+  const imageUrl = await resolveImageUrl({
+    urlInputId: 'project-image-url',
+    fileInputId: 'project-image-file',
+    folder: 'portfolio/projects',
+  });
+
   const payload = {
     title: byId('project-title').value,
     description: byId('project-description').value,
-    image_url: byId('project-image-url').value,
+    image_url: imageUrl,
     image_alt: byId('project-image-alt').value,
     icon_class: byId('project-icon-class').value,
     tags: parseCsv(byId('project-tags').value),
@@ -230,10 +338,16 @@ async function handleProjectSubmit(e) {
 async function handleProductSubmit(e) {
   e.preventDefault();
   const id = byId('product-id').value.trim();
+  const imageUrl = await resolveImageUrl({
+    urlInputId: 'product-image-url',
+    fileInputId: 'product-image-file',
+    folder: 'portfolio/products',
+  });
+
   const payload = {
     title: byId('product-title').value,
     description: byId('product-description').value,
-    image_url: byId('product-image-url').value,
+    image_url: imageUrl,
     image_alt: byId('product-image-alt').value,
     icon_class: byId('product-icon-class').value,
     tags: parseCsv(byId('product-tags').value),
@@ -258,11 +372,17 @@ async function handleProductSubmit(e) {
 async function handleTestimonialSubmit(e) {
   e.preventDefault();
   const id = byId('testimonial-id').value.trim();
+  const avatarUrl = await resolveImageUrl({
+    urlInputId: 'testimonial-avatar-url',
+    fileInputId: 'testimonial-avatar-file',
+    folder: 'portfolio/testimonials',
+  });
+
   const payload = {
     quote: byId('testimonial-quote').value,
     name: byId('testimonial-name').value,
     role: byId('testimonial-role').value,
-    avatar_url: byId('testimonial-avatar-url').value,
+    avatar_url: avatarUrl,
     avatar_alt: byId('testimonial-avatar-alt').value,
     is_active: byId('testimonial-active').checked,
     sort_order: Number.parseInt(byId('testimonial-sort-order').value || '0', 10),
@@ -283,9 +403,15 @@ async function handleTestimonialSubmit(e) {
 async function handleAboutSubmit(e) {
   e.preventDefault();
 
+  const imageUrl = await resolveImageUrl({
+    urlInputId: 'about-image-url',
+    fileInputId: 'about-image-file',
+    folder: 'portfolio/about',
+  });
+
   const payload = {
     headline: byId('about-headline-input').value,
-    profile_image_url: byId('about-image-url').value,
+    profile_image_url: imageUrl,
     profile_image_alt: byId('about-image-alt').value,
     paragraphs: parseLines(byId('about-paragraphs').value),
   };
@@ -383,8 +509,10 @@ async function connectAdmin() {
 
 document.addEventListener('DOMContentLoaded', () => {
   byId('admin-key').value = state.adminKey;
+  loadSuggestionDataLists();
   bindTabs();
   bindTableActions();
+  bindSuggestionButtons();
 
   byId('connect-btn').addEventListener('click', connectAdmin);
   byId('project-form').addEventListener('submit', (e) => handleProjectSubmit(e).catch((err) => setStatus(err.message, true)));

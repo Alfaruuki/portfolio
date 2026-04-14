@@ -5,6 +5,8 @@ import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
 import { Resend } from 'resend';
+import multer from 'multer';
+import { v2 as cloudinary } from 'cloudinary';
 import {
   createWorkHistory,
   createProduct,
@@ -41,6 +43,17 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 let isDatabaseReady = false;
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 8 * 1024 * 1024 }, // 8MB
+});
+
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
+
 const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || '')
   .split(',')
   .map((item) => item.trim())
@@ -372,6 +385,25 @@ async function sendContactEmail(data) {
   console.log(`Email notification sent to ${receiver}`);
 }
 
+async function uploadImageBuffer(fileBuffer, mimetype, folder = 'portfolio') {
+  const hasCloudinary =
+    Boolean(process.env.CLOUDINARY_CLOUD_NAME) &&
+    Boolean(process.env.CLOUDINARY_API_KEY) &&
+    Boolean(process.env.CLOUDINARY_API_SECRET);
+
+  if (!hasCloudinary) {
+    throw new Error('Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET.');
+  }
+
+  const dataUri = `data:${mimetype};base64,${fileBuffer.toString('base64')}`;
+  const result = await cloudinary.uploader.upload(dataUri, {
+    folder: process.env.CLOUDINARY_FOLDER || folder,
+    resource_type: 'image',
+  });
+
+  return result.secure_url;
+}
+
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
@@ -683,6 +715,25 @@ app.delete('/api/admin/work-history/:id', requireAdminAuth, async (req, res) => 
   } catch (error) {
     console.error('Admin delete work history error:', error);
     return res.status(500).json({ ok: false, error: 'Could not delete work history entry.' });
+  }
+});
+
+app.post('/api/admin/upload-image', requireAdminAuth, upload.single('image'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ ok: false, error: 'Image file is required.' });
+    }
+
+    if (!req.file.mimetype.startsWith('image/')) {
+      return res.status(400).json({ ok: false, error: 'Only image files are allowed.' });
+    }
+
+    const folder = sanitize(req.body?.folder || 'portfolio');
+    const imageUrl = await uploadImageBuffer(req.file.buffer, req.file.mimetype, folder);
+    return res.status(200).json({ ok: true, imageUrl });
+  } catch (error) {
+    console.error('Admin image upload error:', error);
+    return res.status(500).json({ ok: false, error: error.message || 'Image upload failed.' });
   }
 });
 

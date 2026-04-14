@@ -37,9 +37,14 @@
           <input id="project-id" type="hidden">
           <div class="row">
             <div><label>Title</label><input id="project-title" required></div>
-            <div><label>Image URL</label><input id="project-image-url" required></div>
+            <div><label>Image URL (optional)</label><input id="project-image-url" placeholder="Paste image URL or upload below"></div>
+            <div><label>Upload Image</label><input id="project-image-file" type="file" accept="image/*"></div>
             <div><label>Image Alt</label><input id="project-image-alt"></div>
-            <div><label>Icon Class</label><input id="project-icon-class" placeholder="fas fa-code" required></div>
+            <div>
+              <label>Icon Class</label>
+              <input id="project-icon-class" list="icon-class-suggestions" placeholder="fas fa-code" required>
+              <button type="button" class="secondary" id="project-icon-suggest" style="margin-top:6px;">Suggest</button>
+            </div>
             <div><label>Project URL</label><input id="project-url" value="#"></div>
             <div><label>Sort Order</label><input id="project-sort-order" type="number" value="0"></div>
           </div>
@@ -72,10 +77,19 @@
           <input id="product-id" type="hidden">
           <div class="row">
             <div><label>Title</label><input id="product-title" required></div>
-            <div><label>Image URL</label><input id="product-image-url" required></div>
+            <div><label>Image URL (optional)</label><input id="product-image-url" placeholder="Paste image URL or upload below"></div>
+            <div><label>Upload Image</label><input id="product-image-file" type="file" accept="image/*"></div>
             <div><label>Image Alt</label><input id="product-image-alt"></div>
-            <div><label>Icon Class</label><input id="product-icon-class" required></div>
-            <div><label>Badge Text</label><input id="product-badge-text" required></div>
+            <div>
+              <label>Icon Class</label>
+              <input id="product-icon-class" list="icon-class-suggestions" required>
+              <button type="button" class="secondary" id="product-icon-suggest" style="margin-top:6px;">Suggest</button>
+            </div>
+            <div>
+              <label>Badge Text</label>
+              <input id="product-badge-text" list="badge-text-suggestions" required>
+              <button type="button" class="secondary" id="product-badge-suggest" style="margin-top:6px;">Suggest</button>
+            </div>
             <div><label>Sort Order</label><input id="product-sort-order" type="number" value="0"></div>
           </div>
           <div class="row">
@@ -109,7 +123,8 @@
           <div class="row">
             <div><label>Name</label><input id="testimonial-name" required></div>
             <div><label>Role</label><input id="testimonial-role" required></div>
-            <div><label>Avatar URL</label><input id="testimonial-avatar-url" required></div>
+            <div><label>Avatar URL (optional)</label><input id="testimonial-avatar-url" placeholder="Paste image URL or upload below"></div>
+            <div><label>Upload Avatar</label><input id="testimonial-avatar-file" type="file" accept="image/*"></div>
             <div><label>Avatar Alt</label><input id="testimonial-avatar-alt"></div>
             <div><label>Sort Order</label><input id="testimonial-sort-order" type="number" value="0"></div>
             <div><label><input id="testimonial-active" type="checkbox" checked> Active</label></div>
@@ -138,7 +153,8 @@
         <form id="about-form">
           <div class="row">
             <div><label>Headline</label><input id="about-headline-input" required></div>
-            <div><label>Profile Image URL</label><input id="about-image-url" required></div>
+            <div><label>Profile Image URL (optional)</label><input id="about-image-url" placeholder="Paste image URL or upload below"></div>
+            <div><label>Upload Profile Image</label><input id="about-image-file" type="file" accept="image/*"></div>
             <div><label>Profile Image Alt</label><input id="about-image-alt" required></div>
           </div>
           <div>
@@ -185,6 +201,8 @@
   </div>
 
   <script src="api-config.js"></script>
+  <datalist id="icon-class-suggestions"></datalist>
+  <datalist id="badge-text-suggestions"></datalist>
   <script src="admin-dashboard.js"></script>
 </body>
 </html>
