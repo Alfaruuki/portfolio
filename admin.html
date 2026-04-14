@@ -215,6 +215,44 @@
         </div>
       </div>
 
+      <div class="card">
+        <h2>Send Feedback Requests via Email</h2>
+        <p class="helper-text">Select contacts who previously reached out via your contact form, then send feedback requests in one click.</p>
+
+        <div class="row">
+          <div>
+            <label for="feedback-request-subject">Email Subject</label>
+            <input id="feedback-request-subject" value="Quick feedback request for our recent project">
+          </div>
+        </div>
+
+        <div>
+          <label for="feedback-request-message">Email Message (supports {{name}} and {{feedback_link}})</label>
+          <textarea id="feedback-request-message"></textarea>
+        </div>
+
+        <div class="actions" style="margin-top:10px;">
+          <button type="button" id="send-feedback-requests-btn">Send to Selected Contacts</button>
+          <button type="button" id="clear-feedback-selection" class="secondary">Clear Selection</button>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;"><input id="select-all-contact-leads" type="checkbox"></th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Last Subject</th>
+              <th>Submissions</th>
+              <th>Last Contact</th>
+            </tr>
+          </thead>
+          <tbody id="contact-leads-table-body"></tbody>
+        </table>
+      </div>
+
       <div class="card table-wrap">
         <table>
           <thead>

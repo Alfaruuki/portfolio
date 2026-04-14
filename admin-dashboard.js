@@ -7,6 +7,8 @@ const state = {
   about: null,
   workHistory: [],
   clientFeedback: [],
+  contactLeads: [],
+  selectedLeadEmails: new Set(),
 };
 
 const ICON_CLASS_SUGGESTIONS = [
@@ -74,6 +76,13 @@ function getRandomItem(items = []) {
   if (!items.length) return '';
   const index = Math.floor(Math.random() * items.length);
   return items[index];
+}
+
+function formatDateTime(value) {
+  if (!value) return '-';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return '-';
+  return date.toLocaleString();
 }
 
 async function adminFetch(path, options = {}) {
@@ -332,13 +341,58 @@ function renderClientFeedback() {
   }).join('');
 }
 
+function renderContactLeads() {
+  const tbody = byId('contact-leads-table-body');
+  if (!tbody) return;
+
+  if (!state.contactLeads.length) {
+    tbody.innerHTML = '<tr><td colspan="6">No contact leads found yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = state.contactLeads.map((lead) => {
+    const email = String(lead.email || '').toLowerCase();
+    const encodedEmail = encodeURIComponent(email);
+    return `
+      <tr>
+        <td><input type="checkbox" data-action="select-contact-lead" data-email="${encodedEmail}" ${state.selectedLeadEmails.has(email) ? 'checked' : ''}></td>
+        <td>${escapeHtml(lead.name || '-')}</td>
+        <td>${escapeHtml(lead.email || '-')}</td>
+        <td>${escapeHtml(lead.subject || '-')}</td>
+        <td>${lead.submission_count ?? 1}</td>
+        <td>${formatDateTime(lead.last_contacted_at)}</td>
+      </tr>
+    `;
+  }).join('');
+
+  const selectAll = byId('select-all-contact-leads');
+  if (selectAll) {
+    const allSelected = state.contactLeads.length > 0 && state.contactLeads.every((lead) => state.selectedLeadEmails.has(String(lead.email || '').toLowerCase()));
+    selectAll.checked = allSelected;
+  }
+}
+
+function getDefaultFeedbackRequestMessage() {
+  return [
+    'Hi {{name}},',
+    '',
+    'I hope you are doing well. It was great working with you.',
+    'Could you spare 2 minutes to share feedback on the completed project?',
+    '',
+    'You can use this quick form: {{feedback_link}}',
+    '',
+    'Thanks so much!',
+  ].join('\n');
+}
+
 async function loadAllData() {
-  const [projectsRes, productsRes, testimonialsRes, aboutRes, feedbackRes] = await Promise.all([
+  const [projectsRes, productsRes, testimonialsRes, aboutRes, feedbackRes, leadsRes] = await Promise.all([
     adminFetch('/api/admin/projects'),
     adminFetch('/api/admin/products'),
     adminFetch('/api/admin/testimonials'),
     adminFetch('/api/admin/about'),
     adminFetch('/api/admin/client-feedback'),
+    adminFetch('/api/admin/contact-leads'),
   ]);
 
   state.projects = projectsRes.projects || [];
@@ -347,13 +401,50 @@ async function loadAllData() {
   state.about = aboutRes.about || null;
   state.workHistory = aboutRes.workHistory || [];
   state.clientFeedback = feedbackRes.feedback || [];
+  state.contactLeads = leadsRes.leads || [];
+
+  const existingSelection = new Set(state.selectedLeadEmails);
+  state.selectedLeadEmails = new Set(
+    state.contactLeads
+      .map((lead) => String(lead.email || '').toLowerCase())
+      .filter((email) => existingSelection.has(email))
+  );
 
   renderProjects();
   renderProducts();
   renderTestimonials();
   renderWorkHistory();
   renderClientFeedback();
+  renderContactLeads();
   fillAboutForm(state.about);
+}
+
+async function sendFeedbackRequestsToSelectedLeads() {
+  const emails = Array.from(state.selectedLeadEmails);
+  if (!emails.length) {
+    throw new Error('Select at least one contact lead first.');
+  }
+
+  const subject = byId('feedback-request-subject')?.value?.trim();
+  const message = byId('feedback-request-message')?.value || '';
+  const feedbackLink = byId('feedback-form-link')?.value?.trim();
+
+  const result = await adminFetch('/api/admin/client-feedback/request-email', {
+    method: 'POST',
+    body: JSON.stringify({
+      emails,
+      subject,
+      message,
+      feedback_link: feedbackLink,
+    }),
+  });
+
+  const failedCount = Array.isArray(result.failed) ? result.failed.length : 0;
+  if (failedCount) {
+    setStatus(`Sent ${result.sentCount} request(s), ${failedCount} failed.`, true);
+  } else {
+    setStatus(`Sent ${result.sentCount} feedback request email(s).`);
+  }
 }
 
 async function handleProjectSubmit(e) {
@@ -595,6 +686,10 @@ function bindTableActions() {
         setStatus('Feedback deleted.');
         await loadAllData();
       }
+
+      if (action === 'send-feedback-requests') {
+        await sendFeedbackRequestsToSelectedLeads();
+      }
     } catch (error) {
       setStatus(error.message, true);
     }
@@ -602,18 +697,43 @@ function bindTableActions() {
 
   document.addEventListener('change', async (e) => {
     const select = e.target.closest('select[data-action="set-feedback-status"]');
-    if (!select) return;
+    if (select) {
+      try {
+        const { id } = select.dataset;
+        await adminFetch(`/api/admin/client-feedback/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status: select.value }),
+        });
+        setStatus('Feedback status updated.');
+        await loadAllData();
+      } catch (error) {
+        setStatus(error.message, true);
+      }
+      return;
+    }
 
-    try {
-      const { id } = select.dataset;
-      await adminFetch(`/api/admin/client-feedback/${id}`, {
-        method: 'PUT',
-        body: JSON.stringify({ status: select.value }),
-      });
-      setStatus('Feedback status updated.');
-      await loadAllData();
-    } catch (error) {
-      setStatus(error.message, true);
+    const leadCheckbox = e.target.closest('input[data-action="select-contact-lead"]');
+    if (leadCheckbox) {
+      const email = decodeURIComponent(String(leadCheckbox.dataset.email || '')).toLowerCase();
+      if (!email) return;
+
+      if (leadCheckbox.checked) {
+        state.selectedLeadEmails.add(email);
+      } else {
+        state.selectedLeadEmails.delete(email);
+      }
+      renderContactLeads();
+      return;
+    }
+
+    const selectAll = e.target.closest('#select-all-contact-leads');
+    if (selectAll) {
+      if (selectAll.checked) {
+        state.selectedLeadEmails = new Set(state.contactLeads.map((lead) => String(lead.email || '').toLowerCase()));
+      } else {
+        state.selectedLeadEmails.clear();
+      }
+      renderContactLeads();
     }
   });
 }
@@ -642,6 +762,11 @@ document.addEventListener('DOMContentLoaded', () => {
     feedbackLink.value = `${window.location.origin}/feedback.html`;
   }
 
+  const messageTemplate = byId('feedback-request-message');
+  if (messageTemplate && !messageTemplate.value.trim()) {
+    messageTemplate.value = getDefaultFeedbackRequestMessage();
+  }
+
   byId('copy-feedback-link')?.addEventListener('click', async () => {
     try {
       const value = byId('feedback-form-link')?.value || '';
@@ -650,6 +775,16 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_error) {
       setStatus('Could not copy link. Please copy manually.', true);
     }
+  });
+
+  byId('send-feedback-requests-btn')?.addEventListener('click', () => {
+    sendFeedbackRequestsToSelectedLeads().catch((error) => setStatus(error.message, true));
+  });
+
+  byId('clear-feedback-selection')?.addEventListener('click', () => {
+    state.selectedLeadEmails.clear();
+    renderContactLeads();
+    setStatus('Contact selection cleared.');
   });
 
   byId('connect-btn').addEventListener('click', connectAdmin);

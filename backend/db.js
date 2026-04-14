@@ -518,6 +518,36 @@ export async function insertContactSubmission(data, meta = {}) {
   return result.rows[0];
 }
 
+export async function getContactLeads() {
+  const result = await pool.query(
+    `WITH ranked_contacts AS (
+       SELECT
+         email,
+         name,
+         subject,
+         source_page,
+         created_at,
+         COUNT(*) OVER (PARTITION BY email) AS submission_count,
+         ROW_NUMBER() OVER (PARTITION BY email ORDER BY created_at DESC) AS rn
+       FROM contact_submissions
+       WHERE email IS NOT NULL
+         AND TRIM(email) <> ''
+     )
+     SELECT
+       email,
+       name,
+       subject,
+       source_page,
+       created_at AS last_contacted_at,
+       submission_count::int
+     FROM ranked_contacts
+     WHERE rn = 1
+     ORDER BY created_at DESC`
+  );
+
+  return result.rows;
+}
+
 export async function getFeaturedProjects() {
   const result = await pool.query(
     `SELECT id, title, description, image_url, image_alt, icon_class, tags, project_url, sort_order

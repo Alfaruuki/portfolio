@@ -20,6 +20,7 @@ import {
   deleteTestimonial,
   getAboutContent,
   getAllClientFeedback,
+  getContactLeads,
   getAllWorkHistory,
   getAllProducts,
   getAllProjects,
@@ -351,6 +352,87 @@ function validateClientFeedbackAdminUpdate(payload = {}) {
   };
 }
 
+function validateFeedbackRequestPayload(payload = {}) {
+  const emails = Array.isArray(payload.emails)
+    ? payload.emails.map((email) => sanitize(email).toLowerCase()).filter(Boolean)
+    : [];
+
+  const uniqueEmails = Array.from(new Set(emails));
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!uniqueEmails.length) return { ok: false, error: 'At least one recipient email is required.' };
+  if (uniqueEmails.length > 100) return { ok: false, error: 'Too many recipients. Send to 100 or fewer per request.' };
+  if (uniqueEmails.some((email) => !emailPattern.test(email))) {
+    return { ok: false, error: 'One or more recipient emails are invalid.' };
+  }
+
+  const subject = sanitize(payload.subject || 'Quick feedback request');
+  const message = String(payload.message || '').trim();
+  const feedbackLink = sanitize(payload.feedback_link || payload.feedbackLink);
+
+  if (!subject) return { ok: false, error: 'Email subject is required.' };
+  if (!message) return { ok: false, error: 'Email message is required.' };
+  if (!feedbackLink) return { ok: false, error: 'Feedback link is required.' };
+
+  return {
+    ok: true,
+    data: {
+      emails: uniqueEmails,
+      subject,
+      message,
+      feedbackLink,
+    },
+  };
+}
+
+function renderFeedbackRequestMessage(template, data) {
+  return String(template)
+    .replace(/\{\{\s*name\s*\}\}/gi, data.name || 'there')
+    .replace(/\{\{\s*feedback_link\s*\}\}/gi, data.feedbackLink)
+    .replace(/\{\{\s*email\s*\}\}/gi, data.email);
+}
+
+async function sendFeedbackRequestEmails(payload) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error('RESEND_API_KEY is not configured.');
+  }
+
+  const resend = new Resend(apiKey);
+  const fromAddress = process.env.EMAIL_FROM || 'Portfolio <onboarding@resend.dev>';
+
+  let sentCount = 0;
+  const failed = [];
+
+  for (const recipient of payload.recipients) {
+    const textMessage = renderFeedbackRequestMessage(payload.message, {
+      name: recipient.name,
+      email: recipient.email,
+      feedbackLink: payload.feedbackLink,
+    });
+
+    const htmlMessage = `<p>${textMessage.replace(/\n/g, '<br>')}</p><p><a href="${payload.feedbackLink}" target="_blank" rel="noopener noreferrer">Open feedback form</a></p>`;
+
+    try {
+      const { error } = await resend.emails.send({
+        from: fromAddress,
+        to: recipient.email,
+        subject: payload.subject,
+        html: htmlMessage,
+      });
+
+      if (error) {
+        failed.push({ email: recipient.email, error: error.message || 'Send failed.' });
+      } else {
+        sentCount += 1;
+      }
+    } catch (error) {
+      failed.push({ email: recipient.email, error: error.message || 'Send failed.' });
+    }
+  }
+
+  return { sentCount, failed };
+}
+
 async function sendContactEmail(data) {
   const sendEmail = String(process.env.SEND_EMAIL || 'false').toLowerCase() === 'true';
   if (!sendEmail) return;
@@ -538,6 +620,49 @@ app.post('/api/client-feedback', feedbackLimiter, async (req, res) => {
   } catch (error) {
     console.error('Client feedback submit error:', error);
     return res.status(500).json({ ok: false, error: 'Could not submit feedback.' });
+  }
+});
+
+app.get('/api/admin/contact-leads', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const leads = await getContactLeads();
+    return res.status(200).json({ ok: true, leads });
+  } catch (error) {
+    console.error('Admin contact leads fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load contact leads.' });
+  }
+});
+
+app.post('/api/admin/client-feedback/request-email', requireAdminAuth, async (req, res) => {
+  try {
+    const parsed = validateFeedbackRequestPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const leads = await getContactLeads();
+    const leadByEmail = new Map(leads.map((lead) => [String(lead.email).toLowerCase(), lead]));
+    const recipients = parsed.data.emails.map((email) => {
+      const lead = leadByEmail.get(email);
+      return {
+        email,
+        name: sanitize(lead?.name || ''),
+      };
+    });
+
+    const result = await sendFeedbackRequestEmails({
+      recipients,
+      subject: parsed.data.subject,
+      message: parsed.data.message,
+      feedbackLink: parsed.data.feedbackLink,
+    });
+
+    return res.status(200).json({ ok: true, ...result });
+  } catch (error) {
+    console.error('Admin feedback request email error:', error);
+    return res.status(500).json({ ok: false, error: error.message || 'Could not send feedback request emails.' });
   }
 });
 
