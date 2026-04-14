@@ -320,6 +320,8 @@ function validateClientFeedbackPayload(payload = {}) {
     client_email: sanitize(payload.client_email),
     company: sanitize(payload.company),
     project_name: sanitize(payload.project_name),
+    client_photo_url: sanitize(payload.client_photo_url),
+    client_photo_alt: sanitize(payload.client_photo_alt),
     rating,
     feedback_text: sanitize(payload.feedback_text),
     recommend: toBoolean(payload.recommend, true),
@@ -331,6 +333,10 @@ function validateClientFeedbackPayload(payload = {}) {
   if (feedback.rating < 1 || feedback.rating > 5) return { ok: false, error: 'Rating must be between 1 and 5.' };
   if (!feedback.feedback_text || feedback.feedback_text.length < 12) {
     return { ok: false, error: 'Feedback text is too short.' };
+  }
+
+  if (!feedback.client_photo_alt && feedback.client_photo_url) {
+    feedback.client_photo_alt = `${feedback.client_name} profile photo`;
   }
 
   return { ok: true, data: feedback };
@@ -677,6 +683,24 @@ app.post('/api/client-feedback', feedbackLimiter, async (req, res) => {
   } catch (error) {
     console.error('Client feedback submit error:', error);
     return res.status(500).json({ ok: false, error: 'Could not submit feedback.' });
+  }
+});
+
+app.post('/api/client-feedback/upload-photo', feedbackLimiter, upload.single('photo'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ ok: false, error: 'Photo file is required.' });
+    }
+
+    if (!req.file.mimetype.startsWith('image/')) {
+      return res.status(400).json({ ok: false, error: 'Only image files are allowed.' });
+    }
+
+    const imageUrl = await uploadImageBuffer(req.file.buffer, req.file.mimetype, 'portfolio/client-feedback');
+    return res.status(200).json({ ok: true, imageUrl });
+  } catch (error) {
+    console.error('Client feedback photo upload error:', error);
+    return res.status(500).json({ ok: false, error: error.message || 'Photo upload failed.' });
   }
 });
 

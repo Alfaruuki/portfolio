@@ -475,6 +475,8 @@ export async function initDb() {
       client_email    TEXT NOT NULL,
       company         TEXT,
       project_name    TEXT,
+      client_photo_url TEXT,
+      client_photo_alt TEXT,
       rating          INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
       feedback_text   TEXT NOT NULL,
       recommend       BOOLEAN NOT NULL DEFAULT TRUE,
@@ -484,6 +486,9 @@ export async function initDb() {
       created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `);
+
+  await pool.query(`ALTER TABLE client_feedback ADD COLUMN IF NOT EXISTS client_photo_url TEXT;`);
+  await pool.query(`ALTER TABLE client_feedback ADD COLUMN IF NOT EXISTS client_photo_alt TEXT;`);
 
   await seedDefaultFeaturedProjects();
   await seedDefaultProducts();
@@ -933,15 +938,17 @@ export async function createClientFeedback(data) {
   const id = randomUUID();
   const result = await pool.query(
     `INSERT INTO client_feedback
-      (id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'new')
-     RETURNING id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at`,
+      (id, client_name, client_email, company, project_name, client_photo_url, client_photo_alt, rating, feedback_text, recommend, allow_public, status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, 'new')
+     RETURNING id, client_name, client_email, company, project_name, client_photo_url, client_photo_alt, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at`,
     [
       id,
       data.client_name,
       data.client_email,
       data.company,
       data.project_name,
+      data.client_photo_url,
+      data.client_photo_alt,
       data.rating,
       data.feedback_text,
       data.recommend,
@@ -954,7 +961,7 @@ export async function createClientFeedback(data) {
 
 export async function getAllClientFeedback() {
   const result = await pool.query(
-    `SELECT id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at
+    `SELECT id, client_name, client_email, company, project_name, client_photo_url, client_photo_alt, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at
      FROM client_feedback
      ORDER BY created_at DESC`
   );
@@ -964,7 +971,7 @@ export async function getAllClientFeedback() {
 
 export async function getClientFeedbackById(id) {
   const result = await pool.query(
-    `SELECT id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at
+    `SELECT id, client_name, client_email, company, project_name, client_photo_url, client_photo_alt, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at
      FROM client_feedback
      WHERE id = $1`,
     [id]
@@ -983,7 +990,7 @@ export async function updateClientFeedback(id, data) {
            ELSE reviewed_at
          END
      WHERE id = $1
-     RETURNING id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at`,
+     RETURNING id, client_name, client_email, company, project_name, client_photo_url, client_photo_alt, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at`,
     [id, data.status, data.allow_public]
   );
 

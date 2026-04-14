@@ -315,10 +315,13 @@ function renderClientFeedback() {
     const company = item.company ? `<div class="muted">${escapeHtml(item.company)}</div>` : '';
     const email = item.client_email ? `<div class="muted">${escapeHtml(item.client_email)}</div>` : '';
     const project = item.project_name ? escapeHtml(item.project_name) : '-';
+    const photo = item.client_photo_url
+      ? `<img src="${escapeHtml(item.client_photo_url)}" alt="${escapeHtml(item.client_photo_alt || item.client_name || 'Client photo')}" style="width:36px;height:36px;border-radius:999px;object-fit:cover;border:1px solid #334155;margin-right:8px;vertical-align:middle;">`
+      : '';
 
     return `
       <tr>
-        <td>${escapeHtml(item.client_name || '-')} ${email}${company}</td>
+        <td>${photo}${escapeHtml(item.client_name || '-')} ${email}${company}</td>
         <td>${project}</td>
         <td>${stars || item.rating}</td>
         <td>${item.recommend ? 'Yes' : 'No'}</td>
@@ -664,8 +667,8 @@ function bindTableActions() {
           quote: feedback.feedback_text,
           name: feedback.client_name,
           role: feedback.company ? `Client, ${feedback.company}` : 'Client',
-          avatar_url: 'https://i.ibb.co/hKgs8gm/profile.jpg',
-          avatar_alt: feedback.client_name,
+          avatar_url: feedback.client_photo_url || 'https://i.ibb.co/hKgs8gm/profile.jpg',
+          avatar_alt: feedback.client_photo_alt || feedback.client_name,
           is_active: true,
           sort_order: state.testimonials.length + 1,
         };

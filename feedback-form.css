@@ -29,6 +29,12 @@ p {
   color: #93a4d1;
 }
 
+.hint {
+  margin: 2px 0 14px;
+  color: #a5b4fc;
+  font-size: 12px;
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
