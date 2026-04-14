@@ -382,8 +382,6 @@ function getDefaultFeedbackRequestMessage() {
     'I hope you are doing well. It was great working with you.',
     'Could you spare 2 minutes to share feedback on the completed project?',
     '',
-    'You can use this quick form: {{feedback_link}}',
-    '',
     'Thanks so much!',
   ].join('\n');
 }

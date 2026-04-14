@@ -424,8 +424,7 @@ function renderFeedbackRequestEmailHtml(textMessage, feedbackLink) {
               <table role="presentation" width="620" cellspacing="0" cellpadding="0" style="max-width:620px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #dbeafe;">
                 <tr>
                   <td style="background:linear-gradient(135deg,#4f46e5,#7c3aed,#0ea5e9);padding:24px 28px;color:#ffffff;">
-                    <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.95;">Faruk Portfolio</div>
-                    <h1 style="margin:8px 0 0;font-size:24px;line-height:1.25;">Quick feedback request</h1>
+                    <h1 style="margin:0;font-size:24px;line-height:1.25;">Quick feedback request</h1>
                   </td>
                 </tr>
                 <tr>
