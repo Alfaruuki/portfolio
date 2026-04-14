@@ -380,7 +380,7 @@ function initTestimonialsSlider() {
 
     function updateTestimonialPositions() {
         testimonialSlides.forEach((slide, index) => {
-            slide.classList.remove('left-slide', 'middle-slide', 'right-slide');
+            slide.classList.remove('left-slide', 'middle-slide', 'right-slide', 'is-hidden');
 
             const position = (index - currentTestimonialIndex + totalTestimonials) % totalTestimonials;
             if (position === 0) {
@@ -389,6 +389,8 @@ function initTestimonialsSlider() {
                 slide.classList.add('left-slide');
             } else if (position === 1) {
                 slide.classList.add('right-slide');
+            } else {
+                slide.classList.add('is-hidden');
             }
         });
     }
