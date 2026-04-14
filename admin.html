@@ -28,6 +28,7 @@
       <button class="tab-btn" data-tab="products">Products</button>
       <button class="tab-btn" data-tab="testimonials">Testimonials</button>
       <button class="tab-btn" data-tab="about">About & Work History</button>
+      <button class="tab-btn" data-tab="feedback">Client Feedback</button>
     </div>
 
     <section id="tab-projects" class="tab active">
@@ -195,6 +196,40 @@
             <tr><th>Company</th><th>Sort</th><th>Active</th><th>Actions</th></tr>
           </thead>
           <tbody id="work-history-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-feedback" class="tab">
+      <div class="card">
+        <h2>Client Feedback Collection</h2>
+        <p class="helper-text">Share this form with completed clients to collect project feedback.</p>
+        <div class="row">
+          <div>
+            <label for="feedback-form-link">Public Feedback Form Link</label>
+            <input id="feedback-form-link" readonly>
+          </div>
+          <div style="align-self:end;">
+            <button type="button" id="copy-feedback-link" class="secondary">Copy Link</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Project</th>
+              <th>Rating</th>
+              <th>Recommend</th>
+              <th>Public</th>
+              <th>Status</th>
+              <th>Message</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="feedback-table-body"></tbody>
         </table>
       </div>
     </section>

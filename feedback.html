@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Feedback</title>
+  <link rel="stylesheet" href="feedback-form.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>Project Feedback</h1>
+      <p>Thanks for working with me. Please share your feedback below.</p>
+
+      <form id="client-feedback-form">
+        <div class="grid">
+          <label>
+            Your Name
+            <input id="client-name" required>
+          </label>
+          <label>
+            Email
+            <input id="client-email" type="email" required>
+          </label>
+          <label>
+            Company (optional)
+            <input id="company">
+          </label>
+          <label>
+            Project Name (optional)
+            <input id="project-name">
+          </label>
+          <label>
+            Rating (1 to 5)
+            <select id="rating" required>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very Good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Poor</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Feedback
+          <textarea id="feedback-text" rows="5" required placeholder="What went well? What could be improved?"></textarea>
+        </label>
+
+        <label class="checkbox-row">
+          <input id="recommend" type="checkbox" checked>
+          I would recommend working with Faruk.
+        </label>
+
+        <label class="checkbox-row">
+          <input id="allow-public" type="checkbox">
+          You may use this feedback publicly as a testimonial.
+        </label>
+
+        <button type="submit" id="submit-btn">Submit Feedback</button>
+      </form>
+
+      <div id="feedback-status" class="status"></div>
+    </section>
+  </main>
+
+  <script src="api-config.js"></script>
+  <script src="feedback-form.js"></script>
+</body>
+</html>

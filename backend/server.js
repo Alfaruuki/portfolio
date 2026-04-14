@@ -8,19 +8,23 @@ import { Resend } from 'resend';
 import multer from 'multer';
 import { v2 as cloudinary } from 'cloudinary';
 import {
+  createClientFeedback,
   createWorkHistory,
   createProduct,
   createProject,
   createTestimonial,
+  deleteClientFeedback,
   deleteWorkHistory,
   deleteProduct,
   deleteProject,
   deleteTestimonial,
   getAboutContent,
+  getAllClientFeedback,
   getAllWorkHistory,
   getAllProducts,
   getAllProjects,
   getAllTestimonials,
+  getClientFeedbackById,
   getFeaturedProjects,
   getProductById,
   getProducts,
@@ -35,6 +39,7 @@ import {
   updateProduct,
   updateProject,
   updateTestimonial,
+  updateClientFeedback,
   updateWorkHistory,
 } from './db.js';
 
@@ -116,6 +121,14 @@ const contactLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { ok: false, error: 'Too many requests. Try again later.' },
+});
+
+const feedbackLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many feedback submissions. Please try again later.' },
 });
 
 function sanitize(input = '') {
@@ -297,6 +310,47 @@ function validateWorkHistoryPayload(payload = {}) {
   return { ok: true, data: entry };
 }
 
+function validateClientFeedbackPayload(payload = {}) {
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const rating = toInteger(payload.rating, 0);
+
+  const feedback = {
+    client_name: sanitize(payload.client_name),
+    client_email: sanitize(payload.client_email),
+    company: sanitize(payload.company),
+    project_name: sanitize(payload.project_name),
+    rating,
+    feedback_text: sanitize(payload.feedback_text),
+    recommend: toBoolean(payload.recommend, true),
+    allow_public: toBoolean(payload.allow_public, false),
+  };
+
+  if (!feedback.client_name) return { ok: false, error: 'Client name is required.' };
+  if (!emailPattern.test(feedback.client_email)) return { ok: false, error: 'Valid client email is required.' };
+  if (feedback.rating < 1 || feedback.rating > 5) return { ok: false, error: 'Rating must be between 1 and 5.' };
+  if (!feedback.feedback_text || feedback.feedback_text.length < 12) {
+    return { ok: false, error: 'Feedback text is too short.' };
+  }
+
+  return { ok: true, data: feedback };
+}
+
+function validateClientFeedbackAdminUpdate(payload = {}) {
+  const status = sanitize(payload.status || 'new').toLowerCase();
+  const validStatuses = new Set(['new', 'reviewed', 'archived']);
+  if (!validStatuses.has(status)) {
+    return { ok: false, error: 'Invalid feedback status.' };
+  }
+
+  return {
+    ok: true,
+    data: {
+      status,
+      allow_public: toBoolean(payload.allow_public, false),
+    },
+  };
+}
+
 async function sendContactEmail(data) {
   const sendEmail = String(process.env.SEND_EMAIL || 'false').toLowerCase() === 'true';
   if (!sendEmail) return;
@@ -467,6 +521,23 @@ app.get('/api/about', async (_req, res) => {
   } catch (error) {
     console.error('About fetch error:', error);
     return res.status(500).json({ ok: false, error: 'Could not load about page content.' });
+  }
+});
+
+app.post('/api/client-feedback', feedbackLimiter, async (req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const parsed = validateClientFeedbackPayload(req.body || {});
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const feedback = await createClientFeedback(parsed.data);
+    return res.status(201).json({ ok: true, feedback });
+  } catch (error) {
+    console.error('Client feedback submit error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not submit feedback.' });
   }
 });
 
@@ -715,6 +786,48 @@ app.delete('/api/admin/work-history/:id', requireAdminAuth, async (req, res) => 
   } catch (error) {
     console.error('Admin delete work history error:', error);
     return res.status(500).json({ ok: false, error: 'Could not delete work history entry.' });
+  }
+});
+
+app.get('/api/admin/client-feedback', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const feedback = await getAllClientFeedback();
+    return res.status(200).json({ ok: true, feedback });
+  } catch (error) {
+    console.error('Admin feedback fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load client feedback.' });
+  }
+});
+
+app.put('/api/admin/client-feedback/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const existing = await getClientFeedbackById(req.params.id);
+    if (!existing) return res.status(404).json({ ok: false, error: 'Client feedback not found.' });
+
+    const merged = { ...existing, ...(req.body || {}) };
+    const parsed = validateClientFeedbackAdminUpdate(merged);
+    if (!parsed.ok) return res.status(400).json(parsed);
+
+    const feedback = await updateClientFeedback(req.params.id, parsed.data);
+    return res.status(200).json({ ok: true, feedback });
+  } catch (error) {
+    console.error('Admin feedback update error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not update client feedback.' });
+  }
+});
+
+app.delete('/api/admin/client-feedback/:id', requireAdminAuth, async (req, res) => {
+  try {
+    const deleted = await deleteClientFeedback(req.params.id);
+    if (!deleted) return res.status(404).json({ ok: false, error: 'Client feedback not found.' });
+    return res.status(200).json({ ok: true });
+  } catch (error) {
+    console.error('Admin feedback delete error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not delete client feedback.' });
   }
 });
 

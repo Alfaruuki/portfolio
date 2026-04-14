@@ -468,6 +468,23 @@ export async function initDb() {
     );
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS client_feedback (
+      id              UUID PRIMARY KEY,
+      client_name     TEXT NOT NULL,
+      client_email    TEXT NOT NULL,
+      company         TEXT,
+      project_name    TEXT,
+      rating          INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+      feedback_text   TEXT NOT NULL,
+      recommend       BOOLEAN NOT NULL DEFAULT TRUE,
+      allow_public    BOOLEAN NOT NULL DEFAULT FALSE,
+      status          TEXT NOT NULL DEFAULT 'new',
+      reviewed_at     TIMESTAMPTZ,
+      created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
   await seedDefaultFeaturedProjects();
   await seedDefaultProducts();
   await seedDefaultTestimonials();
@@ -879,6 +896,72 @@ export async function updateTestimonial(id, data) {
 
 export async function deleteTestimonial(id) {
   const result = await pool.query('DELETE FROM testimonials WHERE id = $1 RETURNING id', [id]);
+  return result.rows[0] || null;
+}
+
+export async function createClientFeedback(data) {
+  const id = randomUUID();
+  const result = await pool.query(
+    `INSERT INTO client_feedback
+      (id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'new')
+     RETURNING id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at`,
+    [
+      id,
+      data.client_name,
+      data.client_email,
+      data.company,
+      data.project_name,
+      data.rating,
+      data.feedback_text,
+      data.recommend,
+      data.allow_public,
+    ]
+  );
+
+  return result.rows[0];
+}
+
+export async function getAllClientFeedback() {
+  const result = await pool.query(
+    `SELECT id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at
+     FROM client_feedback
+     ORDER BY created_at DESC`
+  );
+
+  return result.rows;
+}
+
+export async function getClientFeedbackById(id) {
+  const result = await pool.query(
+    `SELECT id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at
+     FROM client_feedback
+     WHERE id = $1`,
+    [id]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function updateClientFeedback(id, data) {
+  const result = await pool.query(
+    `UPDATE client_feedback
+     SET status = $2,
+         allow_public = $3,
+         reviewed_at = CASE
+           WHEN $2 IN ('reviewed', 'archived') THEN NOW()
+           ELSE reviewed_at
+         END
+     WHERE id = $1
+     RETURNING id, client_name, client_email, company, project_name, rating, feedback_text, recommend, allow_public, status, reviewed_at, created_at`,
+    [id, data.status, data.allow_public]
+  );
+
+  return result.rows[0] || null;
+}
+
+export async function deleteClientFeedback(id) {
+  const result = await pool.query('DELETE FROM client_feedback WHERE id = $1 RETURNING id', [id]);
   return result.rows[0] || null;
 }
 

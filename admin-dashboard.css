@@ -100,6 +100,22 @@ td {
   font-size: 13px;
 }
 
+.helper-text {
+  margin: 0 0 12px;
+  color: #93a4d1;
+  font-size: 13px;
+}
+
+.muted {
+  color: #93a4d1;
+  font-size: 12px;
+}
+
+.feedback-message {
+  min-width: 260px;
+  white-space: pre-wrap;
+}
+
 .tabs {
   display: flex;
   gap: 8px;

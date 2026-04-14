@@ -6,6 +6,7 @@ const state = {
   testimonials: [],
   about: null,
   workHistory: [],
+  clientFeedback: [],
 };
 
 const ICON_CLASS_SUGGESTIONS = [
@@ -58,6 +59,15 @@ function parseLines(value = '') {
     .split('\n')
     .map((v) => v.trim())
     .filter(Boolean);
+}
+
+function escapeHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
 }
 
 function getRandomItem(items = []) {
@@ -281,12 +291,54 @@ function renderWorkHistory() {
   `).join('');
 }
 
+function renderClientFeedback() {
+  const tbody = byId('feedback-table-body');
+  if (!tbody) return;
+
+  if (!state.clientFeedback.length) {
+    tbody.innerHTML = '<tr><td colspan="8">No feedback submissions yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = state.clientFeedback.map((item) => {
+    const stars = '★'.repeat(Math.max(0, Number(item.rating) || 0));
+    const message = escapeHtml(item.feedback_text || '');
+    const company = item.company ? `<div class="muted">${escapeHtml(item.company)}</div>` : '';
+    const email = item.client_email ? `<div class="muted">${escapeHtml(item.client_email)}</div>` : '';
+    const project = item.project_name ? escapeHtml(item.project_name) : '-';
+
+    return `
+      <tr>
+        <td>${escapeHtml(item.client_name || '-')} ${email}${company}</td>
+        <td>${project}</td>
+        <td>${stars || item.rating}</td>
+        <td>${item.recommend ? 'Yes' : 'No'}</td>
+        <td>${item.allow_public ? 'Yes' : 'No'}</td>
+        <td>
+          <select data-action="set-feedback-status" data-id="${item.id}">
+            <option value="new" ${item.status === 'new' ? 'selected' : ''}>New</option>
+            <option value="reviewed" ${item.status === 'reviewed' ? 'selected' : ''}>Reviewed</option>
+            <option value="archived" ${item.status === 'archived' ? 'selected' : ''}>Archived</option>
+          </select>
+        </td>
+        <td class="feedback-message">${message}</td>
+        <td class="actions">
+          <button class="secondary" data-action="toggle-feedback-public" data-id="${item.id}">${item.allow_public ? 'Make Private' : 'Allow Public'}</button>
+          <button class="secondary" data-action="promote-feedback" data-id="${item.id}">Create Testimonial</button>
+          <button class="danger" data-action="delete-feedback" data-id="${item.id}">Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
 async function loadAllData() {
-  const [projectsRes, productsRes, testimonialsRes, aboutRes] = await Promise.all([
+  const [projectsRes, productsRes, testimonialsRes, aboutRes, feedbackRes] = await Promise.all([
     adminFetch('/api/admin/projects'),
     adminFetch('/api/admin/products'),
     adminFetch('/api/admin/testimonials'),
     adminFetch('/api/admin/about'),
+    adminFetch('/api/admin/client-feedback'),
   ]);
 
   state.projects = projectsRes.projects || [];
@@ -294,11 +346,13 @@ async function loadAllData() {
   state.testimonials = testimonialsRes.testimonials || [];
   state.about = aboutRes.about || null;
   state.workHistory = aboutRes.workHistory || [];
+  state.clientFeedback = feedbackRes.feedback || [];
 
   renderProjects();
   renderProducts();
   renderTestimonials();
   renderWorkHistory();
+  renderClientFeedback();
   fillAboutForm(state.about);
 }
 
@@ -489,6 +543,75 @@ function bindTableActions() {
         await adminFetch(`/api/admin/work-history/${id}`, { method: 'DELETE' });
         await loadAllData();
       }
+
+      if (action === 'set-feedback-status') {
+        await adminFetch(`/api/admin/client-feedback/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status: button.value }),
+        });
+        setStatus('Feedback status updated.');
+        await loadAllData();
+      }
+
+      if (action === 'toggle-feedback-public') {
+        const feedback = state.clientFeedback.find((item) => item.id === id);
+        if (!feedback) return;
+
+        await adminFetch(`/api/admin/client-feedback/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ allow_public: !feedback.allow_public, status: feedback.status }),
+        });
+        setStatus(`Feedback ${feedback.allow_public ? 'set to private' : 'allowed for public use'}.`);
+        await loadAllData();
+      }
+
+      if (action === 'promote-feedback') {
+        const feedback = state.clientFeedback.find((item) => item.id === id);
+        if (!feedback) return;
+
+        const payload = {
+          quote: feedback.feedback_text,
+          name: feedback.client_name,
+          role: feedback.company ? `Client, ${feedback.company}` : 'Client',
+          avatar_url: 'https://i.ibb.co/hKgs8gm/profile.jpg',
+          avatar_alt: feedback.client_name,
+          is_active: true,
+          sort_order: state.testimonials.length + 1,
+        };
+
+        await adminFetch('/api/admin/testimonials', { method: 'POST', body: JSON.stringify(payload) });
+        await adminFetch(`/api/admin/client-feedback/${id}`, {
+          method: 'PUT',
+          body: JSON.stringify({ status: 'reviewed', allow_public: true }),
+        });
+
+        setStatus('Feedback promoted to testimonial.');
+        await loadAllData();
+      }
+
+      if (action === 'delete-feedback') {
+        if (!window.confirm('Delete this feedback entry?')) return;
+        await adminFetch(`/api/admin/client-feedback/${id}`, { method: 'DELETE' });
+        setStatus('Feedback deleted.');
+        await loadAllData();
+      }
+    } catch (error) {
+      setStatus(error.message, true);
+    }
+  });
+
+  document.addEventListener('change', async (e) => {
+    const select = e.target.closest('select[data-action="set-feedback-status"]');
+    if (!select) return;
+
+    try {
+      const { id } = select.dataset;
+      await adminFetch(`/api/admin/client-feedback/${id}`, {
+        method: 'PUT',
+        body: JSON.stringify({ status: select.value }),
+      });
+      setStatus('Feedback status updated.');
+      await loadAllData();
     } catch (error) {
       setStatus(error.message, true);
     }
@@ -513,6 +636,21 @@ document.addEventListener('DOMContentLoaded', () => {
   bindTabs();
   bindTableActions();
   bindSuggestionButtons();
+
+  const feedbackLink = byId('feedback-form-link');
+  if (feedbackLink) {
+    feedbackLink.value = `${window.location.origin}/feedback.html`;
+  }
+
+  byId('copy-feedback-link')?.addEventListener('click', async () => {
+    try {
+      const value = byId('feedback-form-link')?.value || '';
+      await navigator.clipboard.writeText(value);
+      setStatus('Feedback form link copied.');
+    } catch (_error) {
+      setStatus('Could not copy link. Please copy manually.', true);
+    }
+  });
 
   byId('connect-btn').addEventListener('click', connectAdmin);
   byId('project-form').addEventListener('submit', (e) => handleProjectSubmit(e).catch((err) => setStatus(err.message, true)));
