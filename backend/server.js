@@ -391,6 +391,62 @@ function renderFeedbackRequestMessage(template, data) {
     .replace(/\{\{\s*email\s*\}\}/gi, data.email);
 }
 
+function escapeForHtml(value = '') {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function renderFeedbackRequestEmailHtml(textMessage, feedbackLink) {
+  const safeText = escapeForHtml(textMessage).replace(/\n/g, '<br>');
+  const safeLink = escapeForHtml(feedbackLink);
+
+  return `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="margin:0;padding:0;background:#eef2ff;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:#0f172a;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eef2ff;padding:22px 10px;">
+          <tr>
+            <td align="center">
+              <table role="presentation" width="620" cellspacing="0" cellpadding="0" style="max-width:620px;width:100%;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #dbeafe;">
+                <tr>
+                  <td style="background:linear-gradient(135deg,#4f46e5,#7c3aed,#0ea5e9);padding:24px 28px;color:#ffffff;">
+                    <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.95;">Faruk Portfolio</div>
+                    <h1 style="margin:8px 0 0;font-size:24px;line-height:1.25;">Quick feedback request</h1>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:26px 28px 10px;font-size:16px;line-height:1.7;color:#1e293b;">
+                    ${safeText}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:18px 28px 16px;">
+                    <a href="${safeLink}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#ffffff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;">Open Feedback Form</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:0 28px 26px;color:#64748b;font-size:13px;line-height:1.6;">
+                    If the button does not work, copy and paste this link into your browser:<br>
+                    <a href="${safeLink}" target="_blank" rel="noopener noreferrer" style="color:#4f46e5;word-break:break-all;">${safeLink}</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </table>
+      </body>
+    </html>
+  `;
+}
+
 async function sendFeedbackRequestEmails(payload) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
@@ -409,8 +465,8 @@ async function sendFeedbackRequestEmails(payload) {
       email: recipient.email,
       feedbackLink: payload.feedbackLink,
     });
-
-    const htmlMessage = `<p>${textMessage.replace(/\n/g, '<br>')}</p><p><a href="${payload.feedbackLink}" target="_blank" rel="noopener noreferrer">Open feedback form</a></p>`;
+    const htmlMessage = renderFeedbackRequestEmailHtml(textMessage, payload.feedbackLink);
+    const plainTextMessage = `${textMessage}\n\nOpen feedback form: ${payload.feedbackLink}`;
 
     try {
       const { error } = await resend.emails.send({
@@ -418,6 +474,7 @@ async function sendFeedbackRequestEmails(payload) {
         to: recipient.email,
         subject: payload.subject,
         html: htmlMessage,
+        text: plainTextMessage,
       });
 
       if (error) {
