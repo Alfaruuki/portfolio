@@ -49,9 +49,72 @@ function escapeHtml(value = '') {
         .replace(/'/g, '&#39;');
 }
 
+let featuredProjectsCache = [];
+let lockedScrollY = 0;
+
+function hasUsableProjectUrl(projectUrl = '') {
+    return Boolean(projectUrl && projectUrl.trim() && projectUrl.trim() !== '#');
+}
+
+function renderProjectModal(project) {
+    const title = document.getElementById('project-modal-title');
+    const image = document.getElementById('project-modal-image');
+    const description = document.getElementById('project-modal-description');
+    const tags = document.getElementById('project-modal-tags');
+    const icon = document.getElementById('project-modal-icon');
+    const liveLink = document.getElementById('project-modal-live-link');
+
+    if (!title || !image || !description || !tags || !icon || !liveLink || !project) {
+        return;
+    }
+
+    title.textContent = project.title || 'Project details';
+    image.src = project.image_url || '';
+    image.alt = project.image_alt || project.title || 'Project preview';
+    description.textContent = project.description || 'More details coming soon.';
+    icon.className = project.icon_class || 'fas fa-code';
+
+    tags.innerHTML = (project.tags || [])
+        .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
+        .join('');
+
+    if (hasUsableProjectUrl(project.project_url)) {
+        liveLink.href = project.project_url;
+        liveLink.removeAttribute('aria-disabled');
+        liveLink.removeAttribute('tabindex');
+        liveLink.classList.remove('is-disabled');
+    } else {
+        liveLink.removeAttribute('href');
+        liveLink.setAttribute('aria-disabled', 'true');
+        liveLink.setAttribute('tabindex', '-1');
+        liveLink.classList.add('is-disabled');
+    }
+}
+
+function openProjectModal(project) {
+    const modal = document.getElementById('project-modal');
+    if (!modal || !project) {
+        return;
+    }
+
+    renderProjectModal(project);
+    modal.style.display = 'block';
+    updateBodyScrollLock();
+}
+
+function closeProjectModal() {
+    const modal = document.getElementById('project-modal');
+    if (modal) {
+        modal.style.display = 'none';
+        updateBodyScrollLock();
+    }
+}
+
 function renderFeaturedProjects(projects = []) {
     const grid = document.getElementById('featured-projects-grid');
     if (!grid) return;
+
+    featuredProjectsCache = Array.isArray(projects) ? projects : [];
 
     if (!projects.length) {
         grid.innerHTML = `
@@ -74,11 +137,6 @@ function renderFeaturedProjects(projects = []) {
             .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
             .join('');
 
-        const href = project.project_url || '#';
-        const targetAttrs = href !== '#'
-            ? ' target="_blank" rel="noopener noreferrer"'
-            : '';
-
         return `
             <div class="project-card" data-project="${index + 1}">
                 <div class="project-card-inner">
@@ -95,10 +153,10 @@ function renderFeaturedProjects(projects = []) {
                         </div>
                         <p class="project-card-description">${escapeHtml(project.description)}</p>
                         <div class="project-card-tags">${tagsMarkup}</div>
-                        <a href="${escapeHtml(href)}" class="project-link"${targetAttrs}>
+                        <button class="project-link project-details-trigger" type="button" data-project-index="${index}">
                             <span>View Project</span>
                             <i class="fas fa-arrow-right"></i>
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -487,10 +545,25 @@ document.addEventListener('DOMContentLoaded', function() {
 function updateBodyScrollLock() {
     const contactModal = document.getElementById('contact-modal');
     const productsModal = document.getElementById('products-modal');
+    const projectModal = document.getElementById('project-modal');
     const isContactOpen = contactModal && contactModal.style.display === 'block';
     const isProductsOpen = productsModal && productsModal.style.display === 'block';
+    const isProjectOpen = projectModal && projectModal.style.display === 'block';
+    const shouldLock = Boolean(isContactOpen || isProductsOpen || isProjectOpen);
+    const wasLocked = document.body.classList.contains('modal-open');
 
-    document.body.classList.toggle('modal-open', Boolean(isContactOpen || isProductsOpen));
+    if (shouldLock && !wasLocked) {
+        lockedScrollY = window.scrollY || window.pageYOffset || 0;
+        document.body.style.top = `-${lockedScrollY}px`;
+    }
+
+    document.body.classList.toggle('modal-open', shouldLock);
+    document.documentElement.classList.toggle('modal-open', shouldLock);
+
+    if (!shouldLock && wasLocked) {
+        document.body.style.top = '';
+        window.scrollTo(0, lockedScrollY);
+    }
 }
 
 function openContactModal() {
@@ -547,6 +620,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const contactModal = document.getElementById('contact-modal');
     const productsModal = document.getElementById('products-modal');
     const productsModalClose = document.querySelector('.products-modal-close');
+    const projectModal = document.getElementById('project-modal');
+    const projectModalClose = document.querySelector('.project-modal-close');
+    const projectModalContactBtn = document.querySelector('.project-modal-contact-btn');
     const productCategoryTabs = document.querySelectorAll('.products-category-tab');
 
     function closeMobileMenu() {
@@ -626,6 +702,19 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    if (projectModalClose) {
+        projectModalClose.addEventListener('click', function() {
+            closeProjectModal();
+        });
+    }
+
+    if (projectModalContactBtn) {
+        projectModalContactBtn.addEventListener('click', function() {
+            closeProjectModal();
+            openContactModal();
+        });
+    }
+
 
     // Close modal when clicking outside the modal content
     if (contactModal) {
@@ -636,8 +725,30 @@ document.addEventListener('DOMContentLoaded', function() {
             if (event.target === productsModal) {
                 closeProductsModal();
             }
+            if (event.target === projectModal) {
+                closeProjectModal();
+            }
         });
     }
+
+    document.addEventListener('click', function(e) {
+        const projectTrigger = e.target.closest('.project-details-trigger');
+        if (!projectTrigger) return;
+
+        const projectIndex = Number(projectTrigger.dataset.projectIndex);
+        const project = featuredProjectsCache[projectIndex];
+        if (!project) return;
+
+        e.preventDefault();
+        openProjectModal(project);
+    });
+
+    document.addEventListener('click', function(e) {
+        const liveProjectLink = e.target.closest('#project-modal-live-link[aria-disabled="true"]');
+        if (!liveProjectLink) return;
+
+        e.preventDefault();
+    });
 
     document.addEventListener('click', function(e) {
         const productDemoLink = e.target.closest('.product-demo-link');
@@ -701,6 +812,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (event.key === 'Escape') {
             closeProductsModal();
             closeContactModal();
+            closeProjectModal();
         }
     });
     
