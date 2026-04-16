@@ -4050,6 +4050,7 @@ section {
         pointer-events: auto !important;
         margin-left: auto !important;
         margin-right: 0 !important;
+        transform: translateX(-38%);
         width: 42px;
         height: 42px;
         padding: 0 !important;
