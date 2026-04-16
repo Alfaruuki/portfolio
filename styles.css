@@ -4050,7 +4050,7 @@ section {
         pointer-events: auto !important;
         margin-left: auto !important;
         margin-right: 0 !important;
-        transform: translateX(38%);
+        transform: translateX(-38%);
         width: 42px;
         height: 42px;
         padding: 0 !important;
@@ -4175,5 +4175,51 @@ section {
     .nav-button {
         padding: 0.85rem 0.95rem;
         font-size: 0.98rem;
+    }
+}
+
+/* Production-style mobile-fit safety layer */
+@media (max-width: 1023px) {
+    img,
+    video,
+    canvas,
+    svg,
+    iframe {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .container,
+    .navbar-container {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    }
+
+    .project-card-title,
+    .projects-title,
+    .projects-description,
+    .section-title,
+    .section-subtitle,
+    .hero-title,
+    .hero-roles,
+    .hero-description,
+    .nav-button,
+    .btn {
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .contact-modal-content,
+    .products-modal-content,
+    .project-modal-content {
+        box-sizing: border-box;
     }
 }
