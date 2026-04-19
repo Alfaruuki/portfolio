@@ -4,5 +4,14 @@
 			"path": "."
 		}
 	],
-	"settings": {}
+	"settings": {
+		"typescript.tsserver.experimental.enableProjectDiagnostics": false,
+		"javascript.tsserver.experimental.enableProjectDiagnostics": false,
+		"files.watcherExclude": {
+			"**/node_modules/**": true
+		},
+		"search.exclude": {
+			"**/node_modules": true
+		}
+	}
 }

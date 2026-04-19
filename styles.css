@@ -416,6 +416,24 @@ body::before::after {
     box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
 }
 
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.28);
+    text-decoration: none;
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(18, 140, 126, 0.32);
+    color: white;
+}
+
+.btn-whatsapp i {
+    font-size: 1.1rem;
+}
+
 .social-links {
     display: flex;
     justify-content: center;
@@ -1934,6 +1952,16 @@ section {
     color: white;
 }
 
+.about-menu-item-whatsapp {
+    background: rgba(37, 211, 102, 0.12);
+    border-color: rgba(37, 211, 102, 0.28);
+}
+
+.about-menu-item-whatsapp:hover {
+    background: rgba(37, 211, 102, 0.18);
+    border-color: rgba(37, 211, 102, 0.42);
+}
+
 .about-menu-item i {
     font-size: 1.2rem;
     color: var(--primary);
@@ -2554,6 +2582,25 @@ section {
 .contact-modal-header {
     margin-bottom: 2rem;
     text-align: center;
+}
+
+.contact-modal-alt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    margin: 0 0 1.8rem;
+    text-align: center;
+}
+
+.contact-modal-alt p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.98rem;
+}
+
+.contact-whatsapp-link {
+    min-width: min(100%, 280px);
+    justify-content: center;
 }
 
 .contact-modal-header h2 {
@@ -3991,6 +4038,10 @@ section {
 
         .contact-modal-header h2 {
             font-size: 1.3rem;
+        }
+
+        .contact-modal-alt p {
+            font-size: 0.9rem;
         }
 
         .contact-modal-underline {
