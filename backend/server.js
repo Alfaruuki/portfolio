@@ -66,6 +66,11 @@ const FRONTEND_ORIGINS = (process.env.FRONTEND_ORIGINS || '')
   .filter(Boolean);
 
 function isAllowedOrigin(origin = '') {
+
+  // Debug log for CORS troubleshooting
+  console.log('[CORS DEBUG] Incoming origin:', origin);
+  console.log('[CORS DEBUG] FRONTEND_ORIGINS:', FRONTEND_ORIGINS);
+
   if (!origin) return true;
 
   if (FRONTEND_ORIGINS.includes(origin)) {
