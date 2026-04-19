@@ -1771,6 +1771,16 @@ section {
     position: relative;
 }
 
+.about-page #about .container {
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 768px) {
+    .about-page #about .container {
+        margin-top: 1.75rem;
+    }
+}
+
 .about-with-background {
     position: relative;
     overflow: hidden;
