@@ -4355,9 +4355,9 @@ section {
         opacity: 1 !important;
         visibility: visible !important;
         pointer-events: auto !important;
-        margin-left: auto !important;
+        margin-left: 0 !important;
         margin-right: 0 !important;
-        transform: translateX(-38%);
+        transform: none;
         width: 42px;
         height: 42px;
         padding: 0 !important;
