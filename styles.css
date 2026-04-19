@@ -23,6 +23,21 @@
     --error: #ef4444;
 }
 
+.fit-wrapper {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .fit-wrapper {
+        width: min(100%, 100dvw);
+        padding-left: max(0.75rem, env(safe-area-inset-left));
+        padding-right: max(0.75rem, env(safe-area-inset-right));
+        overflow-x: clip;
+    }
+}
+
 html {
     scroll-behavior: smooth;
     height: 100%;
@@ -4054,7 +4069,8 @@ section {
         width: 42px;
         height: 42px;
         padding: 0 !important;
-        background: linear-gradient(135deg, #7c3aed, #6d28d9) !important;
+        background: linear-gradient(135deg, #7c3aed, #6d28d9) !important
+        ;
         border: 1px solid rgba(168, 85, 247, 0.9) !important;
         box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
         z-index: 1202;
