@@ -18,6 +18,23 @@ document.addEventListener('DOMContentLoaded', function() {
         direction: 'left-to-right',
         alignment: 'center'
     });
+
+    // Stagger role word animations
+    const roleWords = document.querySelectorAll('.role-word');
+    roleWords.forEach((word, idx) => {
+        word.style.animationDelay = `${0.3 + idx * 0.1}s`;
+    });
+
+    // Rotate role highlights with smooth cycling
+    const roleHighlights = document.querySelectorAll('.role-highlight');
+    if (roleHighlights.length > 0) {
+        const cycleRoles = () => {
+            roleHighlights.forEach((role, idx) => {
+                role.style.animationDelay = `${1.2 + idx * 1.2}s`;
+            });
+        };
+        cycleRoles();
+    }
 });
 
 // Initialize Data Grid Hero
