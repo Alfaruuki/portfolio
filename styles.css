@@ -1772,12 +1772,12 @@ section {
 }
 
 .about-page #about .container {
-    margin-top: 1.6rem;
+    margin-top: 1.8rem;
 }
 
 @media (max-width: 768px) {
     .about-page #about .container {
-        margin-top: 2.2rem;
+        margin-top: 2.4rem;
     }
 }
 
