@@ -749,15 +749,27 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     document.addEventListener('click', function(e) {
+        // Handle explicit "View Project" button clicks
         const projectTrigger = e.target.closest('.project-details-trigger');
-        if (!projectTrigger) return;
+        if (projectTrigger) {
+            const projectIndex = Number(projectTrigger.dataset.projectIndex);
+            const project = featuredProjectsCache[projectIndex];
+            if (!project) return;
 
-        const projectIndex = Number(projectTrigger.dataset.projectIndex);
-        const project = featuredProjectsCache[projectIndex];
-        if (!project) return;
+            e.preventDefault();
+            openProjectModal(project);
+            return;
+        }
 
-        e.preventDefault();
-        openProjectModal(project);
+        // Handle clicks on the entire project card (but not on the button)
+        const projectCard = e.target.closest('.project-card:not(.product-catalog-card)');
+        if (!projectCard || e.target.closest('.project-details-trigger')) return;
+
+        const cardProjectIndex = Number(projectCard.dataset.project) - 1;
+        const cardProject = featuredProjectsCache[cardProjectIndex];
+        if (!cardProject) return;
+
+        openProjectModal(cardProject);
     });
 
     document.addEventListener('click', function(e) {
