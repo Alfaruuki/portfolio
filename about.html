@@ -54,8 +54,17 @@
             <div class="about-wrapper">
                 <div class="about-left">
                     <h2 id="about-headline">About</h2>
-                    <div class="about-text" id="about-text-content">
-                        <p>I'm Faruk Adewale Yekeen, a Data Analyst & Full-Stack Developer with a passion for creating data-driven solutions that solve real business problems. My expertise combines analytics insights with modern development practices.</p>
+                    <div class="about-intro-row">
+                        <div class="about-text about-text-intro" id="about-text-intro">
+                            <p>I'm Faruk Adewale Yekeen, a Data Analyst & Full-Stack Developer with a passion for creating data-driven solutions that solve real business problems. My expertise combines analytics insights with modern development practices.</p>
+                        </div>
+
+                        <div class="about-image about-image-mobile">
+                            <img id="about-profile-image-mobile" src="assets/founder.jpeg" alt="Faruk A Yekeen">
+                        </div>
+                    </div>
+
+                    <div class="about-text about-text-rest" id="about-text-content">
                         <p>I specialize in three core areas: data analysis and visualization, web development, and artificial intelligence solutions. Whether it's building scalable web applications, analyzing complex datasets, or implementing AI-powered features, I bring a holistic approach to every project.</p>
                         <p>My journey started in data analysis, where I learned to extract insights from raw data. I've since expanded into full-stack development and AI integration, helping startups and established companies automate processes, make smarter decisions, and scale their operations.</p>
                         <p>I believe in continuous learning and staying at the forefront of technology. Every project is an opportunity to deliver not just code, but business value. Let's work together to turn your ideas into impactful solutions.</p>
@@ -70,7 +79,7 @@
                         </a>
                     </div>
                     
-                    <div class="about-image">
+                    <div class="about-image about-image-desktop">
                         <img id="about-profile-image" src="assets/founder.jpeg" alt="Faruk A Yekeen">
                     </div>
                 </div>
@@ -214,7 +223,7 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p>&copy; 2026. Faruk Adewale Yekeen. All rights reserved.</p>
+            <p>&copy; 2026. All rights reserved.</p>
             <div class="footer-links">
                 <a href="privacy.html">Privacy</a>
                 <a href="terms.html">Terms</a>
@@ -242,23 +251,35 @@
 
             if (about) {
                 const headlineEl = document.getElementById('about-headline');
+                const introTextEl = document.getElementById('about-text-intro');
                 const textEl = document.getElementById('about-text-content');
-                const imageEl = document.getElementById('about-profile-image');
+                const imageEls = document.querySelectorAll('#about-profile-image, #about-profile-image-mobile');
 
                 if (headlineEl) {
                     headlineEl.textContent = about.headline || 'About';
                 }
 
-                if (textEl && Array.isArray(about.paragraphs) && about.paragraphs.length) {
-                    textEl.innerHTML = about.paragraphs
-                        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
-                        .join('');
+                if (Array.isArray(about.paragraphs) && about.paragraphs.length) {
+                    const [introParagraph, ...remainingParagraphs] = about.paragraphs;
+
+                    if (introTextEl) {
+                        introTextEl.innerHTML = introParagraph
+                            ? `<p>${escapeHtml(introParagraph)}</p>`
+                            : '';
+                    }
+
+                    if (textEl) {
+                        const paragraphsToRender = remainingParagraphs.length ? remainingParagraphs : (introParagraph ? [introParagraph] : []);
+                        textEl.innerHTML = paragraphsToRender
+                            .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+                            .join('');
+                    }
                 }
 
-                if (imageEl) {
+                imageEls.forEach((imageEl) => {
                     imageEl.src = about.profile_image_url || imageEl.src;
                     imageEl.alt = about.profile_image_alt || imageEl.alt;
-                }
+                });
             }
 
             const timelineEl = document.getElementById('work-history-timeline');
