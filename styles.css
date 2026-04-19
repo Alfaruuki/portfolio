@@ -117,12 +117,11 @@ body::before::after {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1rem 1rem;
+    padding: 1rem 2rem;
     width: 100%;
-    max-width: 100%;
-    margin: 0;
+    max-width: 1200px;
+    margin: 0 auto;
     box-sizing: border-box;
-    overflow: hidden;
 }
 
 .navbar-logo {
@@ -243,8 +242,8 @@ body::before::after {
     z-index: 1001;
     padding: 0;
     border-radius: 6px;
-    margin-left: 0;
-    margin-right: 0;
+    margin-left: -5px;
+    margin-right: 0px;
     flex-shrink: 0;
 }
 
