@@ -2390,8 +2390,8 @@ section {
     border: 1px solid rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
-    width: min(100%, 680px);
-    max-width: 680px;
+    width: min(100%, 620px);
+    max-width: 620px;
     min-height: 340px;
     height: 340px;
     box-sizing: border-box;
