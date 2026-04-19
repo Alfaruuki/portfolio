@@ -589,11 +589,13 @@ async function uploadImageBuffer(fileBuffer, mimetype, folder = 'portfolio') {
     Boolean(process.env.CLOUDINARY_API_KEY) &&
     Boolean(process.env.CLOUDINARY_API_SECRET);
 
+  const dataUri = `data:${mimetype};base64,${fileBuffer.toString('base64')}`;
+
   if (!hasCloudinary) {
-    throw new Error('Cloudinary is not configured. Set CLOUDINARY_CLOUD_NAME/API_KEY/API_SECRET.');
+    console.warn('Cloudinary not configured. Falling back to data URI image storage.');
+    return dataUri;
   }
 
-  const dataUri = `data:${mimetype};base64,${fileBuffer.toString('base64')}`;
   const result = await cloudinary.uploader.upload(dataUri, {
     folder: process.env.CLOUDINARY_FOLDER || folder,
     resource_type: 'image',
