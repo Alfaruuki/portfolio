@@ -4,6 +4,25 @@
  */
 
 class AnimatedShaderBackground {
+    static shouldDisableShader() {
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isMobileViewport = window.matchMedia('(max-width: 768px)').matches;
+        const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
+        const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        const saveDataEnabled = Boolean(connection && connection.saveData);
+        const slowConnection = Boolean(connection && /(^|\b)(slow-2g|2g|3g)(\b|$)/i.test(connection.effectiveType || ''));
+        const lowMemoryDevice = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 4;
+        const lowCpuDevice = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 4;
+
+        return prefersReducedMotion
+            || isMobileViewport
+            || isCoarsePointer
+            || saveDataEnabled
+            || slowConnection
+            || lowMemoryDevice
+            || lowCpuDevice;
+    }
+
     constructor(containerSelector = '#grid-container') {
         this.container = document.querySelector(containerSelector);
         if (!this.container) {
@@ -22,13 +41,18 @@ class AnimatedShaderBackground {
     }
 
     init() {
+        if (AnimatedShaderBackground.shouldDisableShader() || typeof THREE === 'undefined') {
+            this.container.classList.add('shader-fallback');
+            return;
+        }
+
         // Setup Three.js scene
         this.scene = new THREE.Scene();
         this.camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
         this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
         this.renderer.setSize(this.container.clientWidth, this.container.clientHeight);
-        this.renderer.setPixelRatio(window.devicePixelRatio);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         this.renderer.setClearColor(0x0a0e27, 1);
 
         // Remove existing grid background if present
