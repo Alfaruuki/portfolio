@@ -56,6 +56,14 @@ body {
     overflow-x: hidden;
     position: relative;
 }
+
+@media (max-width: 768px) {
+    body::before {
+        clip-path: inset(0 0 calc(100% - 15rem) 0) !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+    }
+}
 body.modal-open {
     overflow: hidden;
     position: fixed;
@@ -103,6 +111,8 @@ body::before::after {
     padding: 0;
     width: 100%;
     transition: transform 0.3s ease-in-out;
+    box-sizing: border-box;
+    overflow-x: hidden;
 }
 
 .navbar-scroll-aware {
