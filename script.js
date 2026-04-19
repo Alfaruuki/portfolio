@@ -1,3 +1,12 @@
+// Utility to truncate text to a max length, cutting at the last space for better UX
+function truncateText(text, maxLength) {
+    if (!text) return '';
+    if (text.length <= maxLength) return text;
+    const truncated = text.slice(0, maxLength);
+    const lastSpace = truncated.lastIndexOf(' ');
+    return truncated.slice(0, lastSpace > 40 ? lastSpace : maxLength) + '...';
+}
+
 // Initialize Vapor Text Effect
 document.addEventListener('DOMContentLoaded', function() {
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
@@ -91,9 +100,11 @@ function renderProjectModal(project) {
     description.textContent = project.description || 'More details coming soon.';
     icon.className = project.icon_class || 'fas fa-code';
 
-    tags.innerHTML = (project.tags || [])
+    // Render all tags in the modal, not just the first 3
+    const allTagsMarkup = (project.tags || [])
         .map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`)
         .join('');
+    tags.innerHTML = allTagsMarkup;
 
     if (hasUsableProjectUrl(project.project_url)) {
         liveLink.href = project.project_url;
@@ -106,6 +117,14 @@ function renderProjectModal(project) {
         liveLink.setAttribute('tabindex', '-1');
         liveLink.classList.add('is-disabled');
     }
+
+    // Ensure clicking the live project link always opens in a new tab
+    liveLink.addEventListener('click', function(e) {
+        if (hasUsableProjectUrl(project.project_url)) {
+            window.open(project.project_url, '_blank', 'noopener');
+            e.preventDefault();
+        }
+    });
 }
 
 function openProjectModal(project) {
@@ -168,7 +187,7 @@ function renderFeaturedProjects(projects = []) {
                                 <i class="${escapeHtml(project.icon_class)}"></i>
                             </div>
                         </div>
-                        <p class="project-card-description">${escapeHtml(project.description)}</p>
+                        <p class="project-card-description">${escapeHtml(truncateText(project.description, 90))}</p>
                         <div class="project-card-tags">${tagsMarkup}</div>
                         <button class="project-link project-details-trigger" type="button" data-project-index="${index}">
                             <span>View Project</span>
