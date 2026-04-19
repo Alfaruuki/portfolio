@@ -2235,7 +2235,7 @@ section {
 
 /* Testimonials Section */
 .testimonials {
-    padding: 6rem 2rem;
+    padding: 6rem 2rem 2.25rem;
     background: rgba(124, 58, 237, 0.03);
     position: relative;
     overflow: visible;
@@ -2246,7 +2246,7 @@ section {
 }
 
 .testimonials .section-subtitle {
-    margin-bottom: -6.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .testimonial__inner {
@@ -2254,64 +2254,128 @@ section {
     margin: 0 auto;
     display: block;
     position: relative;
-    padding: 2rem 0;
+    padding: 1.4rem 0 0.4rem;
     width: 100%;
 }
 
 .testimonial-slider {
     display: block;
     position: relative;
-    width: 100%;
-    height: 550px;
-    overflow: visible;
-    margin: 2rem auto;
+    width: min(100%, 760px);
+    min-height: 420px;
+    height: auto;
+    overflow: hidden;
+    margin: 2.25rem auto 0.6rem;
+    touch-action: pan-y;
+}
+
+.testimonials-controls {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(100%, 860px);
+    transform: translate(-50%, -50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.testimonials-nav-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(124, 58, 237, 0.45);
+    background: rgba(124, 58, 237, 0.18);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    pointer-events: auto;
+}
+
+.testimonials-nav-btn:hover {
+    background: rgba(124, 58, 237, 0.32);
+    transform: translateY(-1px);
+}
+
+.testimonials-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .testimonials-controls {
+        width: min(100%, 92vw);
+    }
+
+    .testimonials-nav-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .testimonial-slider {
+        min-height: 390px;
+    }
+
+    .testimonial_box-top {
+        min-height: 312px;
+        height: 312px;
+    }
 }
 
 .testimonial-slide {
     padding: 0;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
+    align-items: center;
     position: absolute;
-    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-    bottom: 0;
-    left: 50%;
+    inset: 0;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    opacity: 0;
+    transform: translateX(24px);
+    pointer-events: none;
 }
 
 .testimonial-slide.is-hidden {
     opacity: 0;
-    visibility: hidden;
     pointer-events: none;
-    transform: translateX(-50%) scale(0.65);
+    transform: translateX(24px);
     z-index: 0;
 }
 
 .testimonial-slide.left-slide {
-    transform: translateX(calc(-50% - 300px)) scale(0.75);
-    opacity: 1;
-    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .testimonial-slide.middle-slide {
-    transform: translateX(-50%) scale(1.15);
+    transform: translateX(0);
     opacity: 1;
+    pointer-events: auto;
     z-index: 10;
 }
 
 .testimonial-slide.right-slide {
-    transform: translateX(calc(-50% + 300px)) scale(0.75);
-    opacity: 1;
-    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 0;
 }
 
 .testimonial_box {
     width: 100%;
     display: flex;
+    justify-content: center;
 }
 
 .testimonial_box-inner {
     width: 100%;
     display: flex;
+    justify-content: center;
 }
 
 .testimonial_box-top {
@@ -2326,8 +2390,13 @@ section {
     border: 1px solid rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(10px);
     transition: all 0.3s ease;
-    width: 280px;
-    min-height: 300px;
+    width: min(100%, 680px);
+    max-width: 680px;
+    min-height: 340px;
+    height: 340px;
+    box-sizing: border-box;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .testimonial_box-top:hover {
@@ -2346,6 +2415,9 @@ section {
 
 .testimonial_box-text {
     padding: 1rem 0;
+    min-height: 124px;
+    display: flex;
+    align-items: center;
 }
 
 .testimonial_box-text p {
@@ -2353,6 +2425,11 @@ section {
     font-size: 15px;
     line-height: 24px;
     margin: 0;
+    display: -webkit-box;
+    line-clamp: 5;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .testimonial_box-img {
@@ -2370,6 +2447,7 @@ section {
 
 .testimonial_box-name {
     padding-top: 10px;
+    min-height: 38px;
 }
 
 .testimonial_box-name h4 {

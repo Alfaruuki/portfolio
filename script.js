@@ -442,40 +442,125 @@ document.addEventListener('DOMContentLoaded', loadTestimonials);
 let testimonialRotationTimer = null;
 
 function initTestimonialsSlider() {
+    const slider = document.getElementById('testimonials-slider');
+    const prevBtn = document.getElementById('testimonials-prev');
+    const nextBtn = document.getElementById('testimonials-next');
     const testimonialSlides = document.querySelectorAll('.testimonial-slide:not(.testimonial-slide-loading)');
-    if (testimonialRotationTimer) {
-        clearInterval(testimonialRotationTimer);
-        testimonialRotationTimer = null;
-    }
+    if (!slider) return;
 
     if (!testimonialSlides.length) return;
 
     let currentTestimonialIndex = 0;
     const totalTestimonials = testimonialSlides.length;
 
+    function clearAutoRotate() {
+        if (testimonialRotationTimer) {
+            clearInterval(testimonialRotationTimer);
+            testimonialRotationTimer = null;
+        }
+    }
+
+    function startAutoRotate() {
+        if (totalTestimonials < 2) return;
+        clearAutoRotate();
+        testimonialRotationTimer = setInterval(() => {
+            currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
+            updateTestimonialPositions();
+        }, 7000);
+    }
+
+    clearAutoRotate();
+
     function updateTestimonialPositions() {
         testimonialSlides.forEach((slide, index) => {
             slide.classList.remove('left-slide', 'middle-slide', 'right-slide', 'is-hidden');
 
-            const position = (index - currentTestimonialIndex + totalTestimonials) % totalTestimonials;
-            if (position === 0) {
+            if (index === currentTestimonialIndex) {
                 slide.classList.add('middle-slide');
-            } else if (position === totalTestimonials - 1) {
-                slide.classList.add('left-slide');
-            } else if (position === 1) {
-                slide.classList.add('right-slide');
+                slide.setAttribute('aria-hidden', 'false');
             } else {
                 slide.classList.add('is-hidden');
+                slide.setAttribute('aria-hidden', 'true');
             }
         });
     }
 
     updateTestimonialPositions();
 
-    testimonialRotationTimer = setInterval(() => {
+    if (totalTestimonials < 2) {
+        if (prevBtn) prevBtn.disabled = true;
+        if (nextBtn) nextBtn.disabled = true;
+        return;
+    }
+
+    if (prevBtn) prevBtn.disabled = false;
+    if (nextBtn) nextBtn.disabled = false;
+
+    function goToNextTestimonial() {
         currentTestimonialIndex = (currentTestimonialIndex + 1) % totalTestimonials;
         updateTestimonialPositions();
-    }, 15000);
+    }
+
+    function goToPrevTestimonial() {
+        currentTestimonialIndex = (currentTestimonialIndex - 1 + totalTestimonials) % totalTestimonials;
+        updateTestimonialPositions();
+    }
+
+    let touchStartX = 0;
+    const swipeThreshold = 45;
+
+    if (slider._testimonialTouchStartHandler) {
+        slider.removeEventListener('touchstart', slider._testimonialTouchStartHandler);
+    }
+    if (slider._testimonialTouchEndHandler) {
+        slider.removeEventListener('touchend', slider._testimonialTouchEndHandler);
+    }
+
+    slider._testimonialTouchStartHandler = (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+    };
+
+    slider._testimonialTouchEndHandler = (event) => {
+        const touchEndX = event.changedTouches[0].clientX;
+        const deltaX = touchEndX - touchStartX;
+
+        if (Math.abs(deltaX) < swipeThreshold) return;
+
+        if (deltaX < 0) {
+            goToNextTestimonial();
+        } else {
+            goToPrevTestimonial();
+        }
+
+        startAutoRotate();
+    };
+
+    slider.addEventListener('touchstart', slider._testimonialTouchStartHandler, { passive: true });
+    slider.addEventListener('touchend', slider._testimonialTouchEndHandler, { passive: true });
+
+    if (prevBtn) {
+        if (prevBtn._testimonialClickHandler) {
+            prevBtn.removeEventListener('click', prevBtn._testimonialClickHandler);
+        }
+        prevBtn._testimonialClickHandler = () => {
+            goToPrevTestimonial();
+            startAutoRotate();
+        };
+        prevBtn.addEventListener('click', prevBtn._testimonialClickHandler);
+    }
+
+    if (nextBtn) {
+        if (nextBtn._testimonialClickHandler) {
+            nextBtn.removeEventListener('click', nextBtn._testimonialClickHandler);
+        }
+        nextBtn._testimonialClickHandler = () => {
+            goToNextTestimonial();
+            startAutoRotate();
+        };
+        nextBtn.addEventListener('click', nextBtn._testimonialClickHandler);
+    }
+
+    startAutoRotate();
 }
 
 document.addEventListener('DOMContentLoaded', initTestimonialsSlider);
