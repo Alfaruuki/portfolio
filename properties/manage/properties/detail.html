@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <title>Property Details | Property Management</title>
+  <link rel="stylesheet" href="../../manage.css" />
+  <script defer src="../../manage.js"></script>
+</head>
+<body data-page="property-detail">
+  <div class="manage-shell">
+    <aside class="sidebar open">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-text"><span class="brand-name">Alfaruuki</span><span class="brand-subtitle">Property Ops</span></div>
+      </div>
+      <div class="nav-section">
+        <div class="nav-label">Overview</div>
+        <nav class="nav-list">
+          <a class="nav-item" href="../dashboard.html"><i class="fa-solid fa-gauge"></i>Dashboard</a>
+          <a class="nav-item active" href="index.html"><i class="fa-solid fa-building"></i>Properties</a>
+          <a class="nav-item" href="../units/index.html"><i class="fa-solid fa-door-open"></i>Units</a>
+          <a class="nav-item" href="../tenants/index.html"><i class="fa-solid fa-user-group"></i>Tenants</a>
+        </nav>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search property" /></div></div>
+        <div class="topbar-right"><button class="icon-button" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button><div class="user-chip"><div class="avatar">AF</div><div><div style="font-weight:700; font-size:0.84rem;">Alfaruuki</div><div style="font-size:0.72rem;color:var(--muted);">Portfolio admin</div></div></div></div>
+      </header>
+
+      <div class="page-content">
+        <div class="page-header">
+          <div>
+            <h1 id="property-name">Property</h1>
+            <div class="breadcrumbs"><span>Properties</span><span>/</span><span>Overview</span></div>
+          </div>
+          <div class="page-actions">
+            <button class="ghost-btn">Edit</button>
+            <button class="primary-btn">Add unit</button>
+          </div>
+        </div>
+
+        <div class="hero-strip">
+          <div>
+            <h2 id="property-type">Apartment Complex</h2>
+            <p id="property-city">Lagos, Nigeria</p>
+          </div>
+          <span class="badge success" id="property-status">Active</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="overview-box"><h4>Address</h4><p class="value" id="property-address">-</p></div>
+          <div class="overview-box"><h4>Units</h4><p class="value" id="property-units-count">0</p></div>
+          <div class="overview-box"><h4>Occupied</h4><p class="value" id="property-occupied">0</p></div>
+          <div class="overview-box"><h4>Estimated value</h4><p class="value" id="property-estimated-value">₦0</p></div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="panel">
+            <div class="panel-header"><h3>Property overview</h3><span class="mini-tag">Finance</span></div>
+            <p style="color: var(--muted); line-height: 1.8;" id="property-overview">-</p>
+            <div class="metric-row">
+              <div class="metric-box"><span class="label">Rental income</span><span class="value" id="property-rental-income">₦0</span></div>
+              <div class="metric-box"><span class="label">Occupancy</span><span class="value">83%</span></div>
+              <div class="metric-box"><span class="label">Expenses</span><span class="value">₦1.8M</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Activity</h3><span class="mini-tag">Live</span></div>
+            <div class="list">
+              <div class="list-item"><div class="list-main"><strong>Tenant payment received</strong><span class="list-sub">John Smith • Today</span></div><span class="badge success">Paid</span></div>
+              <div class="list-item"><div class="list-main"><strong>Maintenance request closed</strong><span class="list-sub">Unit 2B • 2 days ago</span></div><span class="badge success">Resolved</span></div>
+              <div class="list-item"><div class="list-main"><strong>Expense added</strong><span class="list-sub">Electrical inspection</span></div><span class="badge neutral">Logged</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="table-card">
+            <div class="panel-header" style="padding: 20px 20px 0;"><h3>Units</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Unit</th><th>Type</th><th>Status</th><th>Bedrooms</th><th>Rent</th></tr></thead>
+                <tbody id="detail-units-body"><tr><td colspan="5">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="table-card">
+            <div class="panel-header" style="padding: 20px 20px 0;"><h3>Tenants</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Unit</th><th>Status</th><th>Rent</th></tr></thead>
+                <tbody id="detail-tenants-body"><tr><td colspan="4">Loading…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
