@@ -4,6 +4,8 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import dotenv from 'dotenv';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Resend } from 'resend';
 import multer from 'multer';
 import { v2 as cloudinary } from 'cloudinary';
@@ -45,6 +47,10 @@ import {
 } from './db.js';
 
 dotenv.config();
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
@@ -120,6 +126,16 @@ app.use(
     },
   })
 );
+
+app.use(express.static(PUBLIC_DIR));
+
+app.get(/^\/(?!api\/).*/, (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+
+  return res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
+});
 
 const contactLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -1092,6 +1108,11 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     console.error('Contact submission error:', error);
     return res.status(500).json({ ok: false, error: 'Server error. Please try again.' });
   }
+});
+
+// Fallback to index.html for all non-API requests
+app.get('*', (req, res) => {
+  res.sendFile(path.resolve(PUBLIC_DIR, 'index.html'));
 });
 
 app.use((err, _req, res, _next) => {
