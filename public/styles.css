@@ -57,45 +57,11 @@ body {
     position: relative;
 }
 
-@media (max-width: 768px) {
-    body::before {
-        clip-path: inset(0 0 calc(100% - 15rem) 0) !important;
-        width: 100vw !important;
-        max-width: 100vw !important;
-    }
-}
 body.modal-open {
     overflow: hidden;
     position: fixed;
     left: 0;
     width: 100%;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 1px;
-    background: transparent;
-    box-shadow: 423px 138px #fff, 1734px 1437px #fff, 1476px 1920px #fff, 1789px 540px #fff, 1239px 770px #fff, 1769px 1234px #fff, 1523px 1890px #fff, 1834px 430px #fff, 1456px 1768px #fff, 1789px 1456px #fff, 1234px 543px #fff, 1645px 1890px #fff, 1923px 1234px #fff, 1098px 1567px #fff, 1567px 890px #fff, 1645px 234px #fff, 1834px 1678px #fff, 1456px 645px #fff, 1712px 1534px #fff, 1289px 1923px #fff, 1845px 867px #fff, 1534px 1234px #fff, 1923px 1645px #fff, 1367px 534px #fff, 1612px 1890px #fff, 1734px 756px #fff, 1456px 1456px #fff, 1789px 1834px #fff, 1234px 1234px #fff, 1678px 890px #fff, 1567px 1645px #fff, 1923px 567px #fff, 1345px 1789px #fff, 1834px 1023px #fff, 1456px 1567px #fff, 1712px 234px #fff, 1234px 1678px #fff, 1645px 1345px #fff, 1789px 1567px #fff, 1523px 645px #fff, 1867px 1456px #fff, 1234px 890px #fff, 1567px 1234px #fff, 1923px 1345px #fff, 1098px 1890px #fff, 1678px 1612px #fff, 1456px 234px #fff, 1734px 1678px #fff, 1289px 834px #fff, 1845px 1234px #fff, 1534px 1645px #fff, 1612px 456px #fff, 1367px 1923px #fff, 1789px 834px #fff, 1456px 1345px #fff, 1923px 1012px #fff, 1234px 1567px #fff, 1678px 1456px #fff, 1612px 1234px #fff, 1834px 645px #fff, 1345px 1678px #fff, 1567px 1890px #fff, 1023px 1456px #fff, 1734px 1234px #fff, 1456px 1789px #fff, 1789px 1345px #fff, 1645px 567px #fff, 1234px 1345px #fff, 1867px 1678px #fff, 1512px 834px #fff, 1723px 1567px #fff, 1398px 1234px #fff, 1834px 1456px #fff, 1567px 645px #fff, 1912px 1890px #fff, 1345px 1234px #fff, 1678px 1234px #fff, 1234px 1834px #fff, 1789px 1612px #fff, 1456px 1678px #fff, 1923px 834px #fff, 1098px 1645px #fff, 1734px 1456px #fff, 1612px 1890px #fff, 1523px 1345px #fff, 1645px 1012px #fff, 1834px 1234px #fff, 1289px 1567px #fff, 1456px 890px #fff, 1867px 1345px #fff, 1567px 1678px #fff, 1234px 645px #fff, 1789px 1023px #fff, 1345px 1456px #fff, 1678px 834px #fff, 1723px 1234px #fff, 1912px 1234px #fff, 1456px 1234px #fff;
-    animation: animStarSmall 50s linear infinite;
-    z-index: 0;
-    filter: brightness(2.5) drop-shadow(0 0 8px rgba(255, 255, 255, 1));
-    pointer-events: none;
-    clip-path: inset(0 0 calc(100% - 15rem) 0);
-}
-
-body::before::after {
-    content: "";
-    position: absolute;
-    top: 2000px;
-    width: 1px;
-    height: 1px;
-    background: transparent;
-    box-shadow: 423px 138px #fff, 1734px 1437px #fff, 1476px 1920px #fff, 1789px 540px #fff, 1239px 770px #fff, 1769px 1234px #fff, 1523px 1890px #fff, 1834px 430px #fff, 1456px 1768px #fff, 1789px 1456px #fff, 1234px 543px #fff, 1645px 1890px #fff, 1923px 1234px #fff, 1098px 1567px #fff, 1567px 890px #fff, 1645px 234px #fff, 1834px 1678px #fff, 1456px 645px #fff, 1712px 1534px #fff, 1289px 1923px #fff, 1845px 867px #fff, 1534px 1234px #fff, 1923px 1645px #fff, 1367px 534px #fff, 1612px 1890px #fff, 1734px 756px #fff, 1456px 1456px #fff, 1789px 1834px #fff, 1234px 1234px #fff, 1678px 890px #fff, 1567px 1645px #fff, 1923px 567px #fff, 1345px 1789px #fff, 1834px 1023px #fff, 1456px 1567px #fff, 1712px 234px #fff, 1234px 1678px #fff, 1645px 1345px #fff, 1789px 1567px #fff, 1523px 645px #fff, 1867px 1456px #fff, 1234px 890px #fff, 1567px 1234px #fff, 1923px 1345px #fff, 1098px 1890px #fff, 1678px 1612px #fff, 1456px 234px #fff, 1734px 1678px #fff, 1289px 834px #fff, 1845px 1234px #fff, 1534px 1645px #fff, 1612px 456px #fff, 1367px 1923px #fff, 1789px 834px #fff, 1456px 1345px #fff, 1923px 1012px #fff, 1234px 1567px #fff, 1678px 1456px #fff, 1612px 1234px #fff, 1834px 645px #fff, 1345px 1678px #fff, 1567px 1890px #fff, 1023px 1456px #fff, 1734px 1234px #fff, 1456px 1789px #fff, 1789px 1345px #fff, 1645px 567px #fff, 1234px 1345px #fff, 1867px 1678px #fff, 1512px 834px #fff, 1723px 1567px #fff, 1398px 1234px #fff, 1834px 1456px #fff, 1567px 645px #fff, 1912px 1890px #fff, 1345px 1234px #fff, 1678px 1234px #fff, 1234px 1834px #fff, 1789px 1612px #fff, 1456px 1678px #fff, 1923px 834px #fff, 1098px 1645px #fff, 1734px 1456px #fff, 1612px 1890px #fff, 1523px 1345px #fff, 1645px 1012px #fff, 1834px 1234px #fff, 1289px 1567px #fff, 1456px 890px #fff, 1867px 1345px #fff, 1567px 1678px #fff, 1234px 645px #fff, 1789px 1023px #fff, 1345px 1456px #fff, 1678px 834px #fff, 1723px 1234px #fff, 1912px 1234px #fff, 1456px 1234px #fff;
-    animation: animStarSmall 50s linear infinite;
 }
 
 /* Navigation - New Responsive Navbar */
@@ -150,8 +116,6 @@ body::before::after {
 .navbar-logo:hover {
     transform: scale(1.05);
 }
-
-
 
 .navbar-menu {
     position: fixed;
@@ -334,7 +298,6 @@ body::before::after {
     letter-spacing: -1px;
     text-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
 }
-
 
 .hero-subtitle {
     font-size: 1.5rem;
@@ -3199,16 +3162,6 @@ section {
     }
 }
 
-/* Parallax Stars Animation */
-@keyframes animStarSmall {
-    from {
-        transform: translateY(0px);
-    }
-    to {
-        transform: translateY(-2000px);
-    }
-}
-
 /* Skills Section */
 .skills {
     padding: 6rem 2rem;
@@ -3295,15 +3248,6 @@ section {
 .capability:hover {
     background: rgba(124, 58, 237, 0.3);
     border-color: var(--primary);
-}
-
-@keyframes animStarMedium {
-    from {
-        transform: translateY(0px);
-    }
-    to {
-        transform: translateY(-2000px);
-    }
 }
 
 /* Work History Section */
@@ -3651,15 +3595,6 @@ section {
     to {
         opacity: 1;
         transform: translateY(0);
-    }
-}
-
-@keyframes animStarBig {
-    from {
-        transform: translateY(0px);
-    }
-    to {
-        transform: translateY(-2000px);
     }
 }
 
@@ -4483,11 +4418,6 @@ section {
 }
 
 @media (max-width: 768px) {
-    body::before,
-    body::before::after {
-        display: none;
-        animation: none;
-    }
 
     .hero {
         margin-top: 64px;
