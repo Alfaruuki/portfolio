@@ -22,6 +22,8 @@ import {
   deleteTestimonial,
   getAboutContent,
   getAllClientFeedback,
+  getPropertyPortfolioData,
+  savePropertyPortfolioData,
   getContactLeads,
   getAllWorkHistory,
   getAllProducts,
@@ -1075,6 +1077,44 @@ app.post('/api/admin/upload-image', requireAdminAuth, upload.single('image'), as
   } catch (error) {
     console.error('Admin image upload error:', error);
     return res.status(500).json({ ok: false, error: error.message || 'Image upload failed.' });
+  }
+});
+
+app.get('/api/admin/property-portfolio', requireAdminAuth, async (_req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const data = await getPropertyPortfolioData();
+    return res.status(200).json({ ok: true, data });
+  } catch (error) {
+    console.error('Admin property portfolio fetch error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not load property portfolio.' });
+  }
+});
+
+app.put('/api/admin/property-portfolio', requireAdminAuth, async (req, res) => {
+  try {
+    if (!isDatabaseReady) {
+      return res.status(503).json({ ok: false, error: 'Service is warming up. Please retry in a few seconds.' });
+    }
+
+    const body = req.body?.data || req.body;
+    if (!body || typeof body !== 'object' || !Array.isArray(body.properties)) {
+      return res.status(400).json({ ok: false, error: 'Invalid property portfolio payload.' });
+    }
+
+    const data = await savePropertyPortfolioData({
+      properties: Array.isArray(body.properties) ? body.properties : [],
+      units: Array.isArray(body.units) ? body.units : [],
+      tenants: Array.isArray(body.tenants) ? body.tenants : [],
+      activity: Array.isArray(body.activity) ? body.activity : [],
+    });
+    return res.status(200).json({ ok: true, data });
+  } catch (error) {
+    console.error('Admin property portfolio save error:', error);
+    return res.status(500).json({ ok: false, error: 'Could not save property portfolio.' });
   }
 });
 

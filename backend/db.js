@@ -263,6 +263,91 @@ const defaultWorkHistory = [
   },
 ];
 
+// Personal property-management snapshot (kept server-side; never shipped to the
+// browser as static data). Mirrors the shape used by the properties dashboard.
+const defaultPropertyPortfolio = {
+  properties: [
+    {
+      id: 'prop-001',
+      name: 'Cedar Heights Residences',
+      type: 'Apartment Complex',
+      address: '12 Lekki Phase 1',
+      city: 'Lagos',
+      postalCode: '101233',
+      country: 'Nigeria',
+      description: 'Premium apartment community facing a landscaped courtyard with concierge and rooftop lounge.',
+      unitsTotal: 18,
+      purchaseDate: '2020-03-12',
+      purchasePrice: 320000000,
+      estimatedValue: 480000000,
+      status: 'Active',
+      notes: 'Strong occupancy in premium units. Long-term tenants are in place.'
+    },
+    {
+      id: 'prop-002',
+      name: 'Harbor Point',
+      type: 'Commercial Tower',
+      address: '24 Victoria Island Road',
+      city: 'Lagos',
+      postalCode: '101241',
+      country: 'Nigeria',
+      description: 'Mixed-use commercial tower with offices and retail spaces serving tech and finance tenants.',
+      unitsTotal: 9,
+      purchaseDate: '2018-09-04',
+      purchasePrice: 540000000,
+      estimatedValue: 720000000,
+      status: 'Active',
+      notes: 'Retail occupancy is seasonally variable, but office demand remains stable.'
+    },
+    {
+      id: 'prop-003',
+      name: 'North Ridge Suites',
+      type: 'Townhouses',
+      address: '8 Gwarinpa Crescent',
+      city: 'Abuja',
+      postalCode: '900211',
+      country: 'Nigeria',
+      description: 'High-demand family townhouses with low vacancy and dedicated service spaces.',
+      unitsTotal: 12,
+      purchaseDate: '2021-01-21',
+      purchasePrice: 210000000,
+      estimatedValue: 295000000,
+      status: 'Renovation',
+      notes: 'Roof and plumbing works underway on units 4A-6C.'
+    }
+  ],
+  units: [
+    { id: 'unit-001', propertyId: 'prop-001', number: '2B', floor: '2', type: '2 Bedroom', bedrooms: 2, bathrooms: 2, size: 1200, rent: 175000, status: 'Occupied', tenantId: 'tenant-001' },
+    { id: 'unit-002', propertyId: 'prop-001', number: '1A', floor: '1', type: '1 Bedroom', bedrooms: 1, bathrooms: 1, size: 850, rent: 120000, status: 'Occupied', tenantId: 'tenant-002' },
+    { id: 'unit-003', propertyId: 'prop-001', number: '3C', floor: '3', type: '3 Bedroom', bedrooms: 3, bathrooms: 2, size: 1550, rent: 220000, status: 'Vacant' },
+    { id: 'unit-004', propertyId: 'prop-002', number: '12', floor: '12', type: 'Office Suite', bedrooms: 0, bathrooms: 1, size: 720, rent: 380000, status: 'Occupied', tenantId: 'tenant-003' },
+    { id: 'unit-005', propertyId: 'prop-002', number: '08', floor: '8', type: 'Office Suite', bedrooms: 0, bathrooms: 1, size: 660, rent: 330000, status: 'Vacant' },
+    { id: 'unit-006', propertyId: 'prop-003', number: '4A', floor: '4', type: 'Townhouse', bedrooms: 3, bathrooms: 3, size: 1740, rent: 260000, status: 'Maintenance' }
+  ],
+  tenants: [
+    { id: 'tenant-001', firstName: 'John', lastName: 'Smith', email: 'john.smith@email.com', phone: '+234 801 223 4455', status: 'Active', propertyId: 'prop-001', unitId: 'unit-001', monthlyRent: 175000, leaseEnd: '2027-09-30', balance: 0 },
+    { id: 'tenant-002', firstName: 'Sarah', lastName: 'Ali', email: 'sarah.ali@email.com', phone: '+234 701 778 9011', status: 'Active', propertyId: 'prop-001', unitId: 'unit-002', monthlyRent: 120000, leaseEnd: '2026-12-01', balance: 240000 },
+    { id: 'tenant-003', firstName: 'Musa', lastName: 'Okafor', email: 'musa.okafor@company.com', phone: '+234 815 667 3310', status: 'Active', propertyId: 'prop-002', unitId: 'unit-004', monthlyRent: 380000, leaseEnd: '2027-02-14', balance: 0 }
+  ],
+  activity: [
+    { text: 'John Smith paid ₦175,000', date: 'Today, 9:30 AM', variant: 'success' },
+    { text: 'Expense added for Cedar Heights maintenance', date: 'Today, 8:00 AM', variant: 'neutral' },
+    { text: 'Lease renewed for Sarah Ali', date: 'Yesterday', variant: 'success' },
+    { text: 'Maintenance request completed: Unit 2B water heater', date: '2 days ago', variant: 'warning' }
+  ]
+};
+
+async function seedDefaultPropertyPortfolio() {
+  const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM property_portfolio;');
+  if (rows[0]?.count > 0) return;
+
+  await pool.query(
+    `INSERT INTO property_portfolio (id, data) VALUES (1, $1)
+     ON CONFLICT (id) DO NOTHING`,
+    [JSON.stringify(defaultPropertyPortfolio)]
+  );
+}
+
 async function seedDefaultFeaturedProjects() {
   const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM projects;');
   if (rows[0]?.count > 0) return;
@@ -490,11 +575,20 @@ export async function initDb() {
   await pool.query(`ALTER TABLE client_feedback ADD COLUMN IF NOT EXISTS client_photo_url TEXT;`);
   await pool.query(`ALTER TABLE client_feedback ADD COLUMN IF NOT EXISTS client_photo_alt TEXT;`);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS property_portfolio (
+      id          INTEGER PRIMARY KEY CHECK (id = 1),
+      data        JSONB NOT NULL,
+      updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+  `);
+
   await seedDefaultFeaturedProjects();
   await seedDefaultProducts();
   await seedDefaultTestimonials();
   await seedDefaultAboutContent();
   await seedDefaultWorkHistory();
+  await seedDefaultPropertyPortfolio();
   console.log('Database ready.');
 }
 
@@ -1000,6 +1094,22 @@ export async function updateClientFeedback(id, data) {
 export async function deleteClientFeedback(id) {
   const result = await pool.query('DELETE FROM client_feedback WHERE id = $1 RETURNING id', [id]);
   return result.rows[0] || null;
+}
+
+export async function getPropertyPortfolioData() {
+  const result = await pool.query('SELECT data FROM property_portfolio WHERE id = 1');
+  return result.rows[0]?.data || null;
+}
+
+export async function savePropertyPortfolioData(data) {
+  const result = await pool.query(
+    `INSERT INTO property_portfolio (id, data, updated_at)
+     VALUES (1, $1, NOW())
+     ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()
+     RETURNING data`,
+    [JSON.stringify(data)]
+  );
+  return result.rows[0]?.data || null;
 }
 
 export default pool;

@@ -1,75 +1,18 @@
-const propertyData = [
-  {
-    id: 'prop-001',
-    name: 'Cedar Heights Residences',
-    type: 'Apartment Complex',
-    address: '12 Lekki Phase 1',
-    city: 'Lagos',
-    postalCode: '101233',
-    country: 'Nigeria',
-    description: 'Premium apartment community facing a landscaped courtyard with concierge and rooftop lounge.',
-    unitsTotal: 18,
-    purchaseDate: '2020-03-12',
-    purchasePrice: 320000000,
-    estimatedValue: 480000000,
-    status: 'Active',
-    notes: 'Strong occupancy in premium units. Long-term tenants are in place.'
-  },
-  {
-    id: 'prop-002',
-    name: 'Harbor Point',
-    type: 'Commercial Tower',
-    address: '24 Victoria Island Road',
-    city: 'Lagos',
-    postalCode: '101241',
-    country: 'Nigeria',
-    description: 'Mixed-use commercial tower with offices and retail spaces serving tech and finance tenants.',
-    unitsTotal: 9,
-    purchaseDate: '2018-09-04',
-    purchasePrice: 540000000,
-    estimatedValue: 720000000,
-    status: 'Active',
-    notes: 'Retail occupancy is seasonally variable, but office demand remains stable.'
-  },
-  {
-    id: 'prop-003',
-    name: 'North Ridge Suites',
-    type: 'Townhouses',
-    address: '8 Gwarinpa Crescent',
-    city: 'Abuja',
-    postalCode: '900211',
-    country: 'Nigeria',
-    description: 'High-demand family townhouses with low vacancy and dedicated service spaces.',
-    unitsTotal: 12,
-    purchaseDate: '2021-01-21',
-    purchasePrice: 210000000,
-    estimatedValue: 295000000,
-    status: 'Renovation',
-    notes: 'Roof and plumbing works underway on units 4A-6C.'
-  }
-];
+// Property management dashboard — protected front-end.
+// No personal data lives in this file or in the page HTML. All portfolio data is
+// fetched from the Railway backend API which requires the ADMIN_API_KEY header,
+// mirroring how public/admin.html is secured.
 
-const unitData = [
-  { id: 'unit-001', propertyId: 'prop-001', number: '2B', floor: '2', type: '2 Bedroom', bedrooms: 2, bathrooms: 2, size: 1200, rent: 175000, status: 'Occupied', tenantId: 'tenant-001' },
-  { id: 'unit-002', propertyId: 'prop-001', number: '1A', floor: '1', type: '1 Bedroom', bedrooms: 1, bathrooms: 1, size: 850, rent: 120000, status: 'Occupied', tenantId: 'tenant-002' },
-  { id: 'unit-003', propertyId: 'prop-001', number: '3C', floor: '3', type: '3 Bedroom', bedrooms: 3, bathrooms: 2, size: 1550, rent: 220000, status: 'Vacant' },
-  { id: 'unit-004', propertyId: 'prop-002', number: '12', floor: '12', type: 'Office Suite', bedrooms: 0, bathrooms: 1, size: 720, rent: 380000, status: 'Occupied', tenantId: 'tenant-003' },
-  { id: 'unit-005', propertyId: 'prop-002', number: '08', floor: '8', type: 'Office Suite', bedrooms: 0, bathrooms: 1, size: 660, rent: 330000, status: 'Vacant' },
-  { id: 'unit-006', propertyId: 'prop-003', number: '4A', floor: '4', type: 'Townhouse', bedrooms: 3, bathrooms: 3, size: 1740, rent: 260000, status: 'Maintenance' }
-];
+const PM_API_BASE_URL = (typeof window.PM_API_BASE_URL !== 'undefined' && window.PM_API_BASE_URL)
+  ? window.PM_API_BASE_URL
+  : 'https://portfolio-production-d2eb.up.railway.app';
 
-const tenantData = [
-  { id: 'tenant-001', firstName: 'John', lastName: 'Smith', email: 'john.smith@email.com', phone: '+234 801 223 4455', status: 'Active', propertyId: 'prop-001', unitId: 'unit-001', monthlyRent: 175000, leaseEnd: '2027-09-30', balance: 0 },
-  { id: 'tenant-002', firstName: 'Sarah', lastName: 'Ali', email: 'sarah.ali@email.com', phone: '+234 701 778 9011', status: 'Active', propertyId: 'prop-001', unitId: 'unit-002', monthlyRent: 120000, leaseEnd: '2026-12-01', balance: 240000 },
-  { id: 'tenant-003', firstName: 'Musa', lastName: 'Okafor', email: 'musa.okafor@company.com', phone: '+234 815 667 3310', status: 'Active', propertyId: 'prop-002', unitId: 'unit-004', monthlyRent: 380000, leaseEnd: '2027-02-14', balance: 0 }
-];
+const PM_ADMIN_KEY_STORAGE = 'portfolio_admin_key';
 
-const activityData = [
-  { text: 'John Smith paid ₦175,000', date: 'Today, 9:30 AM', variant: 'success' },
-  { text: 'Expense added for Cedar Heights maintenance', date: 'Today, 8:00 AM', variant: 'neutral' },
-  { text: 'Lease renewed for Sarah Ali', date: 'Yesterday', variant: 'success' },
-  { text: 'Maintenance request completed: Unit 2B water heater', date: '2 days ago', variant: 'warning' }
-];
+let propertyData = [];
+let unitData = [];
+let tenantData = [];
+let activityData = [];
 
 const naira = new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', maximumFractionDigits: 0 });
 
@@ -89,6 +32,63 @@ function getTenantById(id) {
   return tenantData.find((tenant) => tenant.id === id);
 }
 
+function getAdminKey() {
+  return localStorage.getItem(PM_ADMIN_KEY_STORAGE) || '';
+}
+
+function setAdminKey(key) {
+  localStorage.setItem(PM_ADMIN_KEY_STORAGE, key);
+}
+
+function clearAdminKey() {
+  localStorage.removeItem(PM_ADMIN_KEY_STORAGE);
+}
+
+async function fetchPropertyPortfolio(adminKey) {
+  const response = await fetch(`${PM_API_BASE_URL}/api/admin/property-portfolio`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-admin-key': adminKey,
+    },
+  });
+
+  if (response.status === 401 || response.status === 403) {
+    throw new Error('Invalid admin key.');
+  }
+
+  if (!response.ok) {
+    throw new Error('Could not load portfolio data.');
+  }
+
+  const json = await response.json();
+  if (!json?.ok || !json?.data) {
+    throw new Error('Could not load portfolio data.');
+  }
+
+  const data = json.data;
+  propertyData = Array.isArray(data.properties) ? data.properties : [];
+  unitData = Array.isArray(data.units) ? data.units : [];
+  tenantData = Array.isArray(data.tenants) ? data.tenants : [];
+  activityData = Array.isArray(data.activity) ? data.activity : [];
+}
+
+function getPageName() {
+  return (document.body && document.body.dataset && document.body.dataset.page) || '';
+}
+
+function renderCurrentPage() {
+  const page = getPageName();
+
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'properties-list') renderPropertiesList();
+  if (page === 'property-detail') renderPropertyDetail();
+  if (page === 'units-list') renderUnitsList();
+  if (page === 'tenants-list') renderTenantsList();
+  if (page === 'tenant-detail') renderTenantDetail();
+}
+
+
 function renderDashboard() {
   const totalProperties = propertyData.length;
   const totalUnits = unitData.length;
@@ -97,22 +97,27 @@ function renderDashboard() {
   const expectedRent = unitData.reduce((sum, unit) => sum + Number(unit.rent || 0), 0);
   const collectedRent = tenantData.reduce((sum, tenant) => sum + Number(tenant.monthlyRent || 0), 0);
   const outstandingRent = tenantData.reduce((sum, tenant) => sum + Number(tenant.balance || 0), 0);
-  const totalExpenses = 8420000;
+  const totalExpenses = 0;
 
-  document.getElementById('total-properties').textContent = totalProperties;
-  document.getElementById('total-units').textContent = totalUnits;
-  document.getElementById('occupied-units').textContent = occupiedUnits;
-  document.getElementById('vacant-units').textContent = vacantUnits;
-  document.getElementById('expected-rent').textContent = toCurrency(expectedRent);
-  document.getElementById('collected-rent').textContent = toCurrency(collectedRent);
-  document.getElementById('outstanding-rent').textContent = toCurrency(outstandingRent);
-  document.getElementById('total-expenses').textContent = toCurrency(totalExpenses);
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
 
-  const occupancyRate = Math.round((occupiedUnits / totalUnits) * 100);
-  document.getElementById('occupancy-rate').textContent = `${occupancyRate}%`;
-  document.getElementById('occupied-rate-card').textContent = occupiedUnits;
-  document.getElementById('vacant-rate-card').textContent = vacantUnits;
-  document.getElementById('lease-expiring').textContent = '3 leases expiring in 90 days';
+  setText('total-properties', totalProperties);
+  setText('total-units', totalUnits);
+  setText('occupied-units', occupiedUnits);
+  setText('vacant-units', vacantUnits);
+  setText('expected-rent', toCurrency(expectedRent));
+  setText('collected-rent', toCurrency(collectedRent));
+  setText('outstanding-rent', toCurrency(outstandingRent));
+  setText('total-expenses', toCurrency(totalExpenses));
+
+  const occupancyRate = totalUnits ? Math.round((occupiedUnits / totalUnits) * 100) : 0;
+  setText('occupancy-rate', `${occupancyRate}%`);
+  setText('occupied-rate-card', occupiedUnits);
+  setText('vacant-rate-card', vacantUnits);
+  setText('lease-expiring', '—');
 
   const activityList = document.getElementById('recent-activity');
   const activityTimeline = document.getElementById('recent-activity-copy');
@@ -292,14 +297,104 @@ function initSidebarState() {
   toggle.addEventListener('click', () => sidebar.classList.toggle('open'));
 }
 
+let lockShown = false;
+
+function showLockScreen(message) {
+  if (lockShown) {
+    const msgEl = document.getElementById('pm-lock-message');
+    if (msgEl) msgEl.textContent = message || '';
+    return;
+  }
+
+  lockShown = true;
+
+  const overlay = document.createElement('div');
+  overlay.id = 'pm-lock-overlay';
+  overlay.style.cssText = [
+    'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;',
+    'background:linear-gradient(180deg,#07131f 0%,#0c1827 100%);padding:20px;',
+    'font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;',
+  ].join('');
+
+  overlay.innerHTML = `
+    <div style="width:100%;max-width:400px;background:#0d1b2b;border:1px solid rgba(148,163,184,0.18);border-radius:20px;padding:28px;box-shadow:0 18px 40px rgba(5,12,18,0.32);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#6ed8ff,#8b5cf6);color:#07131f;display:grid;place-items:center;font-weight:800;">A</div>
+        <div>
+          <div style="font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#edf5ff;">Alfaruuki</div>
+          <div style="font-size:0.72rem;color:#a4bbd5;">Property Ops · Private</div>
+        </div>
+      </div>
+      <h1 style="margin:0 0 6px;font-size:1.35rem;color:#edf5ff;">Restricted area</h1>
+      <p style="margin:0 0 18px;color:#a4bbd5;font-size:0.9rem;line-height:1.6;">Enter your portfolio admin key to view the dashboard.</p>
+      <label for="pm-lock-key" style="display:block;color:#a4bbd5;font-size:0.8rem;margin-bottom:6px;">Admin key</label>
+      <input id="pm-lock-key" type="password" autocomplete="off" spellcheck="false" placeholder="Enter ADMIN_API_KEY"
+        style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,0.28);background:#102236;color:#edf5ff;font-size:0.95rem;outline:none;box-sizing:border-box;margin-bottom:12px;" />
+      <p id="pm-lock-message" style="margin:0 0 12px;color:#f87171;font-size:0.85rem;min-height:1.1em;">${message || ''}</p>
+      <button id="pm-lock-submit" type="button"
+        style="width:100%;padding:13px;border:0;border-radius:999px;background:linear-gradient(135deg,#6ed8ff,#3db5ff);color:#041721;font-weight:800;font-size:0.95rem;cursor:pointer;">Unlock dashboard</button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  const input = overlay.querySelector('#pm-lock-key');
+  const submit = overlay.querySelector('#pm-lock-submit');
+  const messageEl = overlay.querySelector('#pm-lock-message');
+
+  async function attemptUnlock() {
+    const key = (input.value || '').trim();
+    if (!key) {
+      messageEl.textContent = 'Please enter your admin key.';
+      return;
+    }
+
+    submit.disabled = true;
+    submit.textContent = 'Unlocking…';
+    messageEl.textContent = '';
+
+    try {
+      await fetchPropertyPortfolio(key);
+      setAdminKey(key);
+      hideLockScreen();
+      renderCurrentPage();
+    } catch (error) {
+      messageEl.textContent = error.message || 'Invalid admin key.';
+      submit.disabled = false;
+      submit.textContent = 'Unlock dashboard';
+    }
+  }
+
+  submit.addEventListener('click', attemptUnlock);
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') attemptUnlock();
+  });
+
+  setTimeout(() => input.focus(), 50);
+}
+
+function hideLockScreen() {
+  const overlay = document.getElementById('pm-lock-overlay');
+  if (overlay) overlay.remove();
+  lockShown = false;
+}
+
 window.addEventListener('DOMContentLoaded', () => {
-  const page = document.body.dataset.page;
   initSidebarState();
 
-  if (page === 'dashboard') renderDashboard();
-  if (page === 'properties-list') renderPropertiesList();
-  if (page === 'property-detail') renderPropertyDetail();
-  if (page === 'units-list') renderUnitsList();
-  if (page === 'tenants-list') renderTenantsList();
-  if (page === 'tenant-detail') renderTenantDetail();
+  const storedKey = getAdminKey();
+  if (!storedKey) {
+    showLockScreen();
+    return;
+  }
+
+  fetchPropertyPortfolio(storedKey)
+    .then(() => {
+      hideLockScreen();
+      renderCurrentPage();
+    })
+    .catch((error) => {
+      clearAdminKey();
+      showLockScreen(error.message || 'Invalid or expired admin key.');
+    });
 });

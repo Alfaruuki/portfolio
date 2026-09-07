@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <title>Units | Property Management</title>
+  <title>Tenants | Property Management</title>
   <link rel="stylesheet" href="../../manage.css" />
   <script defer src="../../manage.js"></script>
 </head>
-<body data-page="units-list">
+<body data-page="tenants-list">
   <div class="manage-shell">
     <aside class="sidebar open">
       <div class="brand">
@@ -20,38 +20,38 @@
         <nav class="nav-list">
           <a class="nav-item" href="../dashboard.html"><i class="fa-solid fa-gauge"></i>Dashboard</a>
           <a class="nav-item" href="../properties/index.html"><i class="fa-solid fa-building"></i>Properties</a>
-          <a class="nav-item active" href="index.html"><i class="fa-solid fa-door-open"></i>Units</a>
-          <a class="nav-item" href="../tenants/index.html"><i class="fa-solid fa-user-group"></i>Tenants</a>
+          <a class="nav-item" href="../units/index.html"><i class="fa-solid fa-door-open"></i>Units</a>
+          <a class="nav-item active" href="index.html"><i class="fa-solid fa-user-group"></i>Tenants</a>
         </nav>
       </div>
     </aside>
 
     <main class="main-panel">
       <header class="topbar">
-        <div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search unit" /></div></div>
+        <div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search tenant" /></div></div>
         <div class="topbar-right"><button class="icon-button" aria-label="Notifications"><i class="fa-solid fa-bell"></i><span class="notification-dot"></span></button><div class="user-chip"><div class="avatar">AF</div><div><div style="font-weight:700; font-size:0.84rem;">Alfaruuki</div><div style="font-size:0.72rem;color:var(--muted);">Portfolio admin</div></div></div></div>
       </header>
 
       <div class="page-content">
         <div class="page-header">
           <div>
-            <h1>Units</h1>
-            <div class="breadcrumbs"><span>Properties</span><span>/</span><span>Units</span></div>
+            <h1>Tenants</h1>
+            <div class="breadcrumbs"><span>Properties</span><span>/</span><span>Tenants</span></div>
           </div>
           <div class="page-actions">
             <button class="ghost-btn">Filter</button>
-            <button class="primary-btn">Add unit</button>
+            <a class="primary-btn" href="new.html">Add tenant</a>
           </div>
         </div>
 
         <div class="table-card">
-          <div class="panel-header" style="padding: 20px 20px 0;"><h3>Unit inventory</h3><span class="mini-tag">6 units</span></div>
+          <div class="panel-header" style="padding: 20px 20px 0;"><h3>Tenant roster</h3><span class="mini-tag">All</span></div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr><th>Property</th><th>Unit</th><th>Type</th><th>Status</th><th>Tenant</th><th>Rent</th></tr>
+                <tr><th>Name</th><th>Email</th><th>Property</th><th>Unit</th><th>Status</th><th>Action</th></tr>
               </thead>
-              <tbody id="units-table-body"><tr><td colspan="6">Loading…</td></tr></tbody>
+              <tbody id="tenants-table-body"><tr><td colspan="6">Loading…</td></tr></tbody>
             </table>
           </div>
         </div>

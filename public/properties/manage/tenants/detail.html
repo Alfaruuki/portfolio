@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <title>Tenants | Property Management</title>
+  <title>Tenant Details | Property Management</title>
   <link rel="stylesheet" href="../../manage.css" />
   <script defer src="../../manage.js"></script>
 </head>
-<body data-page="tenants-list">
+<body data-page="tenant-detail">
   <div class="manage-shell">
     <aside class="sidebar open">
       <div class="brand">
@@ -35,24 +35,45 @@
       <div class="page-content">
         <div class="page-header">
           <div>
-            <h1>Tenants</h1>
-            <div class="breadcrumbs"><span>Properties</span><span>/</span><span>Tenants</span></div>
+            <h1 id="tenant-name">Tenant</h1>
+            <div class="breadcrumbs"><span>Tenants</span><span>/</span><span>Profile</span></div>
           </div>
           <div class="page-actions">
-            <button class="ghost-btn">Filter</button>
-            <a class="primary-btn" href="new.html">Add tenant</a>
+            <button class="ghost-btn">Edit</button>
+            <button class="primary-btn">Send message</button>
           </div>
         </div>
 
-        <div class="table-card">
-          <div class="panel-header" style="padding: 20px 20px 0;"><h3>Tenant roster</h3><span class="mini-tag">3 active tenants</span></div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Name</th><th>Email</th><th>Property</th><th>Unit</th><th>Status</th><th>Action</th></tr>
-              </thead>
-              <tbody id="tenants-table-body"><tr><td colspan="6">Loading…</td></tr></tbody>
-            </table>
+        <div class="hero-strip">
+          <div>
+            <h2 id="tenant-property">—</h2>
+            <p id="tenant-unit">—</p>
+          </div>
+          <span class="badge success">Active</span>
+        </div>
+
+        <div class="summary-grid">
+          <div class="overview-box"><h4>Email</h4><p class="value" id="tenant-email">-</p></div>
+          <div class="overview-box"><h4>Phone</h4><p class="value" id="tenant-phone">-</p></div>
+          <div class="overview-box"><h4>Monthly rent</h4><p class="value" id="tenant-rent">₦0</p></div>
+          <div class="overview-box"><h4>Balance</h4><p class="value" id="tenant-balance">₦0</p></div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="panel">
+            <div class="panel-header"><h3>Lease overview</h3><span class="mini-tag">Current</span></div>
+            <div class="list">
+              <div class="list-item"><div class="list-main"><strong>Lease end</strong><span class="list-sub">Renewal scheduled</span></div><span id="tenant-lease-end">—</span></div>
+              <div class="list-item"><div class="list-main"><strong>Notice period</strong><span class="list-sub">Standard</span></div><span>—</span></div>
+              <div class="list-item"><div class="list-main"><strong>Deposit</strong><span class="list-sub">—</span></div><span>—</span></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><h3>Recent activity</h3><span class="mini-tag">Live</span></div>
+            <div class="list">
+              <div class="empty-state">No recent activity.</div>
+            </div>
           </div>
         </div>
       </div>
